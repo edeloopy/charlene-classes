@@ -7,3 +7,4 @@ def build(out,meta,data,title,color,color2,tagbg,selbg):
     (r/out).write_text(h,encoding="utf-8"); print(out,len(h)//1024,"KB")
 build("physiology.html","physiology-meta.js","physiology-data.js","Human Physiology","#0f766e","#14b8a6","#ccfbf1","#f0fdfa")
 build("materia-medica.html",None,"materia-data.js","Materia Medica","#15803d","#22c55e","#dcfce7","#f0fdf4")
+build("immunology.html",None,"immunology-data.js","Basic Immunology","#be123c","#fb7185","#ffe4e6","#fff1f2")

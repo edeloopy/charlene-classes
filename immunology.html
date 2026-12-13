@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#be123c">
+<title>Basic Immunology · Charlene Classes</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--mute:#64748b;--pri:#be123c;--pri2:#fb7185;--tagbg:#ffe4e6;--selbg:#fff1f2;--ok:#16a34a;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--line:#e2e8f0;--warn:#d97706;--warnbg:#fef3c7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--pri);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header h1{margin:0;font-size:17px}
+header .sub{font-size:12px;opacity:.9}
+.hbtn{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+.bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .25s}
+main{max-width:720px;margin:0 auto;padding:14px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--pri);background:var(--tagbg);border-radius:999px;padding:2px 10px;margin:0 6px 8px 0}
+.tag.type{color:#4338ca;background:#e0e7ff}
+.tag.star{color:#92400e;background:#fef3c7}
+.tag.ex{color:#9d174d;background:#fce7f3}
+.q{font-size:18px;font-weight:600;margin:4px 0 12px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font:inherit;color:inherit;cursor:pointer}
+.opt:active{transform:scale(.99)}
+.opt .m{flex:0 0 22px;height:22px;border:2px solid #94a3b8;border-radius:50%;margin-top:1px}
+.opt.multi .m{border-radius:6px}
+.opt.sel{border-color:var(--pri);background:var(--selbg)}
+.opt.sel .m{background:var(--pri);border-color:var(--pri);box-shadow:inset 0 0 0 3px #fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .m{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px #fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad .m{background:var(--bad);border-color:var(--bad);box-shadow:inset 0 0 0 3px #fff}
+.opt[disabled]{cursor:default}
+.hz{color:var(--mute);font-weight:400}
+textarea,input[type=text]{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:120px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--pri)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:13px 18px;background:var(--pri);color:#fff;cursor:pointer}
+.btn.sec{background:#e2e8f0;color:var(--ink)}
+.btn.small{padding:8px 12px;font-size:14px}
+.btn[disabled]{opacity:.45}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:6px}
+.nav .btn{flex:1}
+.exp{background:#f8fafc;border-left:4px solid var(--pri2);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px;white-space:pre-line}
+.ans{background:var(--okbg);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px;white-space:pre-line}
+.hint{color:var(--mute);font-size:14px;margin:0 0 8px}
+.score{text-align:center}
+.score .big{font-size:56px;font-weight:800;color:var(--pri);line-height:1.1}
+.score .sm{color:var(--mute)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right}
+.sec-h{font-size:19px;font-weight:700;margin:22px 4px 10px;color:var(--pri)}
+.pill{display:inline-block;border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.bad{background:var(--badbg);color:var(--bad)}
+.pill.part{background:var(--warnbg);color:var(--warn)}
+.kp{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px}
+.kp input{width:22px;height:22px;margin-top:2px;flex:0 0 22px}
+.center{text-align:center}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+ul.k{margin:6px 0 0 18px;padding:0}
+input.blank{display:inline-block;width:170px;max-width:100%;padding:6px 8px;margin:3px 4px;border-radius:8px;font-size:16px}
+.fb{border-radius:6px;padding:1px 6px;font-weight:700;display:inline-block;margin:1px 2px}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--bad)}
+.tag.gd{color:#334155;background:#e2e8f0}
+select{font:inherit;width:100%;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.exp ul.k{white-space:normal}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>Basic Immunology</h1><div style="display:flex;gap:6px"><button id="homebtn" class="hbtn" style="display:none">☰ Menu</button><a id="classes" class="hbtn" href="index.html">🏠</a></div></div>
+  <div class="sub" id="sub"></div>
+  <div class="bar"><i id="barfill"></i></div>
+</header>
+<main id="app"></main>
+
+<script>
+/* Basic Immunology study guide 2026-2027. Questions keep the guide's wording and order.
+   E = discussion (self-checked), F = fill in the blank, M = multiple choice (o = options in guide order, a = index of correct). */
+const NAMES = {};
+const CH = {
+  1:"Ch 1 · Overview of Immunology", 2:"Ch 2 · Antigen", 3:"Ch 3 · Antibody", 4:"Ch 4 · Complement",
+  5:"Ch 5 · MHC", 6:"Ch 6 · Innate immunity", 7:"Ch 7 · B cells and T cells", 8:"Ch 8 · APC and antigen presentation",
+  9:"Ch 9-10 · T cell and B cell response", 11:"Ch 11 · Hypersensitivity", 12:"Ch 12 · Autoimmunity"
+};
+const META = {
+  title:"Basic Immunology", subtitle:"Study guide 2026-2027", exact:true,
+  color:"#be123c", color2:"#fb7185", tagbg:"#ffe4e6", selbg:"#fff1f2",
+  chapters: Object.values(CH),
+  types:[
+    {key:"single", kind:"single", label:"Multiple choice", pick:0},
+    {key:"fill",   kind:"fill",   label:"Fill in the blank", hint:"type it", pick:0},
+    {key:"essay",  kind:"self",   label:"Discussion / essay", hint:"write and self-check", pick:0}
+  ],
+  intro:[
+    "Questions use the same wording and order as your study guide. Pick one chapter, or all chapters.",
+    "Multiple-choice answer keys were worked out from the guide's content (the guide itself does not give them). Check unusual ones with your lecturer.",
+    "Fill-in-the-blank answers are checked automatically. If your answer is right but worded differently, tap \"My answers were right\" in the review.",
+    "Discussion questions are self-checked: tick the key points you covered."
+  ]
+};
+
+const ITEMS = [];
+let _seq = 0;
+function E(ch, n, q, a, k, note){ ITEMS.push({type:"essay", seq:_seq++, ch:CH[ch], t:CH[ch], n, q, a, k, note}); }
+function F(ch, n, q, blanks, o){ o=o||{}; ITEMS.push(Object.assign({type:"fill", seq:_seq++, ch:CH[ch], t:CH[ch], n, q, b:blanks.map(x=>({show:x[0], acc:x[1], exact:!!x[2]}))}, o)); }
+function M(ch, n, q, o, a, e){ ITEMS.push({type:"single", seq:_seq++, ch:CH[ch], t:CH[ch], n, q, o, a, e}); }
+
+/* ===================== Chapter 1 ===================== */
+E(1,"1","Innate and adaptive immunity act in cooperative and interdependent ways to protect the host. Discuss the collaboration of these two forms of immunity.",
+"Innate immunity is the first line of defense against infection. It is fast but non-specific, with a broad range of protection (cells such as eosinophils, monocytes, macrophages, NK cells).\nAdaptive immunity defends against specific invaders. It is slower but very precise, carried out by thymus-derived T lymphocytes and bone marrow-derived B lymphocytes. These cells recognize specific antigens and generate immunological memory (the basis for vaccines: the primary response is slow, the secondary response is much faster).\nTogether they form an intact, sequential immune system.",
+["Innate = first line of defense, non-specific, fast","Adaptive = specific, precise, slower","T cells (thymus) and B cells (bone marrow) recognize specific antigens","Adaptive immunity generates memory (basis of vaccines: faster secondary response)","They work together as one sequential system"]);
+E(1,"2","Describe the 3 aspects of functions of immune system?",
+"Immune defense: protect the body against pathogens and foreign substances (e.g. fighting bacteria and viruses).\nImmune homeostasis: maintain internal balance by removing dead, damaged or abnormal cells (e.g. clearing apoptotic cells).\nImmune surveillance: identify and eliminate abnormal cells, including potentially cancerous cells (e.g. NK cells destroying tumor cells).",
+["Immune defense (e.g. fighting bacteria and viruses)","Immune homeostasis (e.g. clearing apoptotic cells)","Immune surveillance (e.g. NK cells destroying tumor cells)"]);
+E(1,"3","What are detailed beneficial and harmful functions of immune system?",
+"Immune defense: beneficial = protects from invasion by pathogenic microorganisms; harmful = hypersensitivity / immunodeficiency disease.\nImmune homeostasis: beneficial = recognizes and eliminates injured, aged and dead cells; harmful = autoimmune disease.\nImmune surveillance: beneficial = continually recognizes and removes \"non-self\" components such as mutant or malignant cells; harmful = cellular canceration, continuous infections.\nThe immune system is a \"two-edged sword\": it protects the host, but can damage it (autoimmune disease = reaction to self; immunodeficiency = ineffective response; hypersensitivity = overactive response).",
+["Defense: protects from pathogens / harmful: hypersensitivity, immunodeficiency","Homeostasis: removes injured, aged, dead cells / harmful: autoimmune disease","Surveillance: removes mutant or malignant cells / harmful: cancer, continuous infections","\"Two-edged sword\": protection vs damage to the host"]);
+F(1,"4","The immune response includes (____) and (____).",[["Innate immune response",["innate"]],["Adaptive immune response",["adaptive","acquired","specific"]]],{any:true});
+F(1,"5","Adaptive immune response includes (____) and (____).",[["Cellular immune response",["cellular","cell-mediated","cell mediated"]],["Humoral immune response",["humoral","antibody"]]],{any:true});
+F(1,"6","The cellular immune response is mediated by (____) cells and the humoral immune response is mediated by (____) cells.",[["T",["t","t cell","t cells","t lymphocyte"],true],["B",["b","b cell","b cells","b lymphocyte"],true]]);
+F(1,"7","The site of T cell development and maturation is (____); the site of B cell development is (____).",[["Thymus",["thymus"]],["Bone marrow",["bone marrow","bone morrow","marrow"]]]);
+M(1,"8","Which cell type mediates the humoral immune response?",["Natural killer cell","T cell","B cell","Dendritic cell"],2,"B cells differentiate into plasma cells that secrete antibodies, which are the effectors of humoral immunity.");
+M(1,"9","The germinal center is an important site of:",["Hematopoiesis","B cell maturation","T cell maturation","Myeloid cell differentiation","Initial germ line V gene rearrangement"],1,"In germinal centers of secondary lymphoid organs B cells undergo somatic hypermutation, affinity maturation and class switching. Initial V gene rearrangement happens in the bone marrow.");
+M(1,"10","Adaptive immunity includes (  ).",["cellular immunity and mucosal immunity","humoral immunity and mucosal immunity","cellular immunity and humoral immunity","humoral immunity and innate immunity"],2,"Adaptive immunity = cellular (T cell) + humoral (B cell / antibody) immunity.");
+M(1,"11","Edward Jenner vaccinated against smallpox using:",["Killed smallpox virus","A recombinant protein derived from smallpox","An unrelated virus","Toxoid","Cowpox"],4,"Jenner used cowpox (vaccinia), a related but milder virus, to protect against smallpox.");
+M(1,"12","Which of the following is the biggest peripheral immune organ of human?",["Thymus","Bone morrow","Lymph nodes","Spleen"],3,"The spleen is the largest peripheral (secondary) lymphoid organ. The thymus and bone marrow are central organs.");
+M(1,"13","Which of the following is true about the thymus?",["It is a peripheral lymphoid organ","It is the site of maturation of B cells","All self-reactive T cells are eliminated during development in this organ","T cells acquire self-MHC restriction in this organ","All of the above"],3,"The thymus is a central organ where T cells mature and acquire self-MHC restriction (positive selection). Negative selection removes many, but not all, self-reactive T cells.");
+
+/* ===================== Chapter 2 ===================== */
+E(2,"1","What is Ag and its two properties; what is hapten?",
+"Antigen (Ag): a substance (usually a protein, sometimes a polysaccharide) that generates a specific immune response and induces formation of specific antibody and/or sensitized T cells.\nTwo properties (as written in your guide): hapten and carrier. Note: textbooks usually define the two properties of an antigen as immunogenicity (ability to induce an immune response) and antigenicity (ability to react specifically with the antibody or T cell it induced). Be ready to give both versions.\nHapten: low molecular weight molecule with a complex structure. It is not immunogenic by itself, unless conjugated to a high molecular weight compound (carrier), which gives it immunogenicity.",
+["Antigen: substance that induces a specific immune response (antibody and/or sensitized T cells)","Two properties: hapten and carrier (guide); textbook: immunogenicity and antigenicity","Hapten = low molecular weight, antigenic but not immunogenic alone","Hapten becomes immunogenic when conjugated to a carrier (high MW)"]);
+E(2,"2","The properties of TD-Ag and TI-Ag.",
+"TI antigens (thymus-independent) are polyclonal B-cell activators (mitogens): they activate B cells regardless of their antigenic specificity, without T-cell help.\nHumoral responses to proteins and most other antigens need interaction of B cells with helper T cells. These are thymus-dependent (T-dependent, TD) responses.",
+["TI-Ag: polyclonal B-cell activators (mitogens), activate B cells regardless of specificity","TI-Ag: no T-cell help needed","TD-Ag (proteins and most antigens): need B cell interaction with helper T cells"]);
+F(2,"3","(____) determined the antigenic specificity.",[["Epitope",["epitope","antigenic determinant"]]]);
+M(2,"4","Which of the following is Wrong about thymus-dependent antigen?",["Generating antibodies needs the help of T cells","Producing in the thymus","Involve not only humoral immune but also cell-mediated immune response","The induced immune response has the ability of memory reaction"],1,"\"Thymus-dependent\" means the response needs T-cell help. The antigen is not produced in the thymus.");
+M(2,"5","Which of the following primarily defines antigenic specificity?",["Antigenic molecular weight","Epitope","Antigenic structure complexity","Antigenic chemical property"],1,"Epitopes (antigenic determinants) are the specific sites recognized by antibodies, TCRs and BCRs.");
+M(2,"6","An example of a privileged immunological site is the:",["Bone marrow","Skin","Testis","Lung","Tonsil"],2,"Immune-privileged sites include the testis, eye, brain and placenta/fetus.");
+M(2,"7","Superantigens:",["Do not cause pathology","Are not mitogenic for T-cells","Bind to MHC class III","Bind to a given V beta T-cell receptor family","Have to be processed before recognition by the T cell"],3,"Superantigens bind outside the peptide groove: MHC class II and a particular TCR V-beta family, activating many T cells without processing. They are mitogenic and cause pathology (e.g. toxic shock).");
+
+/* ===================== Chapter 3 ===================== */
+E(3,"1","Describe 5 major biological functions of antibodies.",
+"1. Neutralization of antigens\n2. Opsonization or phagocytosis\n3. Antibody-dependent cellular cytotoxicity (ADCC)\n4. Complement-mediated lysis of pathogens or infected cells (antibodies activate complement to destroy bacterial cells by lysis)\n5. Transcytosis, mucosal immunity and neonatal immunity",
+["Neutralization of antigens","Opsonization / phagocytosis","ADCC","Complement-mediated lysis","Transcytosis, mucosal and neonatal immunity"]);
+E(3,"2","The properties 5 classes of Ig.",
+"IgG: most abundant Ig in serum; monomer; long-term protection; promotes opsonization; activates complement; the only antibody that crosses the placenta.\nIgA: mucosal immunity; found in saliva, tears, breast milk and other secretions; usually dimeric secretory IgA.\nIgM: first antibody produced in the primary response; pentamer; most efficient at activating complement.\nIgE: allergic reactions and defense against parasites; binds mast cells and basophils and triggers histamine release.\nIgD: on the surface of mature naive B cells; B-cell antigen receptor; takes part in B-cell activation.",
+["IgG: most abundant, crosses placenta, opsonization, complement","IgA: mucosal immunity, secretions, dimer (secretory IgA)","IgM: first in primary response, pentamer, best complement activator","IgE: allergy and parasites, binds mast cells / basophils, histamine","IgD: BCR on mature naive B cells, B-cell activation"]);
+E(3,"3","Draw and label the basic structure of an IgG monomer.",
+"Draw a Y-shaped molecule made of 4 polypeptide chains: 2 identical heavy (H) chains and 2 identical light (L) chains, linked by disulfide bonds.\nEach chain has a variable region (V_H, V_L) at the N-terminal end and constant regions (C_H1-C_H3, C_L). The hinge region lies between C_H1 and C_H2.\nThe two arms are the Fab fragments (antigen binding, with CDRs / hypervariable regions in the V regions). The stem is the Fc fragment (complement binding, binds Fc receptors, crosses the placenta).\nLabel: heavy chain, light chain, V region, C region, hinge, disulfide bonds, Fab, Fc, antigen-binding site (CDR).",
+["2 heavy chains + 2 light chains joined by disulfide bonds","V regions (N-terminal) and C regions","CDRs / hypervariable regions in V regions = antigen-binding site","Fab fragments (arms) and Fc fragment (stem)","Hinge region"],
+"Draw the diagram on paper first, then compare it with the labels below.");
+F(3,"4","The structure of Ig for antigen of -binding is (____), which also called (____).",[["CDRs (complementarity determining regions)",["cdr","complementarity"]],["Hypervariable regions",["hypervariable","hyper variable"]]]);
+M(3,"5","IgG will be hydrolyzed by papain into",["Two Fab and one Fc fragment","One Fab and pFc' fragments","One F(ab')2 and a few pFc' fragments","One F(ab')2 and one pFc' fragments"],0,"Papain cuts above the hinge: two Fab + one Fc. Pepsin cuts below the hinge: one F(ab')2 + pFc' fragments.");
+M(3,"6","Monoclonal antibodies produced by hybridoma technology",["Are usually of human origin","Are each the result of immortalization of a single monocyte","Usually have specificity predetermined by prior immunization","Are prepared by fusion of T lymphocytes and myeloma cells"],2,"Hybridomas are made by fusing antigen-immunized (usually mouse) B cells with myeloma cells, so the specificity is determined by the immunizing antigen.");
+M(3,"7","Which one is not a component participating in the killing of bacteria by antibodies?",["Macrophage","T cell","Complement","NK"],1,"Antibodies work with phagocytes (opsonization), complement (lysis) and NK cells (ADCC). T cells are not part of antibody-mediated killing.");
+M(3,"8","The complementarity determining regions:",["Are restricted to light chains","Are in the constant part of the Ig molecule","Bind to Fc receptors","Are concerned in antigen recognition","Occur at the C-terminal end of the Ig peptide chains"],3,"CDRs are hypervariable loops in the V regions of both heavy and light chains (N-terminal) that bind the antigen.");
+M(3,"9","Which one is not the property of IgG?",["Major Ig in serum and extravascular spaces","First Ig made by fetus and B cells","Have the longest half-life","Fixes complement"],1,"IgM is the first Ig made by the fetus and by B cells in a primary response, not IgG.");
+M(3,"10","What is the primary immunoglobulin responsible for allergic reactions?",["IgG","IgM","IgE","IgA","IgD"],2,"IgE binds FcεRI on mast cells and basophils and triggers type I hypersensitivity.");
+M(3,"11","The only Ig which can get through placenta is (  ).",["IgM","IgE","IgA","IgG"],3,"IgG crosses the placenta via the neonatal Fc receptor (FcRn), giving the newborn passive immunity.");
+M(3,"12","Which of the following is NOT the site of antibody for antigen-binding?",["Fab fragment","Fc fragment","CDR","V region"],1,"Antigen binding happens in the Fab (V region, CDR). The Fc fragment mediates effector functions.");
+M(3,"13","Which of the following Ig involved in local mucosal immunity?",["IgM","IgG","SIgA","IgE"],2,"Secretory IgA protects mucosal surfaces.");
+M(3,"14","Human IgM",["Cross the placenta","Consists of 3 subunits linked together by a J chain","Protects mucosal surfaces","Most efficiently activates complement"],3,"IgM is a pentamer (5 subunits, J chain) and the most efficient complement activator. It does not cross the placenta.");
+
+/* ===================== Chapter 4 ===================== */
+E(4,"1","Three initiating pathways and the effect pathway of complement system.",
+"Three initiating pathways converge on C3 activation and share one terminal (effector) pathway.\nClassical: C1q binds the Fc region of IgM or IgG already bound to antigen (antigen-antibody complex).\nLectin: mannose-binding lectin (MBL) or ficolins recognize carbohydrates (e.g. mannose) on microbes, activating MASPs.\nAlternative: spontaneous low-level C3 activation; C3b attaches to microbial surfaces and interacts with factors B and D; properdin (factor P) stabilizes the C3 convertase.\nEffector (terminal): C3 convertase cleaves C3 into C3a and C3b; further activation gives C5b, which combines with C6, C7, C8 and multiple C9 to form the membrane attack complex (MAC, C5b-9). MAC makes pores in the target membrane and causes lysis.",
+["Classical: C1q + Fc of IgM/IgG in immune complex","Lectin: MBL / ficolins + microbial carbohydrates, MASPs","Alternative: spontaneous C3 activation, factors B, D, properdin (P)","All pathways converge on C3 and C3 convertase","Effector: C5b + C6, C7, C8, C9 = MAC (C5b-9), pores and lysis"]);
+E(4,"2","Describe the major biological effects of the complement system.",
+"1. Inflammation: C3a and C5a stimulate mast cells to release mediators and increase vascular permeability.\n2. Opsonization: mainly C3b coats microbes so phagocytes can recognize and engulf them.\n3. Cell lysis: the membrane attack complex (C5b-9) forms pores in microbial membranes.\n4. Immune complex clearance, and enhancement of B-cell activation (supports adaptive immunity).",
+["Inflammation: C3a, C5a activate mast cells, increase vascular permeability","Opsonization: C3b","Cell lysis: MAC (C5b-9)","Immune-complex clearance and enhanced B-cell activation"]);
+M(4,"3","Which complement component does not participate in the alternative pathway of complement activation?",["B factor","D factor","P factor","C1"],3,"C1 belongs to the classical pathway. The alternative pathway uses C3b, factors B, D and P (properdin).");
+M(4,"4","Which of the following can initiate the lectin pathway of complement activation?",["Terminal mannose residues on the surface glycoproteins of microbes","LPS from G- bacteria","IgG-Ag complex","IgG4 aggregates"],0,"MBL / ficolins bind mannose and other carbohydrates on microbes. IgG-Ag complexes start the classical pathway; LPS can start the alternative pathway.");
+M(4,"5","The composition of MAC (membrane attack complex) is",["C4b2a","C3bBb","C5678","C56789n"],3,"MAC = C5b, C6, C7, C8 and multiple (n) C9 molecules.");
+M(4,"6","Opsonization of bacteria occurs through coating bacteria just with:",["C3b","C8","Membrane attack complex","F(ab')2 IgG","IgM"],0,"C3b is the main complement opsonin. F(ab')2 lacks the Fc region, so it cannot opsonize.");
+M(4,"7","Which of the following complement split product induced the activation of mast cell?",["C3a, C5a","C3b, C5b, C567","C3b, C4b","C3b, C567"],0,"C3a and C5a (anaphylatoxins) activate mast cells.");
+M(4,"8","Which of the following is the maximal complement component in the serum?",["C1","C3","C9","C4"],1,"C3 is the most abundant complement component in serum.");
+M(4,"9","C1q is able to",["Cleave C3 to C3b","Bind to Fc region of IgM and IgG","Directly activate the membrane attack complex","Directly activate the alternative pathway"],1,"C1q binds the Fc region of IgM and IgG in immune complexes to start the classical pathway.");
+
+/* ===================== Chapter 5 ===================== */
+E(5,"1","The distribution, structure and the antigen presentation function of MHC I and MHC II.",
+"Distribution: MHC I = almost all nucleated cells; MHC II = professional APCs.\nStructure: MHC I = α chain + β2-microglobulin; MHC II = α chain + β chain.\nPeptide-binding groove: MHC I = α1 + α2; MHC II = α1 + β1.\nAntigen source: MHC I = endogenous (intracellular); MHC II = exogenous (extracellular).\nPresents antigen to: MHC I = CD8+ Tc cells; MHC II = CD4+ Th cells.\nMain function: MHC I activates cytotoxic T cells; MHC II activates helper T cells.",
+["Distribution: I = nucleated cells; II = professional APCs","Structure: I = α + β2m; II = α + β","Groove: I = α1+α2; II = α1+β1","Source: I = endogenous; II = exogenous","Presents to CD8+ Tc (I) / CD4+ Th (II)"]);
+F(5,"2","(____) and (____) interaction is restricted by MHC I molecules; (____) and (____) interaction is restricted by MHC II molecules.",[["Tc cell",["tc","ctl","cytotoxic"]],["Target cell",["target"]],["Th cell",["th","helper"]],["Antigen-presenting cell (APC)",["apc","antigen-presenting","antigen presenting","antigen presentation"]]]);
+F(5,"3","MHC is (____) complex; (____) is the MHC molecule in human beings.",[["Major histocompatibility",["major histocompatibility","major histocompatability"]],["HLA – Human Leukocyte Antigen",["hla","human leukocyte antigen","human leucocyte antigen"]]]);
+M(5,"4","Which of the following Doesn't express MHC-II molecular?",["B cell","Macrophage","NK cell","Dendritic cell"],2,"B cells, macrophages and dendritic cells are professional APCs expressing MHC II. NK cells normally do not.");
+M(5,"5","Which of the following is NOT the function of MHC molecule?",["Participate in antigen process and presentation","Restraint cell-cell interaction","Induce isotype lymphocytes response","Activate complement"],3,"MHC molecules present peptides, restrict cell-cell interaction and drive T-cell / allogeneic lymphocyte responses. They do not activate complement. (Option C is worded oddly in the guide, probably meaning allogeneic lymphocyte reaction.)");
+M(5,"6","Which of the following is NOT true about MHC?",["MHC is a group of osculating chain gene complex","Called as minor histocompatibility antigen","Involved in transplantation rejection and immune response","Called as HLA complex in human beings"],1,"MHC = major histocompatibility complex, not minor.");
+M(5,"7","MHC class II molecules are found on:",["Virtually all cells in the body","B cells, dendritic cells and macrophages","Only interferon gamma-activated cells","Virtually all nucleated cells in the body","Only on virus-infected cells"],1,"MHC II is on professional APCs: B cells, dendritic cells and macrophages (it can be induced on other cells by IFN-γ, but it is not limited to them).");
+M(5,"8","Which of the following is recognized by TCR of Tc cell?",["Antigen peptide and MHC I molecule complex","Antigen peptide","Antigen peptide and MHC II molecule complex","Native antigen"],0,"CD8+ Tc cells recognize peptide presented by MHC class I.");
+M(5,"9","To human beings, HLA antigen has been assigned to",["Self antigen","Alloreactive antigen","Enoantigen","Common antigen"],1,"HLA antigens differ between individuals, so they act as alloantigens (the basis of transplant rejection). (\"Enoantigen\" in the guide is probably a typo for xenoantigen.)");
+
+/* ===================== Chapter 6 ===================== */
+E(6,"1","The mechanism of innate immune response?",
+"PRRs recognize PAMPs (pathogen-associated molecular patterns) or DAMPs (damage-associated molecular patterns). This activates immune cells and triggers inflammation, phagocytosis, cytokine secretion and complement activation. Phagocytes engulf and destroy pathogens; NK cells kill infected or abnormal cells. After the pathogen is eliminated, inflammation is regulated and tissue repair begins.\nSequence: Recognition – Activation – Elimination of pathogens – Resolution and tissue repair.",
+["PRRs recognize PAMPs / DAMPs","Activation: inflammation, phagocytosis, cytokines, complement","Phagocytes and NK cells eliminate pathogens / abnormal cells","Resolution of inflammation and tissue repair"]);
+E(6,"2","What's the definition of PRR (pattern recognition receptor)?",
+"PRRs are receptors expressed by innate immune cells that recognize conserved molecular structures on pathogens (PAMPs) or molecules released from damaged cells (DAMPs). They help detect infection and activate innate responses.\nExamples: mannose receptor, scavenger receptor, Toll-like receptors (TLRs).",
+["Receptors on innate immune cells","Recognize conserved structures (PAMPs) or damage molecules (DAMPs)","Detect infection and activate innate responses","Examples: mannose receptor, scavenger receptor, TLRs"]);
+E(6,"3","The mechanism of NK cell activation?",
+"NK activation depends on the balance between activating and inhibitory signals. Normal cells express MHC class I, which binds inhibitory receptors on NK cells and prevents attack. Virus-infected and tumor cells may reduce MHC I expression (\"missing-self recognition\"). When inhibitory signals fall and activating signals rise, NK cells kill the target through:\n• Perforin: forms pores in the target membrane\n• Granzymes: enter the target and activate apoptosis\n• FasL/Fas pathway: triggers programmed cell death\nNK cells also release IFN-γ, which activates macrophages.",
+["Balance of activating vs inhibitory signals","Normal cells: MHC I binds inhibitory receptors","Infected / tumor cells lose MHC I = missing-self recognition","Killing: perforin, granzymes, FasL/Fas","IFN-γ release activates macrophages"]);
+E(6,"4","Describe the components of innate immune system.",
+"• Physical and chemical barriers: skin, mucous membrane, stomach acid, enzymes in tears and saliva, antimicrobial substances.\n• Cellular components: monocyte/macrophage, neutrophil, eosinophil, basophil, dendritic cell, natural killer cell.\n• Soluble components: complement proteins, cytokines, chemokines, interferons, acute-phase proteins, antimicrobial peptides.",
+["Physical and chemical barriers (skin, mucosa, stomach acid, enzymes)","Cells (monocyte/macrophage, neutrophil, eosinophil, basophil, DC, NK)","Soluble components (complement, cytokines, chemokines, interferons, acute-phase proteins, antimicrobial peptides)"]);
+E(6,"5","Describe the mechanisms of macrophage antimicrobial defense.",
+"Macrophages defend mainly by phagocytosis. They recognize pathogens through PRRs or receptors that bind opsonins, engulf them into a phagosome, which fuses with a lysosome to form a phagolysosome. Inside, pathogens are destroyed by reactive oxygen species (ROS), nitric oxide (NO), lysosomal enzymes and antimicrobial substances.\nMacrophages also release cytokines to promote inflammation and present processed antigen peptides to T cells through MHC class II.",
+["Recognition through PRRs or opsonin receptors","Phagosome fuses with lysosome = phagolysosome","Killing by ROS, NO, lysosomal enzymes, antimicrobial substances","Cytokine release and antigen presentation via MHC II"]);
+F(6,"6","The functions of macrophages including (____), (____) and (____).",[["Ingestion and digestion of pathogens",["ingest","indigest","digest","phagocyt","engulf"]],["Antigen processing and presentation",["antigen process","antigen present","presentation","processing"]],["Secretion of factors",["secret","factor","cytokine"]]],{any:true});
+F(6,"7","(____) is phagocytic cell important in the body's defense against parasitic organisms",[["Eosinophil",["eosinophil"]]]);
+F(6,"8","(____) is generally first cell to arrive at the site of inflammation",[["Neutrophil",["neutrophil"]]]);
+F(6,"9","(____) is nonphagocytic granulocytic cell that release various pharmacologically active substances",[["Basophil",["basophil"]]]);
+F(6,"10","(____) is white blood cell that migrate into the tissues and play an important role in the development of allergies.",[["Basophil",["basophil","mast"]]],{e:"The guide's answer is Basophil. Mast cells are the tissue-resident cells of allergy, so \"mast cell\" is also accepted here."});
+F(6,"11","The properties of innate immune response are (____), (____), (____) and (____).",[["Rapid response",["rapid","fast","quick","immediate"]],["Non-specific recognition of conserved pathogen patterns",["non-specific","nonspecific","non specific","conserved","pattern","broad"]],["Germline-encoded receptors",["germline","germ line","germ-line","encoded"]],["No classical antigen-specific immunological memory",["memory","no memory"]]],{any:true});
+M(6,"12","Which phagocytic cell is important in the body's defense against parasitic organisms?",["Macrophage","Eosinophil","Neutrophil","Basophil"],1,"Eosinophils attack parasites (helminths).");
+M(6,"13","The mechanisms of NK cell-mediated cytotoxicity include",["Perforin","Granzymes","FasL/Fas pathway","All of the above"],3,"NK cells kill with perforin, granzymes and FasL/Fas.");
+M(6,"14","Which one is not the innate immune response?",["Acute inflammatory responses","Phagocytosis of macrophages","Cytotoxicity of CTL","Cytotoxicity of Natural killer cells"],2,"CTLs are T cells, part of adaptive immunity.");
+M(6,"15","Which of the following is the PRR for macrophages recognizing pathogens?",["TCR","BCR","AR","TLR"],3,"Toll-like receptors (TLRs) are pattern recognition receptors. TCR and BCR are antigen receptors of adaptive immunity.");
+M(6,"16","Which one mediated the antiviral action?",["IL-2","TNF","CSF","IFN"],3,"Interferons induce an antiviral state in cells.");
+M(6,"17","Which of the following functions are macrophages unable to carry out:",["Inducing apoptosis","Phagocytosis","Antigen processing","T-cell priming","Secreting factors"],0,"Among the listed options, phagocytosis, antigen processing, T-cell priming and cytokine secretion are all macrophage functions. The guide's intended answer is inducing apoptosis (the weakest of the five).");
+M(6,"18","Interferons:",["Opsonize viruses","Neutralize viruses","Possesse antiviral activity","Prevent viral entry into cells","Inhibit viral replication directly"],2,"Interferons possess antiviral activity by inducing antiviral proteins in neighboring cells. They do not directly neutralize, opsonize or inhibit the virus themselves.");
+M(6,"19","Cytokines always act:",["By binding to specific receptors","In an autocrine fashion","At long range","Antagonistically with other cytokines","Synergistically with other cytokines"],0,"Cytokines always act by binding specific receptors. They may act in autocrine, paracrine or endocrine ways, and synergistically or antagonistically.");
+M(6,"20","Which one is the mechanism of NK cell activation?",["Downregulation of AR Ligands on target cells","Expression of co-stimulators on target cells","Lack of MHC Ⅰ molecules on target cells","Expression MHC II on target cells"],2,"Missing-self recognition: target cells lacking MHC I do not trigger NK inhibitory receptors.");
+M(6,"21","Which is generally first cell to arrive at site of inflammation?",["Neutrophil","Eosinophil","Macrophage","Basophil"],0,"Neutrophils are the first cells recruited to a site of inflammation.");
+M(6,"22","Which of the following is true about B2 cells?",["Mediate cellular immune response","Develop in the thymus","Mediate innate immune response","Function as APC"],3,"B2 cells are conventional B cells (adaptive, develop in the bone marrow, produce antibody) and also act as APCs. B1 cells are the innate-like subset.");
+M(6,"23","Which of the following is not true?",["CSF can stimulate hematopoietic stem cells proliferation and differentiation","cytokines participate in the immune response and immune regulation","IL-4 can inhibit Th2 cells proliferation","IL-1 can lead inflammation"],2,"IL-4 promotes Th2 differentiation and growth. It inhibits Th1.");
+M(6,"24","Which is nonphagocytic granulocytic cell that release various pharmacologically active substances?",["Macrophage","Eosinophil","Neutrophil","Basophil"],3,"Basophils are non-phagocytic granulocytes releasing histamine and other mediators.");
+M(6,"25","Which cell surface marker is only expressed on NK cells?",["CD3","CD4","CD19","CD56"],3,"CD56 (with CD16) marks NK cells. CD3 = T cells, CD4 = Th cells, CD19 = B cells.");
+
+/* ===================== Chapter 7 ===================== */
+E(7,"1","Describe important surface molecules of T /B cells and their functions.",
+"T cells:\n1. TCR: recognizes specific antigen peptides presented by MHC on APCs.\n2. CD3: transmits antigen-recognition signals from TCR into the cell, starts activation.\n3. CD4: co-receptor on helper T cells, binds MHC II.\n4. CD8: co-receptor on cytotoxic T cells, binds MHC I.\n5. CD28: binds B7 (CD80/CD86), co-stimulatory signal for full activation.\n6. CD40L (CD154): on activated helper T cells, binds CD40 on B cells (B-cell activation, class switching).\n7. CTLA-4: inhibitory receptor, competes with CD28 for B7.\nB cells:\n1. BCR (surface IgM and IgD): recognizes native antigen, starts activation.\n2. CD19: co-receptor enhancing BCR signaling.\n3. CD20: involved in activation and calcium signaling.\n4. CD21 (CR2): recognizes C3d-coated antigen, enhances activation.\n5. CD40: binds CD40L, promotes proliferation, differentiation and class switching.\n6. MHC II: presents peptides to CD4+ Th cells.\n7. B7 (CD80/CD86): co-stimulation via CD28 on T cells.\n8. CD32 (FcγRIIB): inhibitory receptor that suppresses B-cell activation.",
+["T cell: TCR, CD3, CD4, CD8, CD28, CD40L, CTLA-4 with functions","B cell: BCR (IgM, IgD), CD19, CD20, CD21","B cell: CD40, MHC II, B7","B cell: CD32 (inhibitory)"]);
+E(7,"2","Describe the Functions of B cells",
+"1. Antibody production: differentiate into plasma cells and secrete antibodies that neutralize pathogens, promote opsonization and activate complement.\n2. Antigen presentation: process antigens and present peptides to CD4+ helper T cells via MHC II.\n3. Immune regulation: secrete cytokines that regulate and coordinate immune responses.",
+["Antibody production (plasma cells)","Antigen presentation to CD4+ Th via MHC II","Immune regulation via cytokines"]);
+E(7,"3","Describe the major events and the goals of T/B cell development in thymus/BM.",
+"T cell development in the thymus: (1) generation of functional TCRs by germline gene rearrangement; (2) positive selection: ensures MHC restriction (TCR recognizes self-MHC); (3) negative selection: ensures self-tolerance (eliminates self-reactive T cells).\nGoals: a diverse T-cell population with functional TCRs, self-MHC restricted, and not self-reactive.\nB cell development in the bone marrow: pro-B cell (heavy-chain gene rearrangement, no functional BCR) → pre-B cell (pre-BCR, light-chain rearrangement) → immature B cell (functional BCR, negative selection) → mature B cell (mIgM and mIgD, self-tolerance).\nGoals: Ig gene rearrangement (functional BCR and antibody with specificity and diversity) and negative selection (eliminate self-reactive B cells, acquire self-tolerance).",
+["T: TCR gene rearrangement, positive selection (MHC restriction), negative selection (self-tolerance)","T goals: diverse, self-MHC restricted, non-self-reactive","B: pro-B (H chain) → pre-B (pre-BCR, L chain) → immature B (BCR, negative selection) → mature B (IgM + IgD)","B goals: Ig gene rearrangement (diversity, specificity) and negative selection"]);
+E(7,"4","Describe the significance of Ig diversity.",
+"Different B cell clones express different BCRs and antibodies, and each clone recognizes only one epitope specifically. Together they form a huge B lymphocyte repertoire with extreme diversity in every individual, which lets B cells respond to a very large variety of antigens.",
+["Each B cell clone recognizes one epitope","Huge B-cell repertoire with extreme diversity","Allows response to a large variety of antigens"]);
+F(7,"5","The function of B cells include (____), (____) and (____).",[["Antibody production",["antibody","antibodies"]],["Antigen presentation",["presentation","present"]],["Immune regulation",["regulat","cytokine"]]],{any:true});
+F(7,"6","The function of Th is (____); the function of Tc is (____); the function of Treg is (____).",[["Provide help by secreting cytokines",["help","cytokine"]],["Killer of target cells",["kill","cytotox","lysis","lyse"]],["Negatively regulates immune responses",["regulat","suppress","inhibit","negative"]]]);
+F(7,"7","The most effective APCs which can stimulate naive T cells is (____).",[["Dendritic cells",["dendritic","dc"]]]);
+F(7,"8","The mechanism of CTL-mediated lysis is (____), (____) and (____).",[["Perforin",["perforin"]],["Granzymes",["granzyme"]],["FasL-Fas",["fasl","fas"]]],{any:true});
+M(7,"9","Which of the following is the marker of mature B cells?",["SmIgG","SmIgM","SmIgM and SmIgD","SmIgD"],2,"Mature naive B cells co-express surface IgM and IgD.");
+M(7,"10","Which of the following is the CD molecule expressed on the B cell membrane and correlated with the B cells activation?",["CD3","CD4","CD40","CD8"],2,"CD40 binds CD40L on activated Th cells and promotes B-cell activation and class switching.");
+M(7,"11","Which cell mediates the humoral immune response?",["T cell","B cell","macrophage","Th1"],1,"B cells (via antibodies) mediate humoral immunity.");
+M(7,"12","Which of the following can secret IFN-γ?",["Macrophages","Th1 cell","Th2 cell","B cell"],1,"Th1 cells are the characteristic source of IFN-γ (NK cells and CTLs also make it).");
+M(7,"13","Which of the following cells can negatively regulate immune responses?",["Th1 cell","Th2 cell","CTL","regulatory T cell"],3,"Regulatory T cells (Treg) suppress immune responses.");
+M(7,"14","Which of the following is NOT true about T cells development in thymus?",["T cells acquire self MHC restriction through positive selection.","T cells acquire self-tolerance through negative selection.","Un-developed cells died by apoptosis.","Single positive T cells develop into double positive cells after positive and negative selections."],3,"Development goes the other way: double-positive (CD4+CD8+) thymocytes become single-positive (CD4+ or CD8+) cells after selection.");
+M(7,"15","The T-cell receptor antigen recognition signal is transduced by:",["The TCR alpha chain","The TCR beta chain","CD1","CD2","CD3"],4,"The TCR itself has short cytoplasmic tails. CD3 transmits the signal into the cell.");
+M(7,"16","Cytotoxic T-cells:",["Are usually CD4+","Recognize native or comformational viral antigen","Specifically kill the virus-infected cells","Kill viruses directly","Restrict viral replication directly"],2,"CTLs are CD8+ and kill virus-infected cells that present viral peptide on MHC I. They recognize processed peptide, not native antigen, and do not kill free virus.");
+M(7,"17","Which of the following is recognized by TCR of Th cell?",["Nature antigen","Antigen peptide","Antigen peptide and MHC I molecule complex","Antigen peptide and MHC II molecule complex"],3,"CD4+ Th cells recognize peptide presented on MHC II.");
+M(7,"18","Which of the following types of antigens would not be recognized by T cells?",["Polysaccharides","Proteins/peptides","Nucleic acids","A and C would not be recognized"],3,"TCRs recognize peptides on MHC molecules, so polysaccharides and nucleic acids are generally not recognized by T cells.");
+M(7,"18 (2nd)","Which cytokine produced by Th2 cell to inhibit Th1 cell?",["IFN-γ","IL-4","IL-6","IL-2"],1,"Th2 cells produce IL-4 (and IL-10), which inhibit Th1 differentiation.");
+M(7,"19","Which one is not the characteristic of memory B cell?",["Long-lived","More easily activated than naive cells","Responsible for secondary responses","Predominant production of IgM"],3,"Memory B cells have class-switched (mostly IgG) high-affinity antibody. Predominant IgM is typical of the primary response.");
+M(7,"20","Which one is not the function of B cells?",["Antibody production","Antigen presentation","Producing cytokines","Killing target cells"],3,"B cells make antibody, present antigen and secrete cytokines. Killing target cells is a CTL / NK function.");
+
+/* ===================== Chapter 8 ===================== */
+E(8,"1","Draw a list to compare the differences between immature DCs and mature DCs.",
+"Origin: immature = precursor stage; mature = derived from immature DCs after stimulation.\nActivation: immature = not yet activated; mature = activated by TLR signals and cytokines.\nReceptors (TLR, FcγR, C3bR): expressed on immature DCs; expression may change during maturation.\nMHC I and II: expressed on both; high level on mature DCs.\nCo-stimulatory molecules: low (immature) vs high (mature).\nAntigen uptake: high (immature) vs reduced (mature).\nAntigen processing: highly active (immature) vs antigen presentation enhanced (mature).\nT-cell activation: poor (immature) vs strong (mature).\nMain function: immature = capture and process antigens; mature = present antigens and activate T cells.",
+["Co-stimulatory molecules low vs high","Antigen uptake high vs reduced","MHC high on mature DCs","T-cell activation poor vs strong","Function: capture/process vs present/activate T cells"]);
+E(8,"2","Describe the process of MHC molecular presenting antigen to T cell.",
+"MHC class I pathway: intracellular antigens are degraded by proteasomes into peptides. TAP transports the peptides into the ER, where they bind MHC I. The peptide-MHC I complex goes through the Golgi to the cell surface and is recognized by CD8+ cytotoxic T cells.\nMHC class II pathway: extracellular antigens are taken up by APCs (phagocytosis or endocytosis) and degraded in endosomes / lysosomes. MHC II is made in the ER and binds the invariant chain, which blocks premature peptide binding. The invariant chain is degraded into CLIP, removed by HLA-DM to allow peptide loading. The peptide-MHC II complex goes to the surface and is recognized by CD4+ helper T cells.",
+["Class I: proteasome → TAP → ER → MHC I → Golgi → surface → CD8+ T cell","Class II: endocytosis → endosome / lysosome peptides","MHC II + invariant chain in ER → CLIP → HLA-DM removes CLIP","Peptide-MHC II to surface → CD4+ T cell"]);
+F(8,"3","Endogenous antigens can be degraded into peptides within the cytosol by (____).",[["Proteasome",["proteasome","proteosome"]]]);
+F(8,"4","(____) is an antigen-presenting cell that arises from the same precursor as a T cell but not the same as a macrophage.",[["Dendritic cell",["dendritic","dc"]]]);
+F(8,"5","The professional APCs express (____), (____) and (____) on cell surface.",[["MHC Class II molecules",["mhc class ii","mhc ii","mhc 2","class ii","mhc-ii"]],["Co-stimulatory molecules (B7)",["co-stimul","costimul","co stimul","b7","cd80","cd86"]],["Adhesion molecules",["adhesion"]]],{any:true});
+F(8,"6","CD4+ Th cells recognize antigen with class (____) MHC molecules on (____) cells.",[["II",["ii","2","two"],true],["Antigen-processing (antigen-presenting)",["process","present","apc"]]]);
+F(8,"7","CD8+ Tc cells recognize antigen with class (____) MHC molecules on (____) cells.",[["I",["i","1","one"],true],["Target",["target"]]]);
+F(8,"8","(____) antigens are degraded into peptides within the cytosol by (____) and assemble with class (____) molecules in the RER.",[["Endogenous",["endogenous","endogenic","intracellular"]],["Proteasome",["proteasome","proteosome"]],["I",["i","1","one"],true]]);
+F(8,"9","Cells that can present antigen to Th cells have been classified into two groups: (____) and (____) APCs. (____) are the most effective of APCs.",[["Professional",["professional"]],["Non-professional",["non-professional","nonprofessional","non professional"]],["Dendritic cells",["dendritic","dc"]]]);
+M(8,"10","Which of the following molecules express on all nucleated cells?",["Class I MHC molecule","Class II MHC molecule","CD4","CD8"],0,"MHC I is on all nucleated cells (and platelets).");
+M(8,"11","Which cell belongs to professional APC?",["T cell","Neutrophil","Epithelium","B cell"],3,"Professional APCs: dendritic cells, macrophages and B cells.");
+M(8,"12","Which cell can express FcεR?",["B cell","Basophil","Eosinophil","Macrophage"],1,"The high-affinity IgE receptor FcεRI is characteristically on basophils and mast cells. (Other cells carry low-affinity IgE receptors, but the guide's intended answer is basophil.)");
+M(8,"13","One reason why different individuals can mount T cell responses to specific peptides and others cannot is because",["They lack the expression of class I or class II MHC molecules on specific cell types.","The peptides that can be presented by the MHC molecules that a person inherited are limited.","of an imbalance in the CD4/CD8 T cell ratio.","of costimulatory molecules"],1,"MHC polymorphism: each person's inherited MHC alleles can bind only certain peptides.");
+M(8,"14","Which of the following molecules does not express on professional APCs?",["CD3","Class I MHC molecule","B7","Class II MHC molecule"],0,"CD3 is part of the TCR complex on T cells.");
+M(8,"15","Which of the following is restricted by MHC I molecules?",["Macrophage and Th cell","Macrophage and tumor cell","NK and tumor cell","CTL and viral infected cell"],3,"CTL recognition of a virus-infected target is MHC I-restricted. Macrophage-Th cell interaction is MHC II-restricted. NK killing is not MHC-restricted.");
+
+/* ===================== Chapter 9-10 ===================== */
+E(9,"1","Draw a list to compare the differences between the primary immune response and the secondary immune response.",
+"Exposure: primary = after first exposure; secondary = after repeated exposure to the same antigen.\nImmune cells: naive B and T lymphocytes vs memory B and T lymphocytes.\nLag period: longer vs shorter.\nAntibody production: slow and relatively low vs rapid and much higher.\nAntibody affinity: lower vs higher (affinity maturation).\nAntibody class: IgM and IgG vs class-switched antibodies, especially IgG.\nDuration: shorter vs more prolonged.",
+["Naive vs memory cells","Lag period longer vs shorter","Antibody amount low/slow vs high/rapid","Affinity lower vs higher (affinity maturation)","IgM then IgG vs mainly IgG; duration shorter vs longer"]);
+E(9,"2","Describe the process of B cell responses to TD-Ag.",
+"TD-Ag activates B cells through antigen recognition (BCR), antigen presentation to helper T cells, and co-stimulatory signals (CD40-CD40L). This results in B-cell proliferation, germinal center formation, affinity maturation, class switching, and differentiation into plasma cells and memory B cells.",
+["BCR recognizes antigen","Antigen presented to Th cell (MHC II)","Co-stimulation (CD40-CD40L) and cytokines","Germinal center: affinity maturation and class switching","Plasma cells and memory B cells"]);
+E(9,"3","List the function of Th1 cells, Th2 cells and Th17 cells.",
+"Th1: activate phagocytes to kill phagocytosed microbes; stimulate Ab production that promotes opsonization and phagocytosis; promote NK activation; promote proliferation and differentiation of CTL.\nTh2: IL-4 stimulates IgE production (activation of mast cells and eosinophils); IL-5 activates eosinophils that destroy helminths; promote Ab production that may neutralize microbes and toxins.\nTh17: IL-17 induces leukocytes and tissue cells to produce chemokines and pro-inflammatory cytokines that recruit neutrophils and promote inflammation; IL-22 maintains epithelial barrier function (intestine and other tissues); IL-17 and IL-22 induce tissue cells to produce antimicrobial peptides.",
+["Th1: activate phagocytes, opsonizing Abs, NK and CTL","Th2: IL-4 → IgE, IL-5 → eosinophils vs helminths","Th17: IL-17 recruits neutrophils, inflammation","Th17: IL-22 epithelial barrier, antimicrobial peptides"]);
+E(9,"4","What are the most characteristic cytokines produced by Th1 cells, Th2 cells and Th17 cells? State one important function of each characteristic cytokine.",
+"Th1: IFN-γ and IL-2. IFN-γ activates macrophages to kill intracellular pathogens; IL-2 promotes T-cell proliferation.\nTh2: IL-4, IL-5, IL-13. IL-4 promotes IgE production; IL-5 activates eosinophils; IL-13 increases mucus production and helps defend against parasites.\nTh17: IL-17 and IL-22. IL-17 recruits neutrophils and promotes inflammation; IL-22 strengthens epithelial barriers and stimulates antimicrobial peptide production.",
+["Th1: IFN-γ (activates macrophages), IL-2 (T-cell proliferation)","Th2: IL-4 (IgE), IL-5 (eosinophils), IL-13 (mucus, parasites)","Th17: IL-17 (recruits neutrophils), IL-22 (epithelial barrier)"]);
+E(9,"5","Mechanisms of CTL-mediated killing.",
+"• Perforin-mediated \"hole punching\"\n• Granzyme-mediated apoptosis\n• FasL/Fas-mediated apoptosis",
+["Perforin hole punching","Granzyme-mediated apoptosis","FasL/Fas-mediated apoptosis"]);
+E(9,"6","Describe the signals of CD4+T/CD8+T cell activation",
+"T-cell activation needs three signals.\nSignal 1: the TCR recognizes a specific peptide presented by MHC on an APC. CD4+ T cells recognize peptide-MHC II; CD8+ T cells recognize peptide-MHC I.\nSignal 2: co-stimulation: CD28 on the T cell binds B7 (CD80/CD86) on the APC, ensuring full activation.\nSignal 3: cytokines promote T-cell proliferation and differentiation.\nAfter activation, CD4+ T cells become helper T cells that regulate immune responses, and CD8+ T cells become CTLs that kill infected or abnormal cells.",
+["Signal 1: TCR + peptide-MHC (II for CD4, I for CD8)","Signal 2: CD28-B7 co-stimulation","Signal 3: cytokines (proliferation, differentiation)","CD4 → helper T cells; CD8 → CTLs"]);
+F(9,"7","The signal 1 for T cell activation is (____); the signal 2 of T cell activation is (____).",[["TCR",["tcr","t cell receptor","t-cell receptor","antigen recognition","mhc"]],["Costimulation",["costim","co-stim","co stim","b7","cd28"]]]);
+F(9,"8","The signal 1 for B cell activation is (____); the signal 2 of B cell activation is (____).",[["BCR-antigen interaction",["bcr","antigen"]],["Interaction between CD40 on B cells and CD40L on activated T cells",["cd40"]]]);
+F(9,"9","The feature of CD8+ T cell-mediated cytotoxicity are (____), (____) and (____).",[["Antigen-specific",["antigen-specific","antigen specific","specific"]],["Contact dependent",["contact","contant"]],["Serial killing",["serial"]]],{any:true});
+F(9,"10","The major events in germinal center are (____), (____), (____) and the differentiation of (____) and (____).",[["Somatic hypermutation",["hypermutation","somatic"]],["Affinity maturation",["affinity"]],["Ig class switching",["class switch","isotype switch","switching"]],["Plasma cells",["plasma"]],["Memory cells",["memory"]]],{any:true});
+F(9,"11","The mechanisms of CTL-mediated cytotoxicity are (____), (____) and (____).",[["Perforin-mediated \"hole punching\"",["perforin"]],["Granzymes-apoptosis",["granzyme"]],["FasL/Fas-apoptosis",["fasl","fas"]]],{any:true});
+F(9,"12","T cell is mainly responsible for the (____) immune response and provide help for (____) immune response.",[["Cellular",["cellular","cell-mediated","cell mediated"]],["Humoral",["humoral","antibody"]]]);
+F(9,"13","The (____) immune response for thymus-dependent antigens.",[["Humoral",["humoral","antibody"]]]);
+F(9,"14","The major events of T cell development in thymus are (____), (____) and (____).",[["Generation of functional TCR",["tcr","rearrange","generation"]],["Positive selection",["positive"]],["Negative selection",["negative"]]],{any:true});
+F(9,"14b","(____) delivers a co-stimulatory signal critical for T cell activation.",[["B7-CD28 interaction",["b7","cd28"]]]);
+M(9,"15","Which one is not the characteristic of memory B cell?",["Long-lived","More easily activated than naive cells","Responsible for secondary responses","Express CD8"],3,"CD8 is a T-cell marker (cytotoxic T cells). B cells do not express it.");
+M(9,"16","The characteristic of primary immune response does not involve",["Long incubation period","Quickly produce antibodies","Low antibody titer","Low antibody affinity"],1,"The primary response has a long lag, low titer and low affinity. Quick antibody production is typical of the secondary response.");
+M(9,"17","Cells participating in humoral immunity induced by TD-Ag are all of following except",["Dendritic cell","Th1 cell","Th2 cell","B cell"],1,"In the guide's scheme, Th2 cells help B cells (humoral response), while Th1 cells mainly drive cellular immunity.");
+M(9,"18","Where does T cell activation occur?",["Lymph node","Bone marrow","Blood","Thymus"],0,"Naive T cells are activated by APCs in secondary lymphoid organs such as lymph nodes. The thymus is where T cells develop.");
+M(9,"19","What kind of T cells helps TD-Ag inducing B cell activation?",["Th1 cell","Th2 cell","CTL","Regulatory T cell"],1,"Th2 cells (helper cells that produce IL-4, IL-5) help B-cell activation and antibody production.");
+M(9,"20","In the immunological synapse:",["The acetylcholine receptor expressed on T cells.","Production of substance P by antigen-presenting cell is a key event","The initial interaction between TCR and MHC is unstable","Adhesion molecule pairs eventually move to the center of the synapse","The B7–CD28 interaction is redundant"],2,"The TCR–peptide-MHC interaction is low-affinity and initially unstable, stabilized by adhesion molecules. Adhesion molecules end up in the outer ring (the TCR sits in the center), and B7–CD28 co-stimulation is essential, not redundant. This is the most defensible option, but confirm with your lecturer.");
+M(9,"21","Which one is the function of Th cells?",["Killing target cells","Antigen presentation","Antibody production","Producing cytokines"],3,"Th cells help other cells mainly by secreting cytokines.");
+M(9,"23","Which of the following is characteristically produced by Th2 cells which provide help for antibody production, but not by Th1 cells?",["IFN-γ","TNF-β","GM-CSF","IL-4","IL-1"],3,"IL-4 is the characteristic Th2 cytokine. IFN-γ and TNF-β are Th1 cytokines.");
+M(9,"24","Prior to class switching, B cells express:",["IgA alone","IgA and IgG","IgM and IgD","IgD alone","No surface Ig"],2,"Naive mature B cells co-express surface IgM and IgD.");
+M(9,"25","TCR complex consist of TCR and (  )",["CD4","CD28","CD3","CD8"],2,"The TCR-CD3 complex: CD3 transduces the signal.");
+M(9,"27","Which of the following cell mainly responsible for the cellular immune response?",["B1 cell","B2 cell","γδT cell","αβT cell"],3,"Conventional αβ T cells are the main mediators of cellular immunity.");
+M(9,"28","Which cell can secrete IL-1?",["Macrophage","Th1 cell","Th2 cell","B cell"],0,"Macrophages are the main source of IL-1.");
+M(9,"29","Which cytokine is an activator of macrophages?",["IFN-γ","IL-2","IL-4","IL-5"],0,"IFN-γ (from Th1 and NK cells) activates macrophages.");
+M(9,"30","Which of the following is the inhibitory receptor of B cell?",["CD32","CD40","BCR","IL-4"],0,"CD32 (FcγRIIB) is the inhibitory receptor of B cells.");
+
+/* ===================== Chapter 11 ===================== */
+E(11,"1","Describe the immunological pathologic mechanism of type Ⅰ hypersensitivity?",
+"Type I is an immediate allergic reaction mediated by IgE.\nFirst exposure (sensitization): allergen is recognized by APCs → activate Th2 cells → IL-4 and IL-13 make B cells switch to IgE → IgE binds FcεRI on mast cells and basophils (sensitized).\nSecond exposure (allergic reaction): allergen cross-links IgE on mast cells → degranulation, release of histamine, leukotrienes, prostaglandins → vasodilation, increased vascular permeability, itching, mucus secretion, bronchoconstriction.\nExamples: allergic rhinitis, bronchial asthma, urticaria, food allergies.",
+["Sensitization: APC → Th2 → IL-4 / IL-13 → IgE","IgE binds FcεRI on mast cells / basophils","Second exposure: allergen cross-links IgE → degranulation","Mediators: histamine, leukotrienes, prostaglandins","Symptoms and examples (rhinitis, asthma, urticaria)"]);
+E(11,"2","Describe the mechanism of type II and type III hypersensitivity.",
+"Type II: IgG or IgM bind directly to antigens on cell surfaces or extracellular matrix. This activates complement (cell lysis), opsonization and phagocytosis, or ADCC. Antibodies may also stimulate or block receptors and change cell function. Examples: hemolytic anemia, myasthenia gravis, Graves' disease.\nType III: soluble antigens combine with IgG or IgM into immune complexes, which deposit in blood vessels, kidneys and joints, activate complement and recruit neutrophils. Neutrophils release enzymes and reactive oxygen species causing inflammation and tissue damage. Examples: SLE, serum sickness, glomerulonephritis.",
+["Type II: IgG/IgM against cell-surface or matrix antigens","Type II: complement lysis, opsonization, ADCC, receptor stimulation or blocking","Type III: soluble antigen + antibody = immune complexes deposit in tissues","Type III: complement + neutrophils release enzymes and ROS","Examples for each (hemolytic anemia, MG, Graves; SLE, serum sickness)"]);
+F(11,"3","SLE mediated by type (____) hypersensitivity, which was initiated by (____).",[["III",["iii","3","three"],true],["Immune complexes (IgG or IgM, soluble antigens)",["immune complex","complex","igg","igm","antigen-antibody","antigen antibody"]]]);
+F(11,"4","Type Ⅳ hypersensitivity is mediated by (____).",[["T cells",["t cell","t-cell","t lymphocyte","cd4","cd8"]]]);
+F(11,"5","Diseases mediated by type Ⅳ hypersensitivity are (____), (____), (____) and (____).",[["Contact dermatitis",["contact dermatitis"]],["Type 1 diabetes mellitus",["diabetes","type 1","t1d","iddm"]],["Mycobacterial infections",["mycobacter","tuberculosis","tb"]],["Multiple sclerosis",["multiple sclerosis","ms"]]],{any:true});
+M(11,"6","Type I hypersensitivity diseases do not include",["Contact dermatitis","Allergic rhinitis","Allergic gastroenteritis","Urticaria"],0,"Contact dermatitis is type IV (T-cell mediated, delayed).");
+M(11,"7","Which one is major mechanism for graves' disease?",["Caused by B1 cells","Self-antibodies against TSH","Self-antibodies against receptor for TSH","Low level production of T3, T4"],2,"Graves' disease: stimulating autoantibodies against the TSH receptor (type II hypersensitivity), causing hyperthyroidism.");
+M(11,"8","Which types of hypersensitivity is mediated by T lymphocytes?",["Glomerulonephritis","Infective hypersensitivity","Hemolytic anemia","Urticaria"],1,"Infection allergy (e.g. tuberculin reaction) is type IV, T-cell mediated. Glomerulonephritis is type III, hemolytic anemia type II, urticaria type I.");
+M(11,"9","SLE mediated mainly by type (  ) hypersensitivity, which was initiated by (  ).",["Type Ⅰ hypersensitivity, IgE","Type Ⅱ hypersensitivity, IgG and IgM","Type Ⅲ hypersensitivity, IgG and IgM","Type Ⅳ hypersensitivity, CD4+ T cells","Type Ⅳ hypersensitivity, CD8+ T cells"],2,"SLE is an immune complex disease (type III) involving IgG / IgM.");
+M(11,"10","Type Ⅳ hypersensitivity is mediated by (  ).",["IgE","IgG and IgM","only IgM","CD4+ T cells and CD8+ T cells","only CD8+ T cells"],3,"Type IV (delayed) is mediated by CD4+ and CD8+ T cells.");
+M(11,"11","Which disease is not associated with antibodies?",["Immediate hypersensitivity","Myasthenia gravis","SLE","Infection by T.B."],3,"Tuberculosis hypersensitivity is T-cell mediated (type IV). The others are antibody-mediated.");
+
+/* ===================== Chapter 12 ===================== */
+E(12,"1","Describe the mechanism of autoimmunity.",
+"Autoimmunity occurs when the immune system loses self-tolerance and mistakenly recognizes the body's own components as foreign. This activates autoreactive T and B lymphocytes: B cells produce autoantibodies, while T cells cause inflammation or directly destroy target cells. The result is tissue damage and autoimmune disease. Genetic, environmental, hormonal and infectious factors may contribute.",
+["Loss of self-tolerance","Autoreactive T and B cells activated","B cells: autoantibodies; T cells: inflammation or direct killing","Tissue damage; contributing factors: genetic, environmental, hormonal, infection"]);
+M(12,"2","Which of the following is a non-organ-specific (systemic) autoimmune disease:",["Myasthenia gravis","Rheumatoid Arthritis","Hashimoto's thyroiditis","Pernicious anemia","Insulin-dependent diabetes mellitus"],1,"Rheumatoid arthritis is systemic. The others are organ-specific.");
+M(12,"3","Systemic lupus erythematosus (SLE) has been shown to be mainly associated with",["antigen-antibody complex","Th1 cells","red blood cells","CTLs"],0,"SLE is an immune-complex (type III) disease.");
+M(12,"4","The characteristics of autoimmune diseases do NOT include",["High titer autoimmune antibody or auto-sensitized lymphocytes in vivo","Independent of age and sex","Repeatedly paroxysm, chronic deferment","Hereditary tendency"],1,"Autoimmune diseases depend on age and sex (e.g. more common in women) and often have a hereditary tendency.");
+M(12,"5","Non-organ specific autoimmune diseases include",["Chronic thyroiditis","Chronic ulcerative colitis","Rheumatoid arthritis","Myasthenia gravis"],2,"Rheumatoid arthritis is a systemic autoimmune disease.");
+
+const DATA = {single:[], fill:[], essay:[]};
+ITEMS.forEach(x=>DATA[x.type].push(x));
+
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const norm = s => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[⁺]/g,"+").replace(/[⁻]/g,"-").replace(/[^a-z0-9+\-\/.,\s]/g,"").replace(/\s+/g," ").trim();
+const TYPES = META.types;
+const hasStar = Object.values(DATA).some(a=>a.some(x=>x.p));
+let onlyStar = false;
+let cfg = {shuffle: !META.exact, chapters: ""};
+const isOrdered = ()=> META.exact && !cfg.shuffle;
+const inCh = s => !cfg.chapters || s.ch===cfg.chapters;
+
+/* ---------- build one attempt (shuffles questions and answer options every time) ---------- */
+function buildAttempt(all){
+  const list = [];
+  const ordered = isOrdered();
+  TYPES.forEach(T => {
+    const type = T.key, kind = T.kind;
+    let pool = DATA[type].filter(inCh);
+    if(!ordered) pool = shuffle(pool);
+    if(!all && !META.exact) pool = pool.slice(0, T.pick);
+    pool.forEach(src => {
+      const o = Object.assign({type, kind}, src);
+      if(kind==="single"){
+        if(src.o){ o.opts = src.o.map((t,i)=>({t,ok:i===src.a})); if(!ordered) o.opts = shuffle(o.opts); }
+        else o.opts = shuffle([{t:src.c,ok:true}].concat(src.w.map(t=>({t,ok:false}))));
+      } else if(kind==="multi"){
+        o.opts = shuffle(src.c.map(t=>({t,ok:true})).concat(src.w.map(t=>({t,ok:false}))));
+      } else if(kind==="self"){
+        o.ticks = src.k.map(()=>false);
+      }
+      o.user = kind==="multi" ? [] : (kind==="single" ? null : (kind==="fill" ? src.b.map(()=>"") : ""));
+      o.override = false;
+      list.push(o);
+    });
+  });
+  if(ordered) list.sort((a,b)=>a.seq-b.seq);
+  return list;
+}
+let Q = [];
+let idx = 0;
+const typeOf = k => TYPES.find(t=>t.key===k);
+
+/* ---------- scoring ---------- */
+function points(q){
+  if(q.kind==="single") return q.user!==null && q.opts[q.user].ok ? 1 : 0;
+  if(q.kind==="multi"){
+    const need = q.opts.filter(o=>o.ok).length;
+    return q.user.length===need && q.user.every(i=>q.opts[i].ok) ? 1 : 0;
+  }
+  if(q.kind==="self") return q.ticks.filter(Boolean).length / q.ticks.length;
+  if(q.kind==="fill"){ if(q.override) return 1; return q.b.filter((b,i)=>blankOK(q,i)).length / q.b.length; }
+  if(q.kind==="typed"){
+    if(q.override) return 1;
+    const u = norm(q.user); if(!u) return 0;
+    return q.acc.some(a => q.exact ? u===norm(a) : u.includes(norm(a))) ? 1 : 0;
+  }
+  return 0;
+}
+function blankHit(b,u,exactAll){ u=norm(u); if(!u) return false; return b.acc.some(a=> (b.exact||exactAll) ? u===norm(a) : u.includes(norm(a))); }
+function blankOK(q,i){
+  if(q.override) return true;
+  const u=q.user[i];
+  if(blankHit(q.b[i],u,q.exact)) return true;
+  return q.any ? q.b.some(b2=>blankHit(b2,u,q.exact)) : false;
+}
+function answered(q){
+  if(q.kind==="fill") return q.user.some(x=>x.trim()!=="");
+  if(q.kind==="single") return q.user!==null;
+  if(q.kind==="multi") return q.user.length>0;
+  return q.user.trim()!=="";
+}
+
+/* ---------- shared renderers ---------- */
+function hz(t){ return (typeof NAMES!=="undefined" && NAMES[t]) ? `${esc(t)} <span class="hz">${NAMES[t]}</span>` : esc(t); }
+function optionsHTML(q, reveal){
+  const letters = "ABCDEFGH";
+  return q.opts.map((o,i)=>{
+    let cls = "opt" + (q.kind==="multi"?" multi":"");
+    const picked = q.kind==="multi" ? q.user.includes(i) : q.user===i;
+    if(reveal){ if(o.ok) cls += " ok"; else if(picked) cls += " bad"; }
+    else if(picked) cls += " sel";
+    return `<button class="${cls}" data-i="${i}" ${reveal?"disabled":""}><span class="m"></span><span><b>${letters[i]}.</b> ${hz(o.t)}</span></button>`;
+  }).join("");
+}
+function heading(q){
+  return `<span class="tag type">${esc(typeOf(q.type).label)}</span><span class="tag">${esc(q.t||"Exam sample")}</span>`
+    + (q.n ? `<span class="tag gd">📘 Guide ${esc(q.n)}</span>` : "")
+    + (q.p ? `<span class="tag star">⭐ Exam-certain herb</span>` : "")
+    + (q.src ? `<span class="tag ex">📌 ${esc(q.src)} (slide 9-10)</span>` : "");
+}
+function fillHTML(q, mode, answer){
+  const parts = q.q.split("(____)"); let h = "";
+  parts.forEach((p,i)=>{
+    h += esc(p);
+    if(i<q.b.length){
+      if(answer || mode==="study") h += `<span class="fb ok">${esc(q.b[i].show)}</span>`;
+      else if(mode==="input") h += `<input type="text" class="blank" data-b="${i}" value="${esc(q.user[i])}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…">`;
+      else { const ok=blankOK(q,i); h += `<span class="fb ${ok?"ok":"bad"}">${q.user[i].trim()?esc(q.user[i]):"(blank)"}</span>`; }
+    }
+  });
+  return h;
+}
+function qText(q, mode){
+  if(q.kind==="fill") return fillHTML(q, mode||"study");
+  if(q.term) return "Explain this term in your own words: <u>"+esc(q.term)+"</u>";
+  return esc(q.q);
+}
+
+function controlsHTML(){
+  if(!META.exact) return "";
+  const chs = META.chapters||[];
+  return `<div style="margin:12px 0"><label class="hint" for="chsel" style="display:block">Chapter</label><select id="chsel"><option value="">All chapters</option>${chs.map(c=>`<option value="${esc(c)}" ${cfg.chapters===c?"selected":""}>${esc(c)}</option>`).join("")}</select>
+  <label class="kp"><input type="checkbox" id="shuf" ${cfg.shuffle?"checked":""}><span>Shuffle questions and answer choices (off = same order and letters as your study guide)</span></label></div>`;
+}
+function wireControls(after){
+  if(!$("#chsel")) return;
+  $("#chsel").onchange = e=>{cfg.chapters=e.target.value; after();};
+  $("#shuf").onchange = e=>{cfg.shuffle=e.target.checked; after();};
+}
+const totalNow = ()=> META.exact ? TYPES.reduce((s,T)=>s+DATA[T.key].filter(inCh).length,0) : TOTAL;
+
+/* ======================================================= */
+/*                      STUDY MODE                          */
+/* ======================================================= */
+function renderStudy(){
+  const list = Q.map((q,i)=>[q,i]).filter(([q])=>!onlyStar || q.p);
+  $("#sub").textContent = `Study mode · answers and explanations shown · ${list.length} questions`;
+  $("#barfill").style.width = "100%";
+  let html = `<div class="card"><p class="hint" style="margin:0">Green = correct answer. ${META.exact?'Order and letters match your study guide unless you turn on Shuffle.':'Every time you open or reshuffle this page, the order and answer choices are randomized.'} Want to test yourself? Tap Menu and choose Quiz mode.</p>
+  <div class="toolbar" style="margin:12px 0 0"><button class="btn small" id="reshuf">🔀 Reshuffle</button>${hasStar?`<button class="btn small ${onlyStar?"":"sec"}" id="star">⭐ ${onlyStar?"Showing exam-certain only":"Show only exam-certain herbs"}</button>`:""}<button class="btn small sec" id="top">Jump to top</button></div>${controlsHTML()}</div>`;
+  let n = 0, lastType = null;
+  const ord = isOrdered();
+  list.forEach(([q])=>{
+    const gk = ord ? q.ch : q.type;
+    if(gk!==lastType){
+      const cnt = list.filter(([x])=>(ord?x.ch:x.type)===gk).length;
+      html += `<div class="sec-h">${esc(ord ? gk : typeOf(q.type).label)} (${cnt})</div>`; lastType = gk;
+    }
+    n++;
+    html += `<div class="card"><div>${heading(q)}<span class="tag" style="background:#f1f5f9;color:#475569">#${n}</span></div><div class="q">${qText(q,"study")}</div>`;
+    if(q.kind==="fill"){
+      if(q.e) html += `<div class="exp"><b>Note:</b> ${esc(q.e)}</div>`;
+    } else if(q.kind==="single"||q.kind==="multi"){
+      if(q.kind==="multi") html += `<p class="hint">Choose TWO correct answers.</p>`;
+      html += optionsHTML(q,true);
+      html += `<div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+    } else if(q.kind==="self"){
+      html += `<div class="ans"><b>Model answer:</b> ${esc(q.a)}</div><div class="exp"><b>Key points</b><ul class="k">${q.k.map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>`;
+    } else {
+      html += `<div class="ans"><b>Answer:</b> ${esc(q.show)}</div><div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+    }
+    html += `</div>`;
+  });
+  html += `<div class="center" style="margin:10px 0 24px"><button class="btn" id="reshuf2">🔀 Reshuffle &amp; study again</button></div>`;
+  app.innerHTML = html;
+  $("#reshuf").onclick = $("#reshuf2").onclick = ()=>{Q = buildAttempt(true); renderStudy(); window.scrollTo(0,0);};
+  if($("#star")) $("#star").onclick = ()=>{onlyStar=!onlyStar; renderStudy(); window.scrollTo(0,0);};
+  $("#top").onclick = ()=>window.scrollTo({top:0,behavior:"smooth"});
+  wireControls(()=>{Q = buildAttempt(true); renderStudy(); window.scrollTo(0,0);});
+}
+
+/* ======================================================= */
+/*                       TEST MODE                          */
+/* ======================================================= */
+const TOTAL = TYPES.reduce((s,t)=>s+t.pick,0);
+function renderStart(){
+  $("#sub").textContent = "Quiz mode · answer first, see your score at the end";
+  $("#barfill").style.width = "0";
+  app.innerHTML = `<div class="card">
+    <h2 style="margin-top:0">Ready?</h2>
+    <p>This quiz has <b>${totalNow()} questions</b>:</p>
+    <table>${TYPES.map(t=>`<tr><td>${esc(t.label)}${t.hint?` <span class="hint" style="margin:0">(${esc(t.hint)})</span>`:""}</td><td>${META.exact?DATA[t.key].filter(inCh).length:t.pick}</td></tr>`).join("")}</table>${controlsHTML()}
+    <ul class="k">${META.exact?'':'<li>Answer options are shuffled every attempt.</li>'}<li>You can go back and change answers before you submit.</li><li>Your score and explanations appear at the end.</li>${(META.intro||[]).map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="nav" style="margin-top:16px"><button class="btn" id="go">Start quiz</button></div></div>`;
+  $("#go").onclick = ()=>{Q = buildAttempt(false); idx = 0; if(!Q.length) return; renderQ();};
+  wireControls(renderStart);
+}
+
+function renderQ(){
+  const q = Q[idx];
+  const done = Q.filter(answered).length;
+  $("#sub").textContent = `Question ${idx+1} of ${Q.length} · answered ${done}`;
+  $("#barfill").style.width = ((idx+1)/Q.length*100)+"%";
+  let body = `<div class="card">${heading(q)}<div class="q">${qText(q,"input")}</div>`;
+  if(q.kind==="fill"){
+    body += `<p class="hint">Type the missing word(s) in each blank.</p>`;
+  } else if(q.kind==="single"||q.kind==="multi"){
+    if(q.kind==="multi") body += `<p class="hint">Choose TWO answers.</p>`;
+    body += optionsHTML(q,false);
+  } else if(q.kind==="typed"){
+    body += `<input type="text" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer" value="${esc(q.user)}">`;
+  } else {
+    body += `${q.note?`<p class="hint">${esc(q.note)}</p>`:""}<p class="hint">Write your answer. After submitting, you will compare it with the model answer and tick the key points you covered.</p><textarea id="inp" placeholder="Your answer...">${esc(q.user)}</textarea>`;
+  }
+  body += `</div><div class="nav"><button class="btn sec" id="prev" ${idx===0?"disabled":""}>← Back</button>`;
+  body += idx===Q.length-1 ? `<button class="btn" id="submit">Submit ✓</button>` : `<button class="btn" id="next">Next →</button>`;
+  body += `</div>`;
+  app.innerHTML = body;
+  window.scrollTo(0,0);
+
+  if(q.kind==="single"){
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{q.user=+b.dataset.i; app.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");});
+  } else if(q.kind==="multi"){
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i, p=q.user.indexOf(i);
+      if(p>=0){q.user.splice(p,1);b.classList.remove("sel");}
+      else{ if(q.user.length>=2){const first=q.user.shift(); app.querySelector(`.opt[data-i="${first}"]`).classList.remove("sel");} q.user.push(i); b.classList.add("sel"); }
+    });
+  } else if(q.kind==="fill"){
+    app.querySelectorAll("input.blank").forEach(i=>i.oninput=e=>{q.user[+i.dataset.b]=e.target.value;});
+  } else {
+    $("#inp").oninput = e=>{q.user = e.target.value;};
+  }
+  $("#prev").onclick = ()=>{idx--; renderQ();};
+  if($("#next")) $("#next").onclick = ()=>{idx++; renderQ();};
+  if($("#submit")) $("#submit").onclick = ()=>{
+    const left = Q.length - Q.filter(answered).length;
+    if(left>0 && !confirm(`${left} question(s) are still unanswered. Submit anyway?`)) return;
+    if(Q.some(q=>q.kind==="self")) renderSelfCheck(); else renderResults();
+  };
+}
+
+/* Step between: self-check for written (key-point) questions */
+function renderSelfCheck(){
+  const items = Q.filter(q=>q.kind==="self");
+  $("#sub").textContent = "Self-check · written answers";
+  $("#barfill").style.width = "100%";
+  let html = `<div class="card"><h3 style="margin-top:0">Self-check: written answers</h3><p class="hint">Compare your answer with the model answer. Tick each key point you covered. Each question is worth 1 point, split across its key points.</p></div>`;
+  items.forEach((q,ti)=>{
+    html += `<div class="card">${heading(q)}<div class="q">${qText(q)}</div>
+      <p class="hint" style="margin-bottom:4px">Your answer:</p><div class="exp" style="margin:0 0 10px">${q.user.trim()?esc(q.user):"<i>(blank)</i>"}</div>
+      <div class="ans"><b>Model answer:</b> ${esc(q.a)}</div>
+      <p style="margin:10px 0 0"><b>Key points I covered:</b></p>
+      ${q.k.map((k,ki)=>`<label class="kp"><input type="checkbox" data-t="${ti}" data-k="${ki}" ${q.ticks[ki]?"checked":""}><span>${esc(k)}</span></label>`).join("")}</div>`;
+  });
+  html += `<div class="nav" style="margin-bottom:24px"><button class="btn sec" id="back">← Back to quiz</button><button class="btn" id="fin">See my score</button></div>`;
+  app.innerHTML = html; window.scrollTo(0,0);
+  app.querySelectorAll("input[type=checkbox]").forEach(c=>c.onchange=()=>{items[+c.dataset.t].ticks[+c.dataset.k]=c.checked;});
+  $("#back").onclick = ()=>{idx=Q.length-1; renderQ();};
+  $("#fin").onclick = ()=>{renderResults();};
+}
+
+function renderResults(){
+  const total = Q.reduce((s,q)=>s+points(q),0);
+  const pct = total/Q.length*100;
+  const msg = pct>=85?"Excellent work! 🎉":pct>=70?"Good job, keep polishing! 👍":pct>=50?"Getting there. Review the explanations below.":"Keep studying. The explanations below will help.";
+  $("#sub").textContent = "Results";
+  $("#barfill").style.width = "100%";
+  const secs = TYPES.map(T=>{
+    const qs = Q.filter(q=>q.type===T.key);
+    return {t:T.label, got: qs.reduce((s,q)=>s+points(q),0), n: qs.length};
+  });
+  const r1 = x=>Math.round(x*10)/10;
+  let html = `<div class="card score"><div class="sm">Your score</div><div class="big">${pct.toFixed(1).replace(/\.0$/,"")}<span style="font-size:24px">/100</span></div>
+    <div class="sm">${r1(total)} of ${Q.length} points</div><p><b>${msg}</b></p>
+    <table><tr><th>Section</th><th>Points</th></tr>${secs.map(s=>`<tr><td>${esc(s.t)}</td><td>${r1(s.got)} / ${s.n}</td></tr>`).join("")}</table>
+    <div class="nav" style="margin-top:14px"><button class="btn" id="again">🔀 Try again${META.exact&&!cfg.shuffle?'':' (reshuffled)'}</button></div></div>`;
+  html += `<div class="sec-h">Review &amp; explanations</div>`;
+  Q.forEach((q,qi)=>{
+    const p = points(q);
+    const pill = p>=1 ? `<span class="pill ok">Correct</span>` : p>0 ? `<span class="pill part">Partial ${Math.round(p*100)}%</span>` : `<span class="pill bad">${answered(q)?"Wrong":"Unanswered"}</span>`;
+    html += `<div class="card"><div>${heading(q)}<span class="tag" style="background:#f1f5f9;color:#475569">#${qi+1}</span> ${pill}</div><div class="q">${qText(q,"review")}</div>`;
+    if(q.kind==="fill"){
+      html += `<div class="ans"><b>Correct answer:</b> ${fillHTML(q,"study",true)}</div>`+(q.e?`<div class="exp"><b>Note:</b> ${esc(q.e)}</div>`:"");
+      if(p<1) html += `<div style="margin-top:10px"><button class="btn small sec ovr" data-i="${qi}">My answers were right (synonym / typo)</button></div>`;
+      else if(q.override) html += `<div style="margin-top:10px"><button class="btn small sec ovr" data-i="${qi}">Undo manual mark</button></div>`;
+    } else if(q.kind==="single"||q.kind==="multi"){
+      html += optionsHTML(q,true);
+      html += `<div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+    } else if(q.kind==="typed"){
+      html += `<p style="margin:0 0 6px"><b>Your answer:</b> ${q.user.trim()?esc(q.user):"<i>(blank)</i>"}</p><div class="ans"><b>Correct answer:</b> ${esc(q.show)}</div><div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+      if(p<1) html += `<div style="margin-top:10px"><button class="btn small sec ovr" data-i="${qi}">My answer was right (synonym / typo)</button></div>`;
+      else if(q.override) html += `<div style="margin-top:10px"><button class="btn small sec ovr" data-i="${qi}">Undo manual mark</button></div>`;
+    } else {
+      html += `<p style="margin:0 0 6px"><b>Your answer:</b> ${q.user.trim()?esc(q.user):"<i>(blank)</i>"}</p><div class="ans"><b>Model answer:</b> ${esc(q.a)}</div><div class="exp"><b>Key points</b><ul class="k">${q.k.map((k,ki)=>`<li>${q.ticks[ki]?"✅":"⬜"} ${esc(k)}</li>`).join("")}</ul></div>`;
+    }
+    html += `</div>`;
+  });
+  html += `<div class="center" style="margin:10px 0 24px"><button class="btn" id="again2">🔀 Try again${META.exact&&!cfg.shuffle?'':' (reshuffled)'}</button></div>`;
+  app.innerHTML = html; window.scrollTo(0,0);
+  $("#again").onclick = $("#again2").onclick = ()=>{renderStart();};
+  app.querySelectorAll(".ovr").forEach(b=>b.onclick=()=>{const q=Q[+b.dataset.i]; q.override=!q.override; const y=window.scrollY; renderResults(); window.scrollTo(0,y);});
+}
+
+/* ---------- home / boot ---------- */
+function inQuiz(){ return $("#sub").textContent.startsWith("Question "); }
+function renderHome(){
+  $("#homebtn").style.display = "none";
+  $("#sub").textContent = META.subtitle;
+  $("#barfill").style.width = "0";
+  app.innerHTML = `<div class="card"><h2 style="margin-top:0">${esc(META.title)}</h2>
+    <p style="margin-top:0">${META.exact?`${totalNow()} questions, same order as your study guide. You can pick a chapter inside each mode.`:`${TOTAL} questions in Quiz mode.`} Pick how you want to practice:</p>
+    <button class="opt" id="m-study" style="border-color:var(--pri)"><span style="font-size:26px">📖</span><span><b>Study mode</b><br><span class="hint" style="margin:0">All answers and explanations are already shown. Good for reading and memorizing.</span></span></button>
+    <button class="opt" id="m-test" style="border-color:var(--pri)"><span style="font-size:26px">📝</span><span><b>Quiz mode</b><br><span class="hint" style="margin:0">Answer first, get your score (0-100) at the end, then review with explanations.</span></span></button>
+    <p class="hint" style="margin-top:12px">${META.exact?"Default order matches your study guide. Turn on Shuffle if you want a random order.":"Question order and answer choices are shuffled every time."}</p></div>
+    <div class="center"><a href="index.html" style="color:var(--pri);font-weight:600">← Back to Charlene Classes</a></div>`;
+  $("#m-study").onclick = ()=>{Q = buildAttempt(true); $("#homebtn").style.display="block"; renderStudy(); window.scrollTo(0,0);};
+  $("#m-test").onclick = ()=>{$("#homebtn").style.display="block"; renderStart();};
+}
+$("#homebtn").onclick = ()=>{
+  if(inQuiz() && !confirm("Leave the quiz and go back to the menu? Your answers will be lost.")) return;
+  renderHome();
+};
+$("#classes").onclick = e=>{ if(inQuiz() && !confirm("Leave the quiz and go back to Charlene Classes? Your answers will be lost.")) e.preventDefault(); };
+renderHome();
+</script>
+</body>
+</html>
