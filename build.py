@@ -1,0 +1,9 @@
+import pathlib,re
+r=pathlib.Path(__file__).parent
+t=(r/"src/template.html").read_text(encoding="utf-8")
+def build(out,meta,data,title,color,color2,tagbg,selbg):
+    d=((r/"src"/meta).read_text(encoding="utf-8") if meta else "")+(r/"src"/data).read_text(encoding="utf-8")
+    h=t.replace("__DATA__",d).replace("__TITLE__",title).replace("__COLOR2__",color2).replace("__COLOR__",color).replace("__TAGBG__",tagbg).replace("__SELBG__",selbg)
+    (r/out).write_text(h,encoding="utf-8"); print(out,len(h)//1024,"KB")
+build("physiology.html","physiology-meta.js","physiology-data.js","Human Physiology","#0f766e","#14b8a6","#ccfbf1","#f0fdfa")
+build("materia-medica.html",None,"materia-data.js","Materia Medica","#15803d","#22c55e","#dcfce7","#f0fdf4")

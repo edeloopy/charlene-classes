@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>Human Physiology · Charlene Classes</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--mute:#64748b;--pri:#0f766e;--pri2:#14b8a6;--tagbg:#ccfbf1;--selbg:#f0fdfa;--ok:#16a34a;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--line:#e2e8f0;--warn:#d97706;--warnbg:#fef3c7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--pri);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header h1{margin:0;font-size:17px}
+header .sub{font-size:12px;opacity:.9}
+.hbtn{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+.bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .25s}
+main{max-width:720px;margin:0 auto;padding:14px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--pri);background:var(--tagbg);border-radius:999px;padding:2px 10px;margin:0 6px 8px 0}
+.tag.type{color:#4338ca;background:#e0e7ff}
+.tag.star{color:#92400e;background:#fef3c7}
+.tag.ex{color:#9d174d;background:#fce7f3}
+.q{font-size:18px;font-weight:600;margin:4px 0 12px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font:inherit;color:inherit;cursor:pointer}
+.opt:active{transform:scale(.99)}
+.opt .m{flex:0 0 22px;height:22px;border:2px solid #94a3b8;border-radius:50%;margin-top:1px}
+.opt.multi .m{border-radius:6px}
+.opt.sel{border-color:var(--pri);background:var(--selbg)}
+.opt.sel .m{background:var(--pri);border-color:var(--pri);box-shadow:inset 0 0 0 3px #fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .m{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px #fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad .m{background:var(--bad);border-color:var(--bad);box-shadow:inset 0 0 0 3px #fff}
+.opt[disabled]{cursor:default}
+.hz{color:var(--mute);font-weight:400}
+textarea,input[type=text]{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:120px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--pri)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:13px 18px;background:var(--pri);color:#fff;cursor:pointer}
+.btn.sec{background:#e2e8f0;color:var(--ink)}
+.btn.small{padding:8px 12px;font-size:14px}
+.btn[disabled]{opacity:.45}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:6px}
+.nav .btn{flex:1}
+.exp{background:#f8fafc;border-left:4px solid var(--pri2);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px;white-space:pre-line}
+.ans{background:var(--okbg);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px;white-space:pre-line}
+.hint{color:var(--mute);font-size:14px;margin:0 0 8px}
+.score{text-align:center}
+.score .big{font-size:56px;font-weight:800;color:var(--pri);line-height:1.1}
+.score .sm{color:var(--mute)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right}
+.sec-h{font-size:19px;font-weight:700;margin:22px 4px 10px;color:var(--pri)}
+.pill{display:inline-block;border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.bad{background:var(--badbg);color:var(--bad)}
+.pill.part{background:var(--warnbg);color:var(--warn)}
+.kp{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px}
+.kp input{width:22px;height:22px;margin-top:2px;flex:0 0 22px}
+.center{text-align:center}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+ul.k{margin:6px 0 0 18px;padding:0}
+.exp ul.k{white-space:normal}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>Human Physiology</h1><div style="display:flex;gap:6px"><button id="homebtn" class="hbtn" style="display:none">☰ Menu</button><a id="classes" class="hbtn" href="index.html">🏠</a></div></div>
+  <div class="sub" id="sub"></div>
+  <div class="bar"><i id="barfill"></i></div>
+</header>
+<main id="app"></main>
+
+<script>
+const NAMES = {};
+const META = {
+  title:"Human Physiology", subtitle:"Physiology review list",
+  color:"#0f766e", color2:"#14b8a6", tagbg:"#ccfbf1", selbg:"#f0fdfa",
+  types:[
+    {key:"single", kind:"single", label:"Single choice", pick:30},
+    {key:"multi", kind:"multi", label:"Double choice", hint:"pick 2", pick:10},
+    {key:"terms", kind:"self", label:"Term explanation", hint:"write and self-check", pick:10},
+    {key:"short", kind:"typed", label:"Short answer", hint:"type it", pick:10}
+  ],
+  intro:["Term explanations are self-checked against key points."]
+};
+/* Question bank. Single choice: c = correct, w = wrong options. Multi: c = [2 correct], w = wrong. */
+const DATA = {
+  single: [
+    {t:"Intro & Cell", q:"Which statement best defines homeostasis?", c:"The ability to maintain a relatively stable internal environment despite continuous changes in external and internal conditions", w:["The ability to keep the external environment constant","The continuous amplification of every change in the body","The process of producing ATP from nutrients"], e:"Homeostasis keeps variables (temperature, pH, ions, blood pressure) within a narrow physiological range, which is essential for normal cell and organ function."},
+    {t:"Intro & Cell", q:"Most homeostatic control works through which mechanism?", c:"Negative feedback", w:["Positive feedback","Feed-forward amplification only","Random compensation without a set-point"], e:"In negative feedback, a deviation triggers responses that reverse the change back toward the set-point. Positive feedback (childbirth, blood clotting) is rare and amplifies change."},
+    {t:"Intro & Cell", q:"The Na⁺-K⁺-ATPase moves ions in which ratio?", c:"3 Na⁺ out and 2 K⁺ in", w:["2 Na⁺ out and 3 K⁺ in","3 Na⁺ in and 2 K⁺ out","1 Na⁺ out and 1 K⁺ in"], e:"It is a primary active pump: ATP directly powers the export of 3 Na⁺ and the import of 2 K⁺, which also adds a small electrogenic contribution to the negative RMP."},
+    {t:"Intro & Cell", q:"Secondary active transport differs from primary active transport because it:", c:"Uses the ion gradient built by a primary pump instead of ATP directly", w:["Needs no carrier protein at all","Moves substances down their concentration gradient without energy","Only moves very large particles by vesicles"], e:"Symport (same direction) and antiport (opposite direction) harness the Na⁺ gradient created by the Na⁺-K⁺-ATPase. Bulk transport (endo/exocytosis) is a different category."},
+    {t:"Intro & Cell", q:"What is the major cause of the resting membrane potential in a neuron (about −70 mV)?", c:"High resting permeability to K⁺, so K⁺ diffuses out and leaves the inside negative", w:["High resting permeability to Na⁺, so Na⁺ floods in","Opening of voltage-gated Ca²⁺ channels","Active pumping of Cl⁻ out of the cell by ATP"], e:"At rest the membrane is far more permeable to K⁺ than to Na⁺. K⁺ leaves down its gradient, leaving negative charges inside. Na⁺ leakage is minimal."},
+    {t:"Intro & Cell", q:"The depolarization phase of an action potential is caused by:", c:"Opening of voltage-gated Na⁺ channels with massive Na⁺ influx", w:["Opening of voltage-gated K⁺ channels with K⁺ efflux","Closing of all ion channels","Activity of the Na⁺-K⁺-ATPase only"], e:"When threshold is reached, voltage-gated Na⁺ channels open, Na⁺ rushes in and the membrane may overshoot above 0 mV. K⁺ efflux then drives repolarization."},
+    {t:"Intro & Cell", q:"Saltatory conduction occurs in:", c:"Myelinated axons, with the signal jumping between nodes of Ranvier", w:["Unmyelinated axons, regenerating at every membrane segment","Dendrites only, using graded potentials","Muscle fibres only, via T-tubules"], e:"Myelin insulates most of the axon and ion channels concentrate at nodes of Ranvier. This is faster and more energy-efficient than continuous conduction in unmyelinated axons."},
+    {t:"Muscle", q:"At the neuromuscular junction, the motor neuron releases ______ which binds to nicotinic receptors on the muscle.", c:"Acetylcholine (ACh)", w:["Dopamine","Norepinephrine","Glutamate"], e:"ACh binding to postsynaptic nicotinic receptors causes Na⁺ influx, producing the end-plate potential (EPP) that triggers the muscle fibre action potential."},
+    {t:"Muscle", q:"In skeletal muscle excitation-contraction coupling, released Ca²⁺ binds to:", c:"Troponin", w:["Tropomyosin","Myosin heavy chain","Acetylcholine receptor"], e:"Ca²⁺ binds troponin, tropomyosin shifts and exposes actin binding sites, and myosin cross-bridge cycling generates contraction."},
+    {t:"Blood", q:"Plasma colloid osmotic (oncotic) pressure is produced mainly by:", c:"Plasma albumin", w:["Sodium and chloride ions","Red blood cells","Fibrinogen only"], e:"Albumin pulls fluid back into capillaries. Small ions (Na⁺, Cl⁻) produce the crystalloid osmotic pressure instead."},
+    {t:"Blood", q:"What is the correct sequence of hemostasis?", c:"Vascular spasm → platelet plug formation → blood coagulation", w:["Blood coagulation → vascular spasm → platelet plug formation","Platelet plug formation → fibrinolysis → vascular spasm","Vascular spasm → fibrinolysis → platelet plug formation"], e:"First local vasoconstriction, then platelets adhere and aggregate, then the cascade converts fibrinogen to a fibrin mesh. Fibrinolysis comes later to dissolve the clot."},
+    {t:"Blood", q:"An Rh-negative individual produces anti-Rh antibodies after exposure to:", c:"Rh-positive blood", w:["Rh-negative blood","Type O plasma","Any crystalloid solution"], e:"Rh-negative people do not have natural anti-Rh antibodies but make them after exposure to Rh-positive blood. Transfusion mismatch causes agglutination and hemolysis."},
+    {t:"Circulation", q:"The normal primary pacemaker of the heart and its typical rate:", c:"SA node, about 60-100 beats/min", w:["AV node, about 60-100 beats/min","Purkinje fibres, about 60-100 beats/min","SA node, about 15-40 beats/min"], e:"The SA node is the primary pacemaker (60-100/min). AV node fires ~40-60/min and Purkinje fibres ~15-40/min, acting as ectopic pacemakers if the SA node fails."},
+    {t:"Circulation", q:"Which phase of the ventricular myocyte action potential is the plateau?", c:"Phase 2", w:["Phase 0","Phase 1","Phase 4"], e:"Phase 2 has balanced inward Ca²⁺ and outward K⁺ current. This long plateau underlies the long refractory period. Phase 0 is fast Na⁺ influx, phase 3 is K⁺-driven repolarization, phase 4 is rest."},
+    {t:"Circulation", q:"Why can the heart NOT undergo tetanus?", c:"Its refractory period lasts almost as long as the contraction", w:["It has no troponin","Its action potential is very short","It lacks a sarcoplasmic reticulum"], e:"Because the cardiac refractory period nearly matches the contraction time, the heart must relax between beats, which allows it to fill."},
+    {t:"Circulation", q:"The first heart sound (S1) is caused by:", c:"Closure of the AV valves at the start of ventricular systole", w:["Closure of the semilunar valves at the start of ventricular diastole","Opening of the AV valves during ventricular filling","Atrial depolarization"], e:"S1 = AV valve closure (start of ventricular systole). S2 = semilunar valve closure (start of ventricular diastole). Valves move passively with pressure gradients."},
+    {t:"Circulation", q:"A person has a stroke volume of 70 mL and a heart rate of 80 beats/min. What is the cardiac output?", c:"5.6 L/min", w:["0.9 L/min","56 L/min","150 mL/min"], e:"CO = SV × HR = 70 mL × 80 = 5600 mL/min = 5.6 L/min, which is within the normal 4-6 L/min."},
+    {t:"Circulation", q:"Which factor is the MOST powerful determinant of vascular resistance?", c:"Vessel radius (R ∝ 1/r⁴)", w:["Vessel length","Blood viscosity","Total blood volume"], e:"Because R ∝ 1/r⁴, a small change in radius causes a huge change in resistance. Arterioles are the main site of total peripheral resistance."},
+    {t:"Circulation", q:"When arterial blood pressure rises, the baroreceptor reflex causes:", c:"Increased parasympathetic and decreased sympathetic activity, lowering heart rate and dilating vessels", w:["Increased sympathetic and decreased parasympathetic activity","Release of renin and vasoconstriction","Increased heart rate and venoconstriction"], e:"Baroreceptors (carotid sinus, aortic arch) signal the medulla. The response lowers HR, dilates arterioles and veins, and BP falls. A BP drop causes the opposite."},
+    {t:"Respiration", q:"Surfactant is secreted by ______ and its main effect is to ______.", c:"alveolar type II cells; reduce alveolar surface tension", w:["alveolar type I cells; increase alveolar surface tension","goblet cells; thicken airway mucus","alveolar macrophages; destroy bacteria"], e:"Surfactant prevents small alveoli from collapsing and increases lung compliance. Lack of it causes respiratory distress."},
+    {t:"Respiration", q:"About what percentage of oxygen in blood is bound to hemoglobin?", c:"~98%", w:["~2%","~70%","~23%"], e:"About 98% of O₂ is carried bound to Hb inside RBCs and only ~2% is dissolved in plasma."},
+    {t:"Respiration", q:"What is the main form in which CO₂ is transported in blood?", c:"Bicarbonate (HCO₃⁻), ~70%", w:["Dissolved CO₂, ~70%","Carbamino-hemoglobin, ~70%","Bound to albumin, ~70%"], e:"~70% as bicarbonate (with the chloride shift in RBCs), ~23% as carbamino-hemoglobin and ~7% dissolved."},
+    {t:"Respiration", q:"The central chemoreceptors in the medulla mainly respond to:", c:"H⁺ in cerebrospinal fluid (derived from blood CO₂)", w:["Low arterial PO₂ only","Stretch of the lungs","Blood glucose level"], e:"CO₂ crosses the blood-brain barrier and raises CSF H⁺. This is the main driver of resting breathing. Peripheral chemoreceptors (carotid/aortic bodies) sense ↓PO₂, ↑PCO₂, ↓pH."},
+    {t:"Digestion", q:"Which stomach cells secrete HCl and intrinsic factor?", c:"Parietal cells", w:["Chief cells","Mucous cells","G cells"], e:"Parietal cells: HCl + intrinsic factor (needed for vitamin B12 absorption). Chief cells: pepsinogen. Mucous cells: mucus and bicarbonate."},
+    {t:"Digestion", q:"Which is an effect of cholecystokinin (CCK)?", c:"Gall-bladder contraction and relaxation of the sphincter of Oddi", w:["Stimulation of gastric HCl secretion","Inhibition of pancreatic enzyme output","Contraction of the pyloric sphincter to start gastric emptying"], e:"CCK also stimulates pancreatic enzyme output. Secretin stimulates bicarbonate secretion."},
+    {t:"Digestion", q:"Absorbed dietary fats (as chylomicrons) first enter the:", c:"Lymph lacteals", w:["Hepatic portal vein","Hepatic artery","Bile duct"], e:"Fatty acids and monoglycerides form micelles, enter epithelial cells, are reassembled into triglycerides, packaged into chylomicrons and enter the lymph lacteals first."},
+    {t:"Metabolism & Temp", q:"The respiratory quotient (RQ) of fat is approximately:", c:"0.7", w:["1.0","0.8","1.5"], e:"RQ = CO₂ produced / O₂ consumed: carbohydrate 1.0, protein ~0.8, fat ~0.7."},
+    {t:"Metabolism & Temp", q:"At normal room temperature, which route accounts for the largest share of heat loss (~60%)?", c:"Radiation", w:["Conduction","Convection","Evaporation"], e:"Radiation ~60%, evaporation ~22%, convection ~15%, conduction ~3%. When ambient temperature ≥ skin temperature, evaporation is the only mechanism left."},
+    {t:"Metabolism & Temp", q:"During the onset (chill) phase of a fever, the person:", c:"Shivers and has skin vasoconstriction because body temperature is below the new, higher set-point", w:["Sweats profusely and has skin vasodilation","Feels hot because temperature is above the set-point","Has balanced heat production and loss at the new set-point"], e:"Pyrogens raise the hypothalamic set-point. Onset: heat production + conservation. Plateau: balance at the new set-point. Defervescence: set-point returns to normal, so vasodilation and sweating occur."},
+    {t:"Neurophysiology", q:"An IPSP is caused by opening of ______ channels, producing ______.", c:"Cl⁻ or K⁺; graded hyperpolarization", w:["Na⁺; graded depolarization","Ca²⁺; an all-or-none action potential","voltage-gated Na⁺; saltatory conduction"], e:"Inhibitory transmitters hyperpolarize the membrane, moving it further from threshold. EPSPs (Na⁺ influx) depolarize. Both are local graded potentials summed at the axon hillock."}
+  ],
+
+  multi: [
+    {t:"Intro & Cell", q:"Which TWO are types of passive transport?", c:["Simple diffusion","Facilitated diffusion"], w:["Primary active transport","Secondary active transport","Endocytosis"], e:"Passive transport needs no ATP and goes down the concentration gradient: simple diffusion (non-polar small molecules) and facilitated diffusion (channels/carriers for polar or charged molecules)."},
+    {t:"Circulation", q:"Which TWO currents balance each other during the plateau (phase 2) of the ventricular myocyte action potential?", c:["Inward Ca²⁺ current","Outward K⁺ current"], w:["Inward Cl⁻ current","Outward Na⁺ current","Inward Mg²⁺ current"], e:"Phase 2 is a balance of Ca²⁺ inward and K⁺ outward currents, which creates the long plateau and the long refractory period."},
+    {t:"Respiration", q:"Which TWO factors shift the oxygen-hemoglobin dissociation curve to the RIGHT (lower Hb-O₂ affinity)?", c:["Increased PCO₂","Increased temperature"], w:["Increased pH (alkalosis)","Decreased 2,3-DPG","Decreased temperature"], e:"Right shift: ↑PCO₂, ↑H⁺ (lower pH), ↑temperature, ↑2,3-DPG. A left shift means higher Hb-O₂ affinity."},
+    {t:"Digestion", q:"Which TWO are main functions of the colon?", c:["Water and electrolyte absorption","Bacterial fermentation and storage of faecal waste"], w:["Secretion of bile salts","Being the main site of nutrient absorption","Protein digestion by pepsin"], e:"The colon absorbs water and electrolytes, stores faecal waste and hosts bacterial fermentation. It secretes mainly mucus. The small intestine is the main absorption site."},
+    {t:"Digestion", q:"Which TWO substances are secreted by gastric parietal cells?", c:["Hydrochloric acid (HCl)","Intrinsic factor"], w:["Pepsinogen","Mucus and bicarbonate","Gastrin"], e:"Parietal cells secrete HCl and intrinsic factor. Pepsinogen comes from chief cells; mucus and bicarbonate from mucous cells."},
+    {t:"Metabolism & Temp", q:"Which TWO responses occur in a COLD environment?", c:["Shivering (skeletal muscle heat production)","Cutaneous vasoconstriction"], w:["Sweating","Cutaneous vasodilation","Decreased sympathetic tone to skin arterioles"], e:"Cold increases sympathetic activity, causing skin vasoconstriction (heat conservation) and heat production by shivering. Heat loss responses (vasodilation, sweating) occur in the heat."},
+    {t:"Metabolism & Temp", q:"Which TWO factors INCREASE the basal metabolic rate?", c:["Thyroid hormone","Fever"], w:["Sleep","Malnutrition"], e:"Thyroid hormone (strong stimulator), male sex hormone, growth hormone and fever increase metabolic rate. Sleep and malnutrition decrease it."},
+    {t:"Circulation", q:"Which TWO hormones act to RETAIN water and raise blood volume?", c:["ADH (vasopressin)","Aldosterone (RAAS)"], w:["Atrial natriuretic peptide (ANP)","Cholecystokinin (CCK)"], e:"ADH increases water reabsorption and the RAAS (renin-angiotensin-aldosterone) retains Na⁺ and water. ANP does the opposite: it increases Na⁺ and water excretion."},
+    {t:"Digestion", q:"Which TWO are actions of cholecystokinin (CCK) in the small intestine?", c:["Gall-bladder contraction","Relaxation of the sphincter of Oddi"], w:["Stimulation of gastric emptying","Neutralization of acid chyme by HCO₃⁻ secretion","Contraction of the sphincter of Oddi"], e:"CCK contracts the gall-bladder and relaxes the sphincter of Oddi to release bile (and stimulates enzyme-rich pancreatic juice). Secretin drives the bicarbonate output."},
+    {t:"Neurophysiology", q:"Which TWO are pathological hallmarks of Alzheimer's disease?", c:["Amyloid-beta plaques","Tau neurofibrillary tangles"], w:["Loss of dopaminergic neurons in the substantia nigra","Resting tremor and bradykinesia as the defining lesion","Demyelination of the peripheral nerves"], e:"AD: progressive memory loss with amyloid-beta plaques and tau tangles. Parkinson's disease is the one with substantia nigra dopaminergic neuron loss, resting tremor, rigidity and bradykinesia."}
+  ],
+
+  terms: [
+    {t:"Blood", term:"Colloid osmotic pressure (oncotic pressure)", a:"Osmotic pressure produced mainly by plasma albumin. It pulls fluid from the interstitial space back into the capillaries. Low plasma protein reduces it and leads to edema.", k:["Produced mainly by plasma albumin","Draws fluid back into capillaries (reabsorption)","Low plasma protein → edema"]},
+    {t:"Intro & Cell", term:"Saltatory conduction", a:"Conduction in myelinated axons in which the action potential jumps from one node of Ranvier to the next. Myelin insulates the axon and ion channels cluster at the nodes, making conduction faster and more energy-efficient.", k:["Occurs in myelinated axons","Signal jumps between nodes of Ranvier","Faster and more energy-efficient"]},
+    {t:"Circulation", term:"Ejection fraction (EF)", a:"EF = (SV / EDV) × 100%. It measures the pumping efficiency of the heart: the percentage of end-diastolic volume ejected per beat. Normal is 50-70%.", k:["EF = (SV / EDV) × 100%","Measures pumping efficiency of the ventricle","Normal 50-70%"]},
+    {t:"Circulation", term:"Net filtration pressure (NFP)", a:"The forces favouring filtration minus the forces favouring reabsorption across the capillary wall (capillary hydrostatic and interstitial oncotic pressure vs interstitial hydrostatic and plasma oncotic pressure). Net filtration occurs at the arterial end and net reabsorption at the venous end; excess fluid returns via lymphatics.", k:["Forces favouring filtration − forces favouring reabsorption","Filtration at the arterial end, reabsorption at the venous end","Abnormal NFP → edema; excess fluid returns via lymphatics"]},
+    {t:"Respiration", term:"Ventilation-perfusion ratio (V/Q)", a:"The ratio of alveolar ventilation to pulmonary capillary blood flow. An optimal V/Q gives efficient gas exchange, while V/Q mismatch reduces overall gas exchange efficiency.", k:["Alveolar ventilation ÷ pulmonary capillary blood flow","Optimal ratio = efficient gas exchange","Mismatch reduces gas exchange efficiency"]},
+    {t:"Digestion", term:"Slow wave potential (basic electrical rhythm, BER)", a:"The spontaneous oscillating membrane potential of GI smooth muscle. Action potentials fire only when a slow-wave depolarization reaches threshold, and these trigger smooth-muscle contraction.", k:["Spontaneous oscillating membrane potential of GI smooth muscle","Action potentials fire only when it reaches threshold","Triggers smooth-muscle contraction"]},
+    {t:"Neurophysiology", term:"Referred pain", a:"Pain from a damaged visceral organ that is felt at a superficial somatic body region. Visceral and somatic afferent fibres converge on the same spinal dorsal horn neurons, so the brain mis-locates the pain to somatic tissue.", k:["Visceral pain felt at a somatic/skin region","Visceral and somatic afferents converge on the same dorsal horn neurons","Brain mis-locates the source of the signal"]},
+    {t:"Metabolism & Temp", term:"Basal metabolic rate (BMR)", a:"The minimal energy expenditure required for the basic existence of an awake body. It is measured under basal conditions: fasting ≥12 h, rested, no mental excitement or exercise, comfortable temperature (20-25 °C), awake and lying quietly.", k:["Minimal energy expenditure of the awake body","Measured fasting ≥12 h, rested, lying quietly","Comfortable ambient temperature 20-25 °C, no stress or exercise"]},
+    {t:"Respiration", term:"Hering-Breuer inflation reflex", a:"A protective reflex in which stretch receptors in the lungs detect over-inflation and inhibit inspiration, preventing over-stretching of the lungs.", k:["Stretch receptors in the lungs","Triggered by over-inflation","Inhibits inspiration to protect the lungs"]},
+    {t:"Circulation", term:"Absolute refractory period (ARP) of the cardiac action potential", a:"The period right after an action potential in which no new action potential can be fired, however strong the stimulus, because Na⁺ channels are inactivated. It limits firing frequency and, in the heart, ensures one-way propagation.", k:["No new AP can fire, whatever the stimulus","Na⁺ channels are inactivated","Limits firing frequency / prevents backward conduction"]}
+  ],
+
+  short: [
+    {t:"Intro & Cell", q:"How many Na⁺ ions does the Na⁺-K⁺-ATPase pump OUT of the cell per cycle? (number)", show:"3", acc:["3","three"], exact:true, e:"The pump moves 3 Na⁺ out and 2 K⁺ in using ATP."},
+    {t:"Intro & Cell", q:"Which ion's high resting permeability is the major cause of the resting membrane potential?", show:"K⁺ (potassium)", acc:["k","k+","potassium","potassium ion"], exact:true, e:"K⁺ diffuses out along its concentration gradient, leaving negative charges inside the cell."},
+    {t:"Intro & Cell", q:"What are the gaps between myelin segments, where ion channels concentrate, called?", show:"Nodes of Ranvier", acc:["ranvier"], e:"The signal jumps between these nodes in saltatory conduction."},
+    {t:"Blood", q:"Which plasma protein mainly produces the colloid osmotic (oncotic) pressure?", show:"Albumin", acc:["albumin"], e:"Albumin draws fluid back into the capillaries; low levels cause edema."},
+    {t:"Circulation", q:"What is the normal primary pacemaker of the heart? (name the structure)", show:"SA node (sinoatrial node)", acc:["sa node","sinoatrial","sinus node","sa-node","s-a node"], e:"The SA node fires at about 60-100 beats/min and normally drives the heart."},
+    {t:"Circulation", q:"Complete the formula: Stroke volume = EDV − ______", show:"ESV (end-systolic volume)", acc:["esv","end systolic volume","end-systolic volume","endsystolic volume"], e:"SV = EDV − ESV, normally about 60-70 mL."},
+    {t:"Digestion", q:"Which gastric cells secrete pepsinogen?", show:"Chief cells", acc:["chief"], e:"HCl from parietal cells then activates pepsinogen to pepsin."},
+    {t:"Digestion", q:"Which GI hormone causes gall-bladder contraction? (name or abbreviation)", show:"Cholecystokinin (CCK)", acc:["cck","cholecystokinin"], exact:true, e:"CCK contracts the gall-bladder and relaxes the sphincter of Oddi to release bile."},
+    {t:"Metabolism & Temp", q:"What is the respiratory quotient (RQ) of carbohydrate? (number)", show:"1.0", acc:["1","1.0","1,0"], exact:true, e:"RQ is 1.0 for carbohydrate, ~0.8 for protein and ~0.7 for fat."},
+    {t:"Metabolism & Temp", q:"Which brain region contains the PO/AH, the integrating centre of body temperature regulation?", show:"Hypothalamus (pre-optic area of the anterior hypothalamus)", acc:["hypothalamus","hypothalamic","preoptic","pre-optic","po/ah","poah"], e:"The PO/AH neurons set the ~37 °C set-point and coordinate heat-loss and heat-production responses."}
+  ]
+};
+
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const norm = s => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[⁺]/g,"+").replace(/[⁻]/g,"-").replace(/[^a-z0-9+\-\/.,\s]/g,"").replace(/\s+/g," ").trim();
+const TYPES = META.types;
+const hasStar = Object.values(DATA).some(a=>a.some(x=>x.p));
+let onlyStar = false;
+
+/* ---------- build one attempt (shuffles questions and answer options every time) ---------- */
+function buildAttempt(all){
+  const list = [];
+  TYPES.forEach(T => {
+    const type = T.key, kind = T.kind;
+    let pool = shuffle(DATA[type]);
+    if(!all) pool = pool.slice(0, T.pick);
+    pool.forEach(src => {
+      const o = Object.assign({type, kind}, src);
+      if(kind==="single"){
+        o.opts = shuffle([{t:src.c,ok:true}].concat(src.w.map(t=>({t,ok:false}))));
+      } else if(kind==="multi"){
+        o.opts = shuffle(src.c.map(t=>({t,ok:true})).concat(src.w.map(t=>({t,ok:false}))));
+      } else if(kind==="self"){
+        o.ticks = src.k.map(()=>false);
+      }
+      o.user = kind==="multi" ? [] : (kind==="single" ? null : "");
+      o.override = false;
+      list.push(o);
+    });
+  });
+  return list;
+}
+let Q = [];
+let idx = 0;
+const typeOf = k => TYPES.find(t=>t.key===k);
+
+/* ---------- scoring ---------- */
+function points(q){
+  if(q.kind==="single") return q.user!==null && q.opts[q.user].ok ? 1 : 0;
+  if(q.kind==="multi"){
+    const need = q.opts.filter(o=>o.ok).length;
+    return q.user.length===need && q.user.every(i=>q.opts[i].ok) ? 1 : 0;
+  }
+  if(q.kind==="self") return q.ticks.filter(Boolean).length / q.ticks.length;
+  if(q.kind==="typed"){
+    if(q.override) return 1;
+    const u = norm(q.user); if(!u) return 0;
+    return q.acc.some(a => q.exact ? u===norm(a) : u.includes(norm(a))) ? 1 : 0;
+  }
+  return 0;
+}
+function answered(q){
+  if(q.kind==="single") return q.user!==null;
+  if(q.kind==="multi") return q.user.length>0;
+  return q.user.trim()!=="";
+}
+
+/* ---------- shared renderers ---------- */
+function hz(t){ return (typeof NAMES!=="undefined" && NAMES[t]) ? `${esc(t)} <span class="hz">${NAMES[t]}</span>` : esc(t); }
+function optionsHTML(q, reveal){
+  const letters = "ABCDEFGH";
+  return q.opts.map((o,i)=>{
+    let cls = "opt" + (q.kind==="multi"?" multi":"");
+    const picked = q.kind==="multi" ? q.user.includes(i) : q.user===i;
+    if(reveal){ if(o.ok) cls += " ok"; else if(picked) cls += " bad"; }
+    else if(picked) cls += " sel";
+    return `<button class="${cls}" data-i="${i}" ${reveal?"disabled":""}><span class="m"></span><span><b>${letters[i]}.</b> ${hz(o.t)}</span></button>`;
+  }).join("");
+}
+function heading(q){
+  return `<span class="tag type">${esc(typeOf(q.type).label)}</span><span class="tag">${esc(q.t||"Exam sample")}</span>`
+    + (q.p ? `<span class="tag star">⭐ Exam-certain herb</span>` : "")
+    + (q.src ? `<span class="tag ex">📌 ${esc(q.src)} (slide 9-10)</span>` : "");
+}
+function qText(q){
+  if(q.term) return "Explain this term in your own words: <u>"+esc(q.term)+"</u>";
+  return esc(q.q);
+}
+
+/* ======================================================= */
+/*                      STUDY MODE                          */
+/* ======================================================= */
+function renderStudy(){
+  const list = Q.map((q,i)=>[q,i]).filter(([q])=>!onlyStar || q.p);
+  $("#sub").textContent = `Study mode · answers and explanations shown · ${list.length} questions`;
+  $("#barfill").style.width = "100%";
+  let html = `<div class="card"><p class="hint" style="margin:0">Green = correct answer. Every time you open or reshuffle this page, the order and answer choices are randomized. Want to test yourself? Tap Menu and choose Quiz mode.</p>
+  <div class="toolbar" style="margin:12px 0 0"><button class="btn small" id="reshuf">🔀 Reshuffle</button>${hasStar?`<button class="btn small ${onlyStar?"":"sec"}" id="star">⭐ ${onlyStar?"Showing exam-certain only":"Show only exam-certain herbs"}</button>`:""}<button class="btn small sec" id="top">Jump to top</button></div></div>`;
+  let n = 0, lastType = null;
+  list.forEach(([q])=>{
+    if(q.type!==lastType){
+      const cnt = list.filter(([x])=>x.type===q.type).length;
+      html += `<div class="sec-h">${esc(typeOf(q.type).label)} (${cnt})</div>`; lastType = q.type;
+    }
+    n++;
+    html += `<div class="card"><div>${heading(q)}<span class="tag" style="background:#f1f5f9;color:#475569">#${n}</span></div><div class="q">${qText(q)}</div>`;
+    if(q.kind==="single"||q.kind==="multi"){
+      if(q.kind==="multi") html += `<p class="hint">Choose TWO correct answers.</p>`;
+      html += optionsHTML(q,true);
+      html += `<div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+    } else if(q.kind==="self"){
+      html += `<div class="ans"><b>Model answer:</b> ${esc(q.a)}</div><div class="exp"><b>Key points</b><ul class="k">${q.k.map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>`;
+    } else {
+      html += `<div class="ans"><b>Answer:</b> ${esc(q.show)}</div><div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+    }
+    html += `</div>`;
+  });
+  html += `<div class="center" style="margin:10px 0 24px"><button class="btn" id="reshuf2">🔀 Reshuffle &amp; study again</button></div>`;
+  app.innerHTML = html;
+  $("#reshuf").onclick = $("#reshuf2").onclick = ()=>{Q = buildAttempt(true); renderStudy(); window.scrollTo(0,0);};
+  if($("#star")) $("#star").onclick = ()=>{onlyStar=!onlyStar; renderStudy(); window.scrollTo(0,0);};
+  $("#top").onclick = ()=>window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ======================================================= */
+/*                       TEST MODE                          */
+/* ======================================================= */
+const TOTAL = TYPES.reduce((s,t)=>s+t.pick,0);
+function renderStart(){
+  $("#sub").textContent = "Quiz mode · answer first, see your score at the end";
+  $("#barfill").style.width = "0";
+  app.innerHTML = `<div class="card">
+    <h2 style="margin-top:0">Ready?</h2>
+    <p>This quiz has <b>${TOTAL} questions</b>:</p>
+    <table>${TYPES.map(t=>`<tr><td>${esc(t.label)}${t.hint?` <span class="hint" style="margin:0">(${esc(t.hint)})</span>`:""}</td><td>${t.pick}</td></tr>`).join("")}</table>
+    <ul class="k"><li>Answer options are shuffled every attempt.</li><li>You can go back and change answers before you submit.</li><li>Your score and explanations appear at the end.</li>${(META.intro||[]).map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="nav" style="margin-top:16px"><button class="btn" id="go">Start quiz</button></div></div>`;
+  $("#go").onclick = ()=>{Q = buildAttempt(false); idx = 0; renderQ();};
+}
+
+function renderQ(){
+  const q = Q[idx];
+  const done = Q.filter(answered).length;
+  $("#sub").textContent = `Question ${idx+1} of ${Q.length} · answered ${done}`;
+  $("#barfill").style.width = ((idx+1)/Q.length*100)+"%";
+  let body = `<div class="card">${heading(q)}<div class="q">${qText(q)}</div>`;
+  if(q.kind==="single"||q.kind==="multi"){
+    if(q.kind==="multi") body += `<p class="hint">Choose TWO answers.</p>`;
+    body += optionsHTML(q,false);
+  } else if(q.kind==="typed"){
+    body += `<input type="text" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer" value="${esc(q.user)}">`;
+  } else {
+    body += `<p class="hint">Write your answer. After submitting, you will compare it with the model answer and tick the key points you covered.</p><textarea id="inp" placeholder="Your answer...">${esc(q.user)}</textarea>`;
+  }
+  body += `</div><div class="nav"><button class="btn sec" id="prev" ${idx===0?"disabled":""}>← Back</button>`;
+  body += idx===Q.length-1 ? `<button class="btn" id="submit">Submit ✓</button>` : `<button class="btn" id="next">Next →</button>`;
+  body += `</div>`;
+  app.innerHTML = body;
+  window.scrollTo(0,0);
+
+  if(q.kind==="single"){
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{q.user=+b.dataset.i; app.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");});
+  } else if(q.kind==="multi"){
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i, p=q.user.indexOf(i);
+      if(p>=0){q.user.splice(p,1);b.classList.remove("sel");}
+      else{ if(q.user.length>=2){const first=q.user.shift(); app.querySelector(`.opt[data-i="${first}"]`).classList.remove("sel");} q.user.push(i); b.classList.add("sel"); }
+    });
+  } else {
+    $("#inp").oninput = e=>{q.user = e.target.value;};
+  }
+  $("#prev").onclick = ()=>{idx--; renderQ();};
+  if($("#next")) $("#next").onclick = ()=>{idx++; renderQ();};
+  if($("#submit")) $("#submit").onclick = ()=>{
+    const left = Q.length - Q.filter(answered).length;
+    if(left>0 && !confirm(`${left} question(s) are still unanswered. Submit anyway?`)) return;
+    if(Q.some(q=>q.kind==="self")) renderSelfCheck(); else renderResults();
+  };
+}
+
+/* Step between: self-check for written (key-point) questions */
+function renderSelfCheck(){
+  const items = Q.filter(q=>q.kind==="self");
+  $("#sub").textContent = "Self-check · written answers";
+  $("#barfill").style.width = "100%";
+  let html = `<div class="card"><h3 style="margin-top:0">Self-check: written answers</h3><p class="hint">Compare your answer with the model answer. Tick each key point you covered. Each question is worth 1 point, split across its key points.</p></div>`;
+  items.forEach((q,ti)=>{
+    html += `<div class="card">${heading(q)}<div class="q">${qText(q)}</div>
+      <p class="hint" style="margin-bottom:4px">Your answer:</p><div class="exp" style="margin:0 0 10px">${q.user.trim()?esc(q.user):"<i>(blank)</i>"}</div>
+      <div class="ans"><b>Model answer:</b> ${esc(q.a)}</div>
+      <p style="margin:10px 0 0"><b>Key points I covered:</b></p>
+      ${q.k.map((k,ki)=>`<label class="kp"><input type="checkbox" data-t="${ti}" data-k="${ki}" ${q.ticks[ki]?"checked":""}><span>${esc(k)}</span></label>`).join("")}</div>`;
+  });
+  html += `<div class="nav" style="margin-bottom:24px"><button class="btn sec" id="back">← Back to quiz</button><button class="btn" id="fin">See my score</button></div>`;
+  app.innerHTML = html; window.scrollTo(0,0);
+  app.querySelectorAll("input[type=checkbox]").forEach(c=>c.onchange=()=>{items[+c.dataset.t].ticks[+c.dataset.k]=c.checked;});
+  $("#back").onclick = ()=>{idx=Q.length-1; renderQ();};
+  $("#fin").onclick = ()=>{renderResults();};
+}
+
+function renderResults(){
+  const total = Q.reduce((s,q)=>s+points(q),0);
+  const pct = total/Q.length*100;
+  const msg = pct>=85?"Excellent work! 🎉":pct>=70?"Good job, keep polishing! 👍":pct>=50?"Getting there. Review the explanations below.":"Keep studying. The explanations below will help.";
+  $("#sub").textContent = "Results";
+  $("#barfill").style.width = "100%";
+  const secs = TYPES.map(T=>{
+    const qs = Q.filter(q=>q.type===T.key);
+    return {t:T.label, got: qs.reduce((s,q)=>s+points(q),0), n: qs.length};
+  });
+  const r1 = x=>Math.round(x*10)/10;
+  let html = `<div class="card score"><div class="sm">Your score</div><div class="big">${pct.toFixed(1).replace(/\.0$/,"")}<span style="font-size:24px">/100</span></div>
+    <div class="sm">${r1(total)} of ${Q.length} points</div><p><b>${msg}</b></p>
+    <table><tr><th>Section</th><th>Points</th></tr>${secs.map(s=>`<tr><td>${esc(s.t)}</td><td>${r1(s.got)} / ${s.n}</td></tr>`).join("")}</table>
+    <div class="nav" style="margin-top:14px"><button class="btn" id="again">🔀 Try again (reshuffled)</button></div></div>`;
+  html += `<div class="sec-h">Review &amp; explanations</div>`;
+  Q.forEach((q,qi)=>{
+    const p = points(q);
+    const pill = p>=1 ? `<span class="pill ok">Correct</span>` : p>0 ? `<span class="pill part">Partial ${Math.round(p*100)}%</span>` : `<span class="pill bad">${answered(q)?"Wrong":"Unanswered"}</span>`;
+    html += `<div class="card"><div>${heading(q)}<span class="tag" style="background:#f1f5f9;color:#475569">#${qi+1}</span> ${pill}</div><div class="q">${qText(q)}</div>`;
+    if(q.kind==="single"||q.kind==="multi"){
+      html += optionsHTML(q,true);
+      html += `<div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+    } else if(q.kind==="typed"){
+      html += `<p style="margin:0 0 6px"><b>Your answer:</b> ${q.user.trim()?esc(q.user):"<i>(blank)</i>"}</p><div class="ans"><b>Correct answer:</b> ${esc(q.show)}</div><div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+      if(p<1) html += `<div style="margin-top:10px"><button class="btn small sec ovr" data-i="${qi}">My answer was right (synonym / typo)</button></div>`;
+      else if(q.override) html += `<div style="margin-top:10px"><button class="btn small sec ovr" data-i="${qi}">Undo manual mark</button></div>`;
+    } else {
+      html += `<p style="margin:0 0 6px"><b>Your answer:</b> ${q.user.trim()?esc(q.user):"<i>(blank)</i>"}</p><div class="ans"><b>Model answer:</b> ${esc(q.a)}</div><div class="exp"><b>Key points</b><ul class="k">${q.k.map((k,ki)=>`<li>${q.ticks[ki]?"✅":"⬜"} ${esc(k)}</li>`).join("")}</ul></div>`;
+    }
+    html += `</div>`;
+  });
+  html += `<div class="center" style="margin:10px 0 24px"><button class="btn" id="again2">🔀 Try again (reshuffled)</button></div>`;
+  app.innerHTML = html; window.scrollTo(0,0);
+  $("#again").onclick = $("#again2").onclick = ()=>{renderStart();};
+  app.querySelectorAll(".ovr").forEach(b=>b.onclick=()=>{const q=Q[+b.dataset.i]; q.override=!q.override; const y=window.scrollY; renderResults(); window.scrollTo(0,y);});
+}
+
+/* ---------- home / boot ---------- */
+function inQuiz(){ return $("#sub").textContent.startsWith("Question "); }
+function renderHome(){
+  $("#homebtn").style.display = "none";
+  $("#sub").textContent = META.subtitle;
+  $("#barfill").style.width = "0";
+  app.innerHTML = `<div class="card"><h2 style="margin-top:0">${esc(META.title)}</h2>
+    <p style="margin-top:0">${TOTAL} questions in Quiz mode. Pick how you want to practice:</p>
+    <button class="opt" id="m-study" style="border-color:var(--pri)"><span style="font-size:26px">📖</span><span><b>Study mode</b><br><span class="hint" style="margin:0">All answers and explanations are already shown. Good for reading and memorizing.</span></span></button>
+    <button class="opt" id="m-test" style="border-color:var(--pri)"><span style="font-size:26px">📝</span><span><b>Quiz mode</b><br><span class="hint" style="margin:0">Answer first, get your score (0-100) at the end, then review with explanations.</span></span></button>
+    <p class="hint" style="margin-top:12px">Question order and answer choices are shuffled every time.</p></div>
+    <div class="center"><a href="index.html" style="color:var(--pri);font-weight:600">← Back to Charlene Classes</a></div>`;
+  $("#m-study").onclick = ()=>{Q = buildAttempt(true); $("#homebtn").style.display="block"; renderStudy(); window.scrollTo(0,0);};
+  $("#m-test").onclick = ()=>{$("#homebtn").style.display="block"; renderStart();};
+}
+$("#homebtn").onclick = ()=>{
+  if(inQuiz() && !confirm("Leave the quiz and go back to the menu? Your answers will be lost.")) return;
+  renderHome();
+};
+$("#classes").onclick = e=>{ if(inQuiz() && !confirm("Leave the quiz and go back to Charlene Classes? Your answers will be lost.")) e.preventDefault(); };
+renderHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15803d">
+<title>Materia Medica · Charlene Classes</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--mute:#64748b;--pri:#15803d;--pri2:#22c55e;--tagbg:#dcfce7;--selbg:#f0fdf4;--ok:#16a34a;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--line:#e2e8f0;--warn:#d97706;--warnbg:#fef3c7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--pri);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header h1{margin:0;font-size:17px}
+header .sub{font-size:12px;opacity:.9}
+.hbtn{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+.bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .25s}
+main{max-width:720px;margin:0 auto;padding:14px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--pri);background:var(--tagbg);border-radius:999px;padding:2px 10px;margin:0 6px 8px 0}
+.tag.type{color:#4338ca;background:#e0e7ff}
+.tag.star{color:#92400e;background:#fef3c7}
+.tag.ex{color:#9d174d;background:#fce7f3}
+.q{font-size:18px;font-weight:600;margin:4px 0 12px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font:inherit;color:inherit;cursor:pointer}
+.opt:active{transform:scale(.99)}
+.opt .m{flex:0 0 22px;height:22px;border:2px solid #94a3b8;border-radius:50%;margin-top:1px}
+.opt.multi .m{border-radius:6px}
+.opt.sel{border-color:var(--pri);background:var(--selbg)}
+.opt.sel .m{background:var(--pri);border-color:var(--pri);box-shadow:inset 0 0 0 3px #fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .m{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px #fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad .m{background:var(--bad);border-color:var(--bad);box-shadow:inset 0 0 0 3px #fff}
+.opt[disabled]{cursor:default}
+.hz{color:var(--mute);font-weight:400}
+textarea,input[type=text]{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:120px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--pri)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:13px 18px;background:var(--pri);color:#fff;cursor:pointer}
+.btn.sec{background:#e2e8f0;color:var(--ink)}
+.btn.small{padding:8px 12px;font-size:14px}
+.btn[disabled]{opacity:.45}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:6px}
+.nav .btn{flex:1}
+.exp{background:#f8fafc;border-left:4px solid var(--pri2);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px;white-space:pre-line}
+.ans{background:var(--okbg);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px;white-space:pre-line}
+.hint{color:var(--mute);font-size:14px;margin:0 0 8px}
+.score{text-align:center}
+.score .big{font-size:56px;font-weight:800;color:var(--pri);line-height:1.1}
+.score .sm{color:var(--mute)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right}
+.sec-h{font-size:19px;font-weight:700;margin:22px 4px 10px;color:var(--pri)}
+.pill{display:inline-block;border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.bad{background:var(--badbg);color:var(--bad)}
+.pill.part{background:var(--warnbg);color:var(--warn)}
+.kp{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px}
+.kp input{width:22px;height:22px;margin-top:2px;flex:0 0 22px}
+.center{text-align:center}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+ul.k{margin:6px 0 0 18px;padding:0}
+.exp ul.k{white-space:normal}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>Materia Medica</h1><div style="display:flex;gap:6px"><button id="homebtn" class="hbtn" style="display:none">☰ Menu</button><a id="classes" class="hbtn" href="index.html">🏠</a></div></div>
+  <div class="sub" id="sub"></div>
+  <div class="bar"><i id="barfill"></i></div>
+</header>
+<main id="app"></main>
+
+<script>
+/* Materia Medica question bank. p:true = herb highlighted purple in the notes (certain to appear). */
+const NAMES = {"Ma huang":"麻黄","Gui zhi":"桂枝","Sheng jiang":"生姜","Zi su ye":"紫苏叶","Qiang huo":"羌活","Jing jie":"荆芥","Bo he":"薄荷","Niu bang zi":"牛蒡子","Sang ye":"桑叶","Sheng ma":"升麻","Ge gen":"葛根","Shi gao":"石膏","Zhi mu":"知母","Lu gen":"芦根","Jin yin hua":"金银花","Lian qiao":"连翘","Bai jiang cao":"败酱草","She gan":"射干","Sheng di huang":"生地黄","Xuan shen":"玄参","Zhi zi":"栀子","Huang qin":"黄芩","Huang lian":"黄连","Huang bo":"黄柏","Long dan cao":"龙胆草","Ku shen":"苦参","Qing hao":"青蒿","Di gu pi":"地骨皮","Da huang":"大黄","Fan xie ye":"番泻叶","Lu hui":"芦荟","Mang xiao":"芒硝","Huo ma ren":"火麻仁","Ku xing ren":"苦杏仁","Du huo":"独活","Xi xin":"细辛","Fang feng":"防风","Han fang ji":"汉防己","Qin jiao":"秦艽","Sang zhi":"桑枝","Fu ling":"茯苓","Zhu ling":"猪苓","Yi yi ren":"薏苡仁","Ze xie":"泽泻","Che qian zi":"车前子","Hua shi":"滑石","Mu tong":"木通","Bian xu":"萹蓄","Qu mai":"瞿麦","Yin chen":"茵陈","Chuan bei mu":"川贝母","Zhe bei mu":"浙贝母","Gua lou":"瓜蒌","Zhu ru":"竹茹","Ban xia":"半夏","Tian nan xing":"天南星","Jie zi":"芥子","Zi su zi":"紫苏子","Jie geng":"桔梗","Sang bai pi":"桑白皮","Cang zhu":"苍术","Hou po":"厚朴","Guang huo xiang":"广藿香","Sha ren":"砂仁","Bai dou kou":"白豆蔻","Shan zha":"山楂","Shen qu":"神曲","Lai fu zi":"莱菔子","Mai ya":"麦芽","Chen pi":"陈皮","Zhi shi":"枳实","Da fu pi":"大腹皮","Bing lang":"槟榔","Mu xiang":"木香","Xie bai":"薤白","Chai hu":"柴胡","Xiang fu":"香附","Chuan lian zi":"川楝子","Chuan xiong":"川芎","Hong hua":"红花","Yan hu suo":"延胡索","Tao ren":"桃仁","Niu xi":"牛膝","Yi mu cao":"益母草","Dan shen":"丹参","Chi shao":"赤芍","Mu dan pi":"牡丹皮","San qi":"三七","Pu huang":"蒲黄","Xiao ji":"小蓟","Ce bai ye":"侧柏叶","Di yu":"地榆","Huai hua":"槐花","Fu zi":"附子","Gan jiang":"干姜","Pao jiang":"炮姜","Rou gui":"肉桂","Ai ye":"艾叶","Wu zhu yu":"吴茱萸","Hua jiao":"花椒","Ren shen":"人参","Huang qi":"黄芪","Shan yao":"山药","Bai zhu":"白术","Da zao":"大枣","Gan cao":"甘草","Shu di huang":"熟地黄","Zhi he shou wu":"制何首乌","Dang gui":"当归","Bai shao":"白芍","Gou qi zi":"枸杞子","Bu gu zhi":"补骨脂","He tao ren":"核桃仁","Rou cong rong":"肉苁蓉","Ba ji tian":"巴戟天","Nan sha shen":"南沙参","Yu zhu":"玉竹","Bai he":"百合","Mai men dong":"麦门冬","Shan zhu yu":"山茱萸","Wu wei zi":"五味子","Wu mei":"乌梅","Gou teng":"钩藤","Shi jue ming":"石决明","Mu li":"牡蛎","Ju hua":"菊花","Tian ma":"天麻","Long yan rou":"龙眼肉"};
+
+const META = {
+  title: "Materia Medica",
+  subtitle: "Chinese herbal medicine",
+  color:"#15803d", color2:"#22c55e", tagbg:"#dcfce7", selbg:"#f0fdf4",
+  types: [
+    {key:"single", kind:"single", label:"Single choice", pick:30},
+    {key:"multi", kind:"multi", label:"Double choice", hint:"pick 2", pick:10},
+    {key:"short", kind:"self", label:"Short answer", hint:"write and self-check", pick:5},
+    {key:"case", kind:"self", label:"Case study", hint:"write and self-check", pick:1}
+  ],
+  intro: [
+    "Questions on herbs highlighted <b>purple</b> in your notes are marked ⭐ (certain to appear). Other herbs are included too.",
+    "Short answers (5 of 8 sample questions) and the case study (1 of 2) come from the exam samples on pages 9-10 and are picked randomly each attempt.",
+    "Every question is worth 1 point. Short answers and the case study are self-checked against key points."
+  ]
+};
+
+const DATA = {
+  single: [
+    {p:1, t:"Release exterior", q:"Which warm, pungent herb induces sweating, ventilates lung qi (coughing, wheezing) and promotes urination for edema with an exterior pattern?", c:"Ma huang", w:["Gui zhi","Sheng jiang","Jing jie"], e:"Ma huang (slightly bitter, pungent, warm): induces sweating and releases the exterior (wind-cold), ventilates lung qi, and promotes urination (edema with exterior pattern/wind)."},
+    {p:1, t:"Release exterior", q:"Which herb induces sweating AND warms and unblocks the flow of yang qi (cold pain in the heart, spleen, kidney)?", c:"Gui zhi", w:["Zi su ye","Qiang huo","Bo he"], e:"Gui zhi (sweet, pungent, warm) induces sweating and releases the wind-cold exterior pattern, and warms and unblocks the flow of yang qi."},
+    {p:1, t:"Clear heat", q:"Which sweet, cold herb clears toxic heat, disperses wind-heat and clears damp-heat from the lower jiao (diarrhea, painful urinary dribbling)?", c:"Jin yin hua", w:["Lian qiao","Bo he","Sang ye"], e:"Jin yin hua (sweet, cold) clears toxic heat (hot, painful sores and swellings), disperses wind-heat (febrile diseases) and clears damp-heat from the lower jiao."},
+    {p:1, t:"Clear heat", q:"Which herb clears damp-heat in the UPPER jiao, clears lung heat (cough, yellow sticky sputum), stops bleeding and calms the fetus?", c:"Huang qin", w:["Huang lian","Huang bo","Long dan cao"], e:"Huang qin works in the upper jiao and also calms a restless fetus. Huang lian acts in the middle jiao, Huang bo in the lower jiao."},
+    {p:1, t:"Clear heat", q:"Which herb clears damp-heat in the MIDDLE jiao (diarrhea, dysenteric disorders, vomiting) and clears heart heat (fever, irritability, delirium, boils)?", c:"Huang lian", w:["Huang qin","Huang bo","Ku shen"], e:"Huang lian (bitter, cold) clears damp-heat in the middle jiao, toxic heat and heart heat, and stops bleeding (nosebleed, blood in urine/stool/vomit)."},
+    {p:1, t:"Clear heat", q:"Which bitter, cold herb purges accumulation (constipation, abdominal distension), clears excess heat and invigorates blood (amenorrhea, trauma)?", c:"Da huang", w:["Mang xiao","Lu hui","Fan xie ye"], e:"Da huang purges accumulation, clears excess heat (high fever, bleeding, swelling) and invigorates blood and dispels blood stasis. Mang xiao only softens very hard stools."},
+    {p:1, t:"Drain dampness", q:"Which sweet, cold herb promotes urination and leaches out dampness and clears heat for the bladder, liver and lung (painful urinary dribbling, eye problems, cough)?", c:"Che qian zi", w:["Fu ling","Ze xie","Yi yi ren"], e:"Che qian zi (sweet, cold) promotes urination and leaches out dampness, and clears heat for the bladder-liver-lung."},
+    {p:1, t:"Drain dampness", q:"Which herb is good for JAUNDICE (clears heat and drains dampness; damp-heat, jaundice, skin problems)?", c:"Yin chen", w:["Zhu ling","Ze xie","Hua shi"], e:"Yin chen (bitter, slightly cold) clears heat and drains dampness: damp-heat, jaundice and skin problems. Your notes say it will be in the single choice."},
+    {p:1, t:"Regulate qi", q:"Which pungent, bitter, warm herb promotes the movement of qi, alleviates pain, strengthens the spleen and reduces qi and food stagnation?", c:"Mu xiang", w:["Chen pi","Zhi shi","Xiang fu"], e:"Mu xiang promotes qi movement and alleviates pain, strengthens the spleen and reduces stagnation (qi and food stagnation)."},
+    {p:1, t:"Regulate qi", q:"Which herb spreads constrained liver qi (hypochondriac pain), releases the exterior to reduce fever, AND raises yang and lifts sunken qi (prolapse)?", c:"Chai hu", w:["Bo he","Xiang fu","Sheng ma"], e:"Chai hu (bitter, pungent, cool) does all three: spreads constrained liver qi, releases the exterior and fever, and lifts sunken qi. Xiang fu spreads liver qi but does not lift qi."},
+    {p:1, t:"Regulate blood", q:"Which bitter, neutral, slightly toxic herb breaks up blood stasis (lung abscess, intestinal abscess) and moistens the intestines?", c:"Tao ren", w:["Hong hua","Chuan xiong","Yan hu suo"], e:"Tao ren breaks up blood stasis (lung and intestinal abscess) and moistens the intestines."},
+    {p:1, t:"Warm interior", q:"Which pungent, hot, TOXIC herb rescues and revives yang qi (diarrhea with undigested food, chills) and disperses cold in bi syndrome?", c:"Fu zi", w:["Gan jiang","Rou gui","Pao jiang"], e:"Fu zi (pungent, hot, toxic) rescues yang qi, warms the interior (heart, spleen, kidney deficiency), disperses cold, warms the channel and alleviates pain (bi syndrome)."},
+    {p:1, t:"Tonify blood", q:"Which herb is described as 'best for postpartum healing', tonifying blood and regulating menses?", c:"Dang gui", w:["Shu di huang","Bai shao","Gou qi zi"], e:"Dang gui (sweet, pungent, warm) tonifies blood and regulates menses, invigorates blood and alleviates pain, and moistens the intestines."},
+    {p:1, t:"Tonify yang", q:"Which sweet, salty, warm herb tonifies kidney yang, essence and blood and moistens the intestines (constipation in weak people)?", c:"Rou cong rong", w:["Bu gu zhi","Ba ji tian","Huo ma ren"], e:"Rou cong rong tonifies kidney yang, essence and blood (deficiency pattern) and moistens the intestines in weak people."},
+    {p:1, t:"Tonify yin", q:"Which herb nourishes yin and clears heat (dry cough, blood in sputum, dry mouth, less tongue coating), mainly for the LUNG and STOMACH?", c:"Nan sha shen", w:["Ren shen","Shan yao","Bu gu zhi"], e:"Nan sha shen (sweet, slightly bitter, slightly cold) nourishes yin and clears heat, mainly for the lung and stomach."},
+    {p:1, t:"Stabilize & bind", q:"Which sour, astringent herb inhibits leakage of lung qi (stops cough), binds the intestines (stops diarrhea), generates fluid and calms roundworms?", c:"Wu mei", w:["Hua jiao","Sha ren","Zi su zi"], e:"Wu mei (sour, astringent, warm): inhibits leakage of lung qi and stops cough, stops diarrhea, generates fluid, alleviates thirst, calms roundworms and alleviates pain."},
+    {p:1, t:"Pacify liver", q:"Which herb pacifies liver heat and ascendant liver yang, extinguishes WIND and alleviates spasm (liver wind due to heat)?", c:"Gou teng", w:["Shi jue ming","Mu li","Long dan cao"], e:"Gou teng (sweet, slightly cold) pacifies liver heat and clears heat, extinguishes wind and alleviates spasm."},
+    {p:1, t:"Pacify liver", q:"Which salty, cold herb pacifies the liver, clears heat and brightens the eyes, used for EXCESS patterns (too much blood goes up to the head)?", c:"Shi jue ming", w:["Gou teng","Mu li","Ju hua"], e:"Shi jue ming (salty, cold) pacifies the liver and clears heat, brightens the eyes (liver heat and ascendant liver yang). Excess pattern."},
+    {p:1, t:"Pacify liver", q:"Which salty, astringent, cool herb pacifies the liver, calms the spirit (palpitations, anxiety), inhibits leakage and dissipates nodules (scrofula, goiter)?", c:"Mu li", w:["Shi jue ming","Gou teng","Zhe bei mu"], e:"Mu li benefits yin, calms the spirit, inhibits leakage (deficiency pattern) and softens hardness / dissipates nodules."},
+    {t:"Focus herb", q:"Which sweet, bitter, cold herb clears heat and cools the blood (nutritive/blood level febrile disease) AND nourishes yin, generating fluid (dry mouth, constipation, wasting and thirsting)?", c:"Sheng di huang", w:["Xuan shen","Shu di huang","Mu dan pi"], e:"Sheng di huang: clears heat and cools the blood; nourishes yin and generates fluid. Shu di huang is a blood tonic (sweet, slightly warm)."},
+    {t:"Focus herb", q:"Which herb clears heat and drains fire (high fever without chills, irritability, intense thirst, big pulse) and, when calcined, is used externally for eczema, burns and ulcers?", c:"Shi gao", w:["Zhi mu","Lu gen","Huang qin"], e:"Shi gao (sweet, pungent, very cold): clears lung and stomach heat and drains fire; calcined it dries dampness when used topically."},
+    {t:"Focus herb", q:"Which bitter, sweet, cold herb both clears heat/drains fire (lung and stomach) AND nourishes yin and moistens dryness?", c:"Zhi mu", w:["Shi gao","Zhi zi","Huang bo"], e:"Zhi mu: clears heat and drains fire, and nourishes yin / moistens dryness (yin deficiency of lung, stomach, kidney). Shi gao does not nourish yin."},
+    {t:"Focus herb", q:"Which pungent, warm, toxic herb dries dampness, transforms phlegm (cold-phlegm or damp-phlegm), dissipates nodules and directs rebellious qi downward to stop vomiting?", c:"Ban xia", w:["Chuan bei mu","Zhu ru","Gua lou"], e:"Ban xia: dries dampness and transforms phlegm, dissipates nodules and reduces swelling, directs rebellious qi downward and stops vomiting."},
+    {t:"Regulate blood", q:"Which herb is the FIRST CHOICE for headache?", c:"Chuan xiong", w:["Hong hua","Yan hu suo","Dan shen"], e:"Chuan xiong (pungent, warm) expels wind and alleviates pain: first choice for headache."},
+    {t:"Regulate blood", q:"Which herb is widely used for CARDIOVASCULAR diseases (cools blood, clears heat, reduces irritability)?", c:"Dan shen", w:["Yi mu cao","Chi shao","Mu dan pi"], e:"Dan shen is widely used for cardiovascular diseases. Yi mu cao is for edema with blood stasis; Chi shao for blood stasis in the liver."},
+    {t:"Release exterior", q:"Which warm, pungent, bitter herb disperses cold and unblocks bi syndrome, and goes to the BLADDER meridian?", c:"Qiang huo", w:["Jing jie","Zi su ye","Sheng jiang"], e:"Qiang huo (bitter, pungent, warm) disperses cold and unblocks painful obstructions (bi syndrome) and goes to the bladder meridian."},
+    {t:"Tonify qi", q:"Which herb powerfully tonifies PRIMAL qi (qi collapse pattern) and is good for all organs?", c:"Ren shen", w:["Huang qi","Shan yao","Bai zhu"], e:"Ren shen (sweet, slightly bitter, slightly warm) powerfully tonifies primal qi, spleen and lung qi, generates fluid and benefits heart qi."},
+    {t:"Tonify qi", q:"Which herb augments the protective qi, stabilizes the exterior AND promotes discharge of pus and generates flesh (chronic sores)?", c:"Huang qi", w:["Ren shen","Bai zhu","Da zao"], e:"Huang qi tonifies qi and blood, raises yang, stabilizes the exterior, promotes urination and reduces edema, and promotes discharge of pus / generates flesh."},
+    {t:"Taste theory", q:"According to taste theory, which taste prevents leakage (sweating, diarrhea, excessive menstruation, spermatorrhea)?", c:"Sour", w:["Pungent","Bitter","Bland"], e:"Sour prevents leakage, e.g. Shan zhu yu. Pungent disperses and moves qi; bitter clears/depletes; bland promotes urination."},
+    {t:"Adverse reactions", q:"Why can Ma huang and coffee not be taken together?", c:"Their nature is warm, so combining them can cause adverse reactions", w:["Coffee makes Ma huang lose its taste","Both are cold in nature","Coffee neutralizes Ma huang completely"], e:"Combination is one of the ways to reduce adverse reaction: Ma huang and coffee cannot be taken together because their nature is warm."}
+  ],
+
+  multi: [
+    {p:0, t:"Drain dampness", q:"Which TWO herbs are both common herbs to treat spleen deficiency and promote urination?", c:["Fu ling","Yi yi ren"], w:["Ze xie","Hua shi","Che qian zi"], e:"Your notes: Fu ling and Yi yi ren are both common herbs to treat spleen deficiency, promoting urination. (Fu ling also quiets the heart; Yi yi ren also clears heat and expels pus.)"},
+    {p:1, t:"Release exterior", q:"Which TWO are functions of Ma huang?", c:["Induces sweating and releases the exterior (wind-cold)","Ventilates lung qi (coughing, wheezing) and promotes urination"], w:["Purges accumulation and constipation","Stops bleeding and calms the fetus","Raises yang qi and lifts sunken qi"], e:"Ma huang releases the wind-cold exterior, ventilates lung qi and promotes urination (edema with exterior pattern)."},
+    {p:1, t:"Clear heat", q:"Which TWO are functions of Da huang?", c:["Purges accumulation (constipation, abdominal distension)","Invigorates blood and dispels blood stasis (amenorrhea, trauma)"], w:["Stabilizes the exterior and stops sweating","Tonifies kidney yang","Directs rebellious qi downward and stops vomiting"], e:"Da huang purges accumulation, clears excess heat, and invigorates blood / dispels blood stasis."},
+    {p:1, t:"Warm interior", q:"Which TWO are functions of Fu zi?", c:["Rescues and revives yang qi","Disperses cold and alleviates pain (bi syndrome)"], w:["Clears toxic heat from the skin","Moistens the intestines","Calms the fetus"], e:"Fu zi rescues yang qi, warms the interior and assists yang, disperses cold, warms the channel and alleviates pain (bi syndrome)."},
+    {p:1, t:"Tonify blood", q:"Which TWO herbs belong to the 'tonify the blood' group?", c:["Dang gui","Shu di huang"], w:["Rou cong rong","Nan sha shen","Ren shen"], e:"Tonify the blood: Shu di huang, Zhi he shou wu, Dang gui, Bai shao, Gou qi zi. Rou cong rong tonifies yang; Nan sha shen tonifies yin."},
+    {p:1, t:"Clear heat", q:"Which TWO functions do Huang qin AND Huang lian BOTH have?", c:["Clear damp-heat","Stop bleeding"], w:["Calm the fetus","Clear heart heat (delirium)","Moisten the intestines"], e:"Both clear damp-heat and toxic heat and stop bleeding. Only Huang qin calms the fetus (upper jiao); only Huang lian clears heart heat (middle jiao)."},
+    {p:1, t:"Pacify liver", q:"Which TWO are functions of Mu li?", c:["Calms the spirit (palpitations, anxiety, restlessness)","Softens hardness and dissipates nodules (scrofula, goiter)"], w:["Purges accumulation","Promotes urination","Expels wind-dampness"], e:"Mu li pacifies the liver and benefits yin, calms the spirit, inhibits leakage, and softens hardness / dissipates nodules."},
+    {t:"Regulate qi", q:"Which TWO herbs treat LARGE INTESTINES qi stagnation?", c:["Zhi shi","Xie bai"], w:["Huo ma ren","Ku xing ren","Chen pi"], e:"Large intestines qi stagnation: Zhi shi and Xie bai. Huo ma ren and Ku xing ren are for dryness in the large intestines."},
+    {t:"Clear heat", q:"Which TWO herbs treat EXCESS HEAT in the LUNG?", c:["Zhi mu","Shi gao"], w:["Nan sha shen","Yu zhu","Mai men dong"], e:"Excess heat in lung: Zhi mu and Shi gao. Nan sha shen and Yu zhu treat lung YIN deficiency."},
+    {p:1, t:"Tonify blood", q:"Which TWO are functions of Dang gui?", c:["Tonifies blood and regulates menses","Moistens the intestines and unblocks the bowel (constipation in weak patients)"], w:["Stabilizes the exterior and stops sweating","Clears damp-heat from the lower jiao","Extinguishes wind and alleviates spasm"], e:"Dang gui tonifies blood and regulates menses, invigorates blood and alleviates pain, and moistens the intestines."}
+  ],
+
+  short: [
+    {src:"Exam sample", q:"What are the reasons for adverse reaction (to herbs)?", a:"Toxic reaction, side effects, overdosage, improper processing, improper administration, and the patient's body constitution.", k:["Toxic reaction","Side effects","Overdosage","Improper processing","Improper administration","Patient's body constitution"]},
+    {src:"Exam sample", q:"How can adverse reactions be reduced?", a:"1) Dosage  2) Duration  3) Process  4) Diagnosis  5) Combination (e.g. Ma huang and coffee cannot be taken together because their nature is warm)  6) Dosage form (decoction is the safest; medicinal spirit, pills, powder, paste)  7) Contamination.", k:["Dosage","Duration","Process","Diagnosis","Combination (Ma huang + coffee are both warm)","Dosage form (decoction is the safest)","Contamination"]},
+    {src:"Exam sample", q:"What is the purpose of processing herbs?", a:"1) To reduce toxicity  2) To enhance therapeutic effects  3) To alter medicinal properties  4) To remove impurities and unpleasant odor/taste  5) To facilitate preservation and use.", k:["Reduce toxicity","Enhance therapeutic effects","Alter medicinal properties","Remove impurities and unpleasant odor/taste","Facilitate preservation and use"]},
+    {src:"Exam sample", q:"Explain the Taste Theory in Materia Medica (give an example for each taste).", a:"Pungent: disperses, moves qi (e.g. Sheng jiang).\nSour: prevents leakage (sweating, diarrhea, too much menstruation, spermatorrhea from kidney deficiency); e.g. Shan zhu yu.\nSweet: tonifies qi and the body (e.g. Gan cao; bad effects: can cause diabetes / high glucose, generates dampness, damages the spleen).\nBitter: clears and depletes heat/damp/evil pathogens (e.g. Da huang: constipation, sore throat, edema, high fever).\nSalty: softens and descends (kelp, seaweed; good for thyroid gland, lymph node, benign tumor; contains iodine, different from NaCl).\nBland: promotes urination (e.g. Yi yi ren).\nAstringent: drying, puckering, constricting (e.g. unripe banana, red wine, unripe persimmon).", k:["Pungent: disperses, moves qi (Sheng jiang)","Sour: prevents leakage (Shan zhu yu)","Sweet: tonifies qi and the body (Gan cao)","Bitter: clears/depletes heat, damp, pathogens (Da huang)","Salty: softens and descends (kelp, seaweed)","Bland: promotes urination (Yi yi ren)","Astringent: drying, puckering, constricting"]},
+    {src:"Exam sample", q:"What are the contents (nature and functions) of Dang gui?", a:"Nature: sweet, pungent, warm.\n- Tonifies the blood and regulates menstruation (blood deficiency).\n- Invigorates blood and alleviates pain (blood stasis accompanied with cold, for pain, menstrual disorders).\n- Moistens intestines and unblocks the bowel (constipation and dry stool in weak patients).", k:["Nature: sweet, pungent, warm","Tonifies blood and regulates menstruation","Invigorates blood and alleviates pain","Moistens intestines and unblocks bowel (weak patients)"]},
+    {src:"Exam sample", q:"Compare the differences and similarities of Ren shen and Huang qi.", a:"Similarities: Ren shen is sweet, slightly bitter, slightly warm; Huang qi is sweet and slightly warm. Both treat qi collapse / sunken qi pattern (Ren shen powerfully tonifies primal qi; Huang qi tonifies qi and blood and raises yang). Both treat lung qi deficiency (Ren shen tonifies the lungs; Huang qi augments the protective qi and stabilizes the exterior).\nDifferences: Ren shen strengthens the spleen, generates fluid for thirsting and wasting disorders, and benefits the heart and calms the spirit (brain heart qi and blood deficiency). Huang qi is better for promoting urination and reducing edema, and promoting discharge of pus and generating flesh.", k:["Both sweet and (slightly) warm","Both treat qi collapse / sunken qi pattern","Both treat lung qi deficiency","Ren shen: strengthens spleen, generates fluid, benefits heart and calms the spirit","Huang qi: promotes urination / reduces edema, discharges pus and generates flesh"]},
+    {src:"Exam sample", q:"Compare the differences and similarities of Fu ling and Bai zhu.", a:"Fu ling is sweet, bland, neutral; Bai zhu is bitter, sweet, warm. Similarities: both promote urination and leach out dampness, and strengthen/tonify the spleen (spleen deficiency pattern).\nDifferences: Fu ling can quiet the heart and calm the spirit (palpitations, insomnia, forgetfulness). Bai zhu can treat stomach deficiency (not just spleen), stabilizes the exterior and stops sweating (spontaneous sweating due to qi deficiency), and calms the fetus (restless fetus caused by spleen deficiency).", k:["Natures: Fu ling sweet, bland, neutral; Bai zhu bitter, sweet, warm","Both promote urination and leach out dampness","Both tonify the spleen (spleen deficiency)","Fu ling: quiets the heart and calms the spirit","Bai zhu: treats stomach deficiency, stabilizes exterior / stops sweating, calms the fetus"]},
+    {src:"Exam sample", q:"Give 2 names of herbs for each of these patterns: spleen yang deficiency; spleen qi deficiency; stomach yin deficiency; dampness in middle jiao; spleen qi stagnation; lung qi deficiency; lung yin deficiency; dryness in large intestines; large intestines qi stagnation; excess heat in lung.", a:"Spleen yang deficiency: Fu zi, Gan jiang\nSpleen qi deficiency: Ren shen, Huang qi\nStomach yin deficiency: Yu zhu, Mai men dong\nDampness in middle jiao: Cang zhu, Shi chang pu\nSpleen qi stagnation: Chen pi, Sha ren\nLung qi deficiency: Ren shen, Huang qi\nLung yin deficiency: Nan sha shen, Yu zhu\nDryness in large intestines: Huo ma ren, Ku xing ren\nLarge intestines qi stagnation: Zhi shi, Xie bai\nExcess heat in lung: Zhi mu, Shi gao", k:["Spleen yang deficiency: Fu zi, Gan jiang","Spleen qi deficiency: Ren shen, Huang qi","Stomach yin deficiency: Yu zhu, Mai men dong","Dampness in middle jiao: Cang zhu, Shi chang pu","Spleen qi stagnation: Chen pi, Sha ren","Lung qi deficiency: Ren shen, Huang qi","Lung yin deficiency: Nan sha shen, Yu zhu","Dryness in large intestines: Huo ma ren, Ku xing ren","Large intestines qi stagnation: Zhi shi, Xie bai","Excess heat in lung: Zhi mu, Shi gao"]}
+  ],
+
+  case: [
+    {src:"Exam sample", q:"CASE STUDY 1: A patient is diagnosed with a SPLEEN DEFICIENCY pattern (example: tiredness, poor appetite, loose stool, edema). Which herbs would you use, and what does each do?", a:"- Fu ling + Yi yi ren: strengthen the spleen and promote urination.\n- Ren shen: strengthens the spleen.\n- Huang qi: tonifies qi / blood and raises yang.\n- Fu zi: revives yang qi and assists yang.\n- Sheng ma: raises yang qi and lifts sunken qi.\nAlso: Shan yao, Bai zhu, Rou gui, Long yan rou.", k:["Fu ling + Yi yi ren (strengthen spleen, promote urination)","Ren shen (strengthens the spleen)","Huang qi (tonifies qi/blood, raises yang)","Fu zi (revives yang qi, assists yang)","Sheng ma (raises yang qi, lifts sunken qi)","Additional: Shan yao, Bai zhu, Rou gui, Long yan rou"]},
+    {src:"Exam sample", q:"CASE STUDY 2: A patient is diagnosed with BLOOD STASIS. Which herbs (from the group that invigorates the blood) would you use, and what does each do?", a:"Herbs that invigorate the blood:\n- Chuan xiong, Hong hua, Yan hu suo, Tao ren, Niu xi\n- Yi mu cao: edema with blood stasis and gynecological disorders\n- Dan shen: blood stasis and cardiovascular diseases\n- Chi shao: blood stasis in the liver\n- Mu dan pi\nAdditionally: Bai jiang cao (postpartum / post-surgery pain) and Da huang (blood stasis from trauma / injury).", k:["Chuan xiong, Hong hua, Yan hu suo","Tao ren, Niu xi","Yi mu cao (edema with blood stasis, gynecological disorders)","Dan shen (blood stasis and cardiovascular diseases)","Chi shao (blood stasis in liver), Mu dan pi","Additionally: Bai jiang cao (postpartum / post-surgery pain)","Additionally: Da huang (blood stasis from trauma / injury)"]}
+  ]
+};
+
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const norm = s => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[⁺]/g,"+").replace(/[⁻]/g,"-").replace(/[^a-z0-9+\-\/.,\s]/g,"").replace(/\s+/g," ").trim();
+const TYPES = META.types;
+const hasStar = Object.values(DATA).some(a=>a.some(x=>x.p));
+let onlyStar = false;
+
+/* ---------- build one attempt (shuffles questions and answer options every time) ---------- */
+function buildAttempt(all){
+  const list = [];
+  TYPES.forEach(T => {
+    const type = T.key, kind = T.kind;
+    let pool = shuffle(DATA[type]);
+    if(!all) pool = pool.slice(0, T.pick);
+    pool.forEach(src => {
+      const o = Object.assign({type, kind}, src);
+      if(kind==="single"){
+        o.opts = shuffle([{t:src.c,ok:true}].concat(src.w.map(t=>({t,ok:false}))));
+      } else if(kind==="multi"){
+        o.opts = shuffle(src.c.map(t=>({t,ok:true})).concat(src.w.map(t=>({t,ok:false}))));
+      } else if(kind==="self"){
+        o.ticks = src.k.map(()=>false);
+      }
+      o.user = kind==="multi" ? [] : (kind==="single" ? null : "");
+      o.override = false;
+      list.push(o);
+    });
+  });
+  return list;
+}
+let Q = [];
+let idx = 0;
+const typeOf = k => TYPES.find(t=>t.key===k);
+
+/* ---------- scoring ---------- */
+function points(q){
+  if(q.kind==="single") return q.user!==null && q.opts[q.user].ok ? 1 : 0;
+  if(q.kind==="multi"){
+    const need = q.opts.filter(o=>o.ok).length;
+    return q.user.length===need && q.user.every(i=>q.opts[i].ok) ? 1 : 0;
+  }
+  if(q.kind==="self") return q.ticks.filter(Boolean).length / q.ticks.length;
+  if(q.kind==="typed"){
+    if(q.override) return 1;
+    const u = norm(q.user); if(!u) return 0;
+    return q.acc.some(a => q.exact ? u===norm(a) : u.includes(norm(a))) ? 1 : 0;
+  }
+  return 0;
+}
+function answered(q){
+  if(q.kind==="single") return q.user!==null;
+  if(q.kind==="multi") return q.user.length>0;
+  return q.user.trim()!=="";
+}
+
+/* ---------- shared renderers ---------- */
+function hz(t){ return (typeof NAMES!=="undefined" && NAMES[t]) ? `${esc(t)} <span class="hz">${NAMES[t]}</span>` : esc(t); }
+function optionsHTML(q, reveal){
+  const letters = "ABCDEFGH";
+  return q.opts.map((o,i)=>{
+    let cls = "opt" + (q.kind==="multi"?" multi":"");
+    const picked = q.kind==="multi" ? q.user.includes(i) : q.user===i;
+    if(reveal){ if(o.ok) cls += " ok"; else if(picked) cls += " bad"; }
+    else if(picked) cls += " sel";
+    return `<button class="${cls}" data-i="${i}" ${reveal?"disabled":""}><span class="m"></span><span><b>${letters[i]}.</b> ${hz(o.t)}</span></button>`;
+  }).join("");
+}
+function heading(q){
+  return `<span class="tag type">${esc(typeOf(q.type).label)}</span><span class="tag">${esc(q.t||"Exam sample")}</span>`
+    + (q.p ? `<span class="tag star">⭐ Exam-certain herb</span>` : "")
+    + (q.src ? `<span class="tag ex">📌 ${esc(q.src)} (slide 9-10)</span>` : "");
+}
+function qText(q){
+  if(q.term) return "Explain this term in your own words: <u>"+esc(q.term)+"</u>";
+  return esc(q.q);
+}
+
+/* ======================================================= */
+/*                      STUDY MODE                          */
+/* ======================================================= */
+function renderStudy(){
+  const list = Q.map((q,i)=>[q,i]).filter(([q])=>!onlyStar || q.p);
+  $("#sub").textContent = `Study mode · answers and explanations shown · ${list.length} questions`;
+  $("#barfill").style.width = "100%";
+  let html = `<div class="card"><p class="hint" style="margin:0">Green = correct answer. Every time you open or reshuffle this page, the order and answer choices are randomized. Want to test yourself? Tap Menu and choose Quiz mode.</p>
+  <div class="toolbar" style="margin:12px 0 0"><button class="btn small" id="reshuf">🔀 Reshuffle</button>${hasStar?`<button class="btn small ${onlyStar?"":"sec"}" id="star">⭐ ${onlyStar?"Showing exam-certain only":"Show only exam-certain herbs"}</button>`:""}<button class="btn small sec" id="top">Jump to top</button></div></div>`;
+  let n = 0, lastType = null;
+  list.forEach(([q])=>{
+    if(q.type!==lastType){
+      const cnt = list.filter(([x])=>x.type===q.type).length;
+      html += `<div class="sec-h">${esc(typeOf(q.type).label)} (${cnt})</div>`; lastType = q.type;
+    }
+    n++;
+    html += `<div class="card"><div>${heading(q)}<span class="tag" style="background:#f1f5f9;color:#475569">#${n}</span></div><div class="q">${qText(q)}</div>`;
+    if(q.kind==="single"||q.kind==="multi"){
+      if(q.kind==="multi") html += `<p class="hint">Choose TWO correct answers.</p>`;
+      html += optionsHTML(q,true);
+      html += `<div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+    } else if(q.kind==="self"){
+      html += `<div class="ans"><b>Model answer:</b> ${esc(q.a)}</div><div class="exp"><b>Key points</b><ul class="k">${q.k.map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>`;
+    } else {
+      html += `<div class="ans"><b>Answer:</b> ${esc(q.show)}</div><div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+    }
+    html += `</div>`;
+  });
+  html += `<div class="center" style="margin:10px 0 24px"><button class="btn" id="reshuf2">🔀 Reshuffle &amp; study again</button></div>`;
+  app.innerHTML = html;
+  $("#reshuf").onclick = $("#reshuf2").onclick = ()=>{Q = buildAttempt(true); renderStudy(); window.scrollTo(0,0);};
+  if($("#star")) $("#star").onclick = ()=>{onlyStar=!onlyStar; renderStudy(); window.scrollTo(0,0);};
+  $("#top").onclick = ()=>window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ======================================================= */
+/*                       TEST MODE                          */
+/* ======================================================= */
+const TOTAL = TYPES.reduce((s,t)=>s+t.pick,0);
+function renderStart(){
+  $("#sub").textContent = "Quiz mode · answer first, see your score at the end";
+  $("#barfill").style.width = "0";
+  app.innerHTML = `<div class="card">
+    <h2 style="margin-top:0">Ready?</h2>
+    <p>This quiz has <b>${TOTAL} questions</b>:</p>
+    <table>${TYPES.map(t=>`<tr><td>${esc(t.label)}${t.hint?` <span class="hint" style="margin:0">(${esc(t.hint)})</span>`:""}</td><td>${t.pick}</td></tr>`).join("")}</table>
+    <ul class="k"><li>Answer options are shuffled every attempt.</li><li>You can go back and change answers before you submit.</li><li>Your score and explanations appear at the end.</li>${(META.intro||[]).map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="nav" style="margin-top:16px"><button class="btn" id="go">Start quiz</button></div></div>`;
+  $("#go").onclick = ()=>{Q = buildAttempt(false); idx = 0; renderQ();};
+}
+
+function renderQ(){
+  const q = Q[idx];
+  const done = Q.filter(answered).length;
+  $("#sub").textContent = `Question ${idx+1} of ${Q.length} · answered ${done}`;
+  $("#barfill").style.width = ((idx+1)/Q.length*100)+"%";
+  let body = `<div class="card">${heading(q)}<div class="q">${qText(q)}</div>`;
+  if(q.kind==="single"||q.kind==="multi"){
+    if(q.kind==="multi") body += `<p class="hint">Choose TWO answers.</p>`;
+    body += optionsHTML(q,false);
+  } else if(q.kind==="typed"){
+    body += `<input type="text" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer" value="${esc(q.user)}">`;
+  } else {
+    body += `<p class="hint">Write your answer. After submitting, you will compare it with the model answer and tick the key points you covered.</p><textarea id="inp" placeholder="Your answer...">${esc(q.user)}</textarea>`;
+  }
+  body += `</div><div class="nav"><button class="btn sec" id="prev" ${idx===0?"disabled":""}>← Back</button>`;
+  body += idx===Q.length-1 ? `<button class="btn" id="submit">Submit ✓</button>` : `<button class="btn" id="next">Next →</button>`;
+  body += `</div>`;
+  app.innerHTML = body;
+  window.scrollTo(0,0);
+
+  if(q.kind==="single"){
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{q.user=+b.dataset.i; app.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");});
+  } else if(q.kind==="multi"){
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i, p=q.user.indexOf(i);
+      if(p>=0){q.user.splice(p,1);b.classList.remove("sel");}
+      else{ if(q.user.length>=2){const first=q.user.shift(); app.querySelector(`.opt[data-i="${first}"]`).classList.remove("sel");} q.user.push(i); b.classList.add("sel"); }
+    });
+  } else {
+    $("#inp").oninput = e=>{q.user = e.target.value;};
+  }
+  $("#prev").onclick = ()=>{idx--; renderQ();};
+  if($("#next")) $("#next").onclick = ()=>{idx++; renderQ();};
+  if($("#submit")) $("#submit").onclick = ()=>{
+    const left = Q.length - Q.filter(answered).length;
+    if(left>0 && !confirm(`${left} question(s) are still unanswered. Submit anyway?`)) return;
+    if(Q.some(q=>q.kind==="self")) renderSelfCheck(); else renderResults();
+  };
+}
+
+/* Step between: self-check for written (key-point) questions */
+function renderSelfCheck(){
+  const items = Q.filter(q=>q.kind==="self");
+  $("#sub").textContent = "Self-check · written answers";
+  $("#barfill").style.width = "100%";
+  let html = `<div class="card"><h3 style="margin-top:0">Self-check: written answers</h3><p class="hint">Compare your answer with the model answer. Tick each key point you covered. Each question is worth 1 point, split across its key points.</p></div>`;
+  items.forEach((q,ti)=>{
+    html += `<div class="card">${heading(q)}<div class="q">${qText(q)}</div>
+      <p class="hint" style="margin-bottom:4px">Your answer:</p><div class="exp" style="margin:0 0 10px">${q.user.trim()?esc(q.user):"<i>(blank)</i>"}</div>
+      <div class="ans"><b>Model answer:</b> ${esc(q.a)}</div>
+      <p style="margin:10px 0 0"><b>Key points I covered:</b></p>
+      ${q.k.map((k,ki)=>`<label class="kp"><input type="checkbox" data-t="${ti}" data-k="${ki}" ${q.ticks[ki]?"checked":""}><span>${esc(k)}</span></label>`).join("")}</div>`;
+  });
+  html += `<div class="nav" style="margin-bottom:24px"><button class="btn sec" id="back">← Back to quiz</button><button class="btn" id="fin">See my score</button></div>`;
+  app.innerHTML = html; window.scrollTo(0,0);
+  app.querySelectorAll("input[type=checkbox]").forEach(c=>c.onchange=()=>{items[+c.dataset.t].ticks[+c.dataset.k]=c.checked;});
+  $("#back").onclick = ()=>{idx=Q.length-1; renderQ();};
+  $("#fin").onclick = ()=>{renderResults();};
+}
+
+function renderResults(){
+  const total = Q.reduce((s,q)=>s+points(q),0);
+  const pct = total/Q.length*100;
+  const msg = pct>=85?"Excellent work! 🎉":pct>=70?"Good job, keep polishing! 👍":pct>=50?"Getting there. Review the explanations below.":"Keep studying. The explanations below will help.";
+  $("#sub").textContent = "Results";
+  $("#barfill").style.width = "100%";
+  const secs = TYPES.map(T=>{
+    const qs = Q.filter(q=>q.type===T.key);
+    return {t:T.label, got: qs.reduce((s,q)=>s+points(q),0), n: qs.length};
+  });
+  const r1 = x=>Math.round(x*10)/10;
+  let html = `<div class="card score"><div class="sm">Your score</div><div class="big">${pct.toFixed(1).replace(/\.0$/,"")}<span style="font-size:24px">/100</span></div>
+    <div class="sm">${r1(total)} of ${Q.length} points</div><p><b>${msg}</b></p>
+    <table><tr><th>Section</th><th>Points</th></tr>${secs.map(s=>`<tr><td>${esc(s.t)}</td><td>${r1(s.got)} / ${s.n}</td></tr>`).join("")}</table>
+    <div class="nav" style="margin-top:14px"><button class="btn" id="again">🔀 Try again (reshuffled)</button></div></div>`;
+  html += `<div class="sec-h">Review &amp; explanations</div>`;
+  Q.forEach((q,qi)=>{
+    const p = points(q);
+    const pill = p>=1 ? `<span class="pill ok">Correct</span>` : p>0 ? `<span class="pill part">Partial ${Math.round(p*100)}%</span>` : `<span class="pill bad">${answered(q)?"Wrong":"Unanswered"}</span>`;
+    html += `<div class="card"><div>${heading(q)}<span class="tag" style="background:#f1f5f9;color:#475569">#${qi+1}</span> ${pill}</div><div class="q">${qText(q)}</div>`;
+    if(q.kind==="single"||q.kind==="multi"){
+      html += optionsHTML(q,true);
+      html += `<div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+    } else if(q.kind==="typed"){
+      html += `<p style="margin:0 0 6px"><b>Your answer:</b> ${q.user.trim()?esc(q.user):"<i>(blank)</i>"}</p><div class="ans"><b>Correct answer:</b> ${esc(q.show)}</div><div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+      if(p<1) html += `<div style="margin-top:10px"><button class="btn small sec ovr" data-i="${qi}">My answer was right (synonym / typo)</button></div>`;
+      else if(q.override) html += `<div style="margin-top:10px"><button class="btn small sec ovr" data-i="${qi}">Undo manual mark</button></div>`;
+    } else {
+      html += `<p style="margin:0 0 6px"><b>Your answer:</b> ${q.user.trim()?esc(q.user):"<i>(blank)</i>"}</p><div class="ans"><b>Model answer:</b> ${esc(q.a)}</div><div class="exp"><b>Key points</b><ul class="k">${q.k.map((k,ki)=>`<li>${q.ticks[ki]?"✅":"⬜"} ${esc(k)}</li>`).join("")}</ul></div>`;
+    }
+    html += `</div>`;
+  });
+  html += `<div class="center" style="margin:10px 0 24px"><button class="btn" id="again2">🔀 Try again (reshuffled)</button></div>`;
+  app.innerHTML = html; window.scrollTo(0,0);
+  $("#again").onclick = $("#again2").onclick = ()=>{renderStart();};
+  app.querySelectorAll(".ovr").forEach(b=>b.onclick=()=>{const q=Q[+b.dataset.i]; q.override=!q.override; const y=window.scrollY; renderResults(); window.scrollTo(0,y);});
+}
+
+/* ---------- home / boot ---------- */
+function inQuiz(){ return $("#sub").textContent.startsWith("Question "); }
+function renderHome(){
+  $("#homebtn").style.display = "none";
+  $("#sub").textContent = META.subtitle;
+  $("#barfill").style.width = "0";
+  app.innerHTML = `<div class="card"><h2 style="margin-top:0">${esc(META.title)}</h2>
+    <p style="margin-top:0">${TOTAL} questions in Quiz mode. Pick how you want to practice:</p>
+    <button class="opt" id="m-study" style="border-color:var(--pri)"><span style="font-size:26px">📖</span><span><b>Study mode</b><br><span class="hint" style="margin:0">All answers and explanations are already shown. Good for reading and memorizing.</span></span></button>
+    <button class="opt" id="m-test" style="border-color:var(--pri)"><span style="font-size:26px">📝</span><span><b>Quiz mode</b><br><span class="hint" style="margin:0">Answer first, get your score (0-100) at the end, then review with explanations.</span></span></button>
+    <p class="hint" style="margin-top:12px">Question order and answer choices are shuffled every time.</p></div>
+    <div class="center"><a href="index.html" style="color:var(--pri);font-weight:600">← Back to Charlene Classes</a></div>`;
+  $("#m-study").onclick = ()=>{Q = buildAttempt(true); $("#homebtn").style.display="block"; renderStudy(); window.scrollTo(0,0);};
+  $("#m-test").onclick = ()=>{$("#homebtn").style.display="block"; renderStart();};
+}
+$("#homebtn").onclick = ()=>{
+  if(inQuiz() && !confirm("Leave the quiz and go back to the menu? Your answers will be lost.")) return;
+  renderHome();
+};
+$("#classes").onclick = e=>{ if(inQuiz() && !confirm("Leave the quiz and go back to Charlene Classes? Your answers will be lost.")) e.preventDefault(); };
+renderHome();
+</script>
+</body>
+</html>
