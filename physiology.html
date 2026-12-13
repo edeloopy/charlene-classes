@@ -177,8 +177,10 @@ const norm = s => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"
 const TYPES = META.types;
 const hasStar = Object.values(DATA).some(a=>a.some(x=>x.p));
 let onlyStar = false;
-let cfg = {shuffle: !META.exact, chapters: ""};
+let cfg = {shuffle: META.exact ? !!META.shuffleDefault : true, chapters: ""};
+const GUIDE = META.guide || "study guide";
 const isOrdered = ()=> META.exact && !cfg.shuffle;
+const capped = ()=> !META.exact || (META.capQuiz && !cfg.chapters && cfg.shuffle);
 const inCh = s => !cfg.chapters || s.ch===cfg.chapters;
 
 /* ---------- build one attempt (shuffles questions and answer options every time) ---------- */
@@ -189,7 +191,7 @@ function buildAttempt(all){
     const type = T.key, kind = T.kind;
     let pool = DATA[type].filter(inCh);
     if(!ordered) pool = shuffle(pool);
-    if(!all && !META.exact) pool = pool.slice(0, T.pick);
+    if(!all && capped()) pool = pool.slice(0, T.pick);
     pool.forEach(src => {
       const o = Object.assign({type, kind}, src);
       if(kind==="single"){
@@ -256,7 +258,7 @@ function optionsHTML(q, reveal){
 }
 function heading(q){
   return `<span class="tag type">${esc(typeOf(q.type).label)}</span><span class="tag">${esc(q.t||"Exam sample")}</span>`
-    + (q.n ? `<span class="tag gd">📘 Guide ${esc(q.n)}</span>` : "")
+    + (q.n ? `<span class="tag gd">📘 ${META.guide?"":"Guide "}${esc(q.n)}</span>` : "")
     + (q.p ? `<span class="tag star">⭐ Exam-certain herb</span>` : "")
     + (q.src ? `<span class="tag ex">📌 ${esc(q.src)} (slide 9-10)</span>` : "");
 }
@@ -281,15 +283,17 @@ function qText(q, mode){
 function controlsHTML(){
   if(!META.exact) return "";
   const chs = META.chapters||[];
-  return `<div style="margin:12px 0"><label class="hint" for="chsel" style="display:block">Chapter</label><select id="chsel"><option value="">All chapters</option>${chs.map(c=>`<option value="${esc(c)}" ${cfg.chapters===c?"selected":""}>${esc(c)}</option>`).join("")}</select>
-  <label class="kp"><input type="checkbox" id="shuf" ${cfg.shuffle?"checked":""}><span>Shuffle questions and answer choices (off = same order and letters as your study guide)</span></label></div>`;
+  return `<div style="margin:12px 0"><label class="hint" for="chsel" style="display:block">${esc(META.chapterLabel||"Chapter")}</label><select id="chsel"><option value="">${esc(META.allLabel||"All chapters")}</option>${chs.map(c=>`<option value="${esc(c)}" ${cfg.chapters===c?"selected":""}>${esc(c)}</option>`).join("")}</select>
+  <label class="kp"><input type="checkbox" id="shuf" ${cfg.shuffle?"checked":""}><span>Shuffle questions and answer choices (off = same order and letters as your ${GUIDE})</span></label></div>`;
 }
 function wireControls(after){
   if(!$("#chsel")) return;
   $("#chsel").onchange = e=>{cfg.chapters=e.target.value; after();};
   $("#shuf").onchange = e=>{cfg.shuffle=e.target.checked; after();};
 }
-const totalNow = ()=> META.exact ? TYPES.reduce((s,T)=>s+DATA[T.key].filter(inCh).length,0) : TOTAL;
+const cntFor = T => capped() ? Math.min(T.pick, DATA[T.key].filter(inCh).length) : DATA[T.key].filter(inCh).length;
+const totalNow = ()=> META.exact ? TYPES.reduce((s,T)=>s+cntFor(T),0) : TOTAL;
+const allNow = ()=> TYPES.reduce((s,T)=>s+DATA[T.key].filter(inCh).length,0);
 
 /* ======================================================= */
 /*                      STUDY MODE                          */
@@ -298,7 +302,7 @@ function renderStudy(){
   const list = Q.map((q,i)=>[q,i]).filter(([q])=>!onlyStar || q.p);
   $("#sub").textContent = `Study mode · answers and explanations shown · ${list.length} questions`;
   $("#barfill").style.width = "100%";
-  let html = `<div class="card"><p class="hint" style="margin:0">Green = correct answer. ${META.exact?'Order and letters match your study guide unless you turn on Shuffle.':'Every time you open or reshuffle this page, the order and answer choices are randomized.'} Want to test yourself? Tap Menu and choose Quiz mode.</p>
+  let html = `<div class="card"><p class="hint" style="margin:0">Green = correct answer. ${META.exact&&!cfg.shuffle?`Order and letters match your ${GUIDE} unless you turn on Shuffle.`:'Every time you open or reshuffle this page, the order and answer choices are randomized.'} Want to test yourself? Tap Menu and choose Quiz mode.</p>
   <div class="toolbar" style="margin:12px 0 0"><button class="btn small" id="reshuf">🔀 Reshuffle</button>${hasStar?`<button class="btn small ${onlyStar?"":"sec"}" id="star">⭐ ${onlyStar?"Showing exam-certain only":"Show only exam-certain herbs"}</button>`:""}<button class="btn small sec" id="top">Jump to top</button></div>${controlsHTML()}</div>`;
   let n = 0, lastType = null;
   const ord = isOrdered();
@@ -341,8 +345,8 @@ function renderStart(){
   app.innerHTML = `<div class="card">
     <h2 style="margin-top:0">Ready?</h2>
     <p>This quiz has <b>${totalNow()} questions</b>:</p>
-    <table>${TYPES.map(t=>`<tr><td>${esc(t.label)}${t.hint?` <span class="hint" style="margin:0">(${esc(t.hint)})</span>`:""}</td><td>${META.exact?DATA[t.key].filter(inCh).length:t.pick}</td></tr>`).join("")}</table>${controlsHTML()}
-    <ul class="k">${META.exact?'':'<li>Answer options are shuffled every attempt.</li>'}<li>You can go back and change answers before you submit.</li><li>Your score and explanations appear at the end.</li>${(META.intro||[]).map(x=>`<li>${x}</li>`).join("")}</ul>
+    <table>${TYPES.map(t=>`<tr><td>${esc(t.label)}${t.hint?` <span class="hint" style="margin:0">(${esc(t.hint)})</span>`:""}</td><td>${META.exact?cntFor(t):t.pick}</td></tr>`).join("")}</table>${controlsHTML()}
+    <ul class="k">${META.exact&&!cfg.shuffle?'':'<li>Answer options are shuffled every attempt.</li>'}${META.capQuiz&&capped()?'<li>Pick one channel in the menu above to get every question of that channel. Study mode always shows everything.</li>':''}<li>You can go back and change answers before you submit.</li><li>Your score and explanations appear at the end.</li>${(META.intro||[]).map(x=>`<li>${x}</li>`).join("")}</ul>
     <div class="nav" style="margin-top:16px"><button class="btn" id="go">Start quiz</button></div></div>`;
   $("#go").onclick = ()=>{Q = buildAttempt(false); idx = 0; if(!Q.length) return; renderQ();};
   wireControls(renderStart);
@@ -461,10 +465,10 @@ function renderHome(){
   $("#sub").textContent = META.subtitle;
   $("#barfill").style.width = "0";
   app.innerHTML = `<div class="card"><h2 style="margin-top:0">${esc(META.title)}</h2>
-    <p style="margin-top:0">${META.exact?`${totalNow()} questions, same order as your study guide. You can pick a chapter inside each mode.`:`${TOTAL} questions in Quiz mode.`} Pick how you want to practice:</p>
+    <p style="margin-top:0">${META.exact?`${allNow()} questions${META.shuffleDefault?'':', same order as your '+GUIDE}. You can pick ${META.chapterWord||'a chapter'} inside each mode.`:`${TOTAL} questions in Quiz mode.`} Pick how you want to practice:</p>
     <button class="opt" id="m-study" style="border-color:var(--pri)"><span style="font-size:26px">📖</span><span><b>Study mode</b><br><span class="hint" style="margin:0">All answers and explanations are already shown. Good for reading and memorizing.</span></span></button>
     <button class="opt" id="m-test" style="border-color:var(--pri)"><span style="font-size:26px">📝</span><span><b>Quiz mode</b><br><span class="hint" style="margin:0">Answer first, get your score (0-100) at the end, then review with explanations.</span></span></button>
-    <p class="hint" style="margin-top:12px">${META.exact?"Default order matches your study guide. Turn on Shuffle if you want a random order.":"Question order and answer choices are shuffled every time."}</p></div>
+    <p class="hint" style="margin-top:12px">${META.exact?(META.shuffleDefault?"Questions are shuffled by default. Turn Shuffle off inside a mode to keep a fixed order.":"Default order matches your "+GUIDE+". Turn on Shuffle if you want a random order."):"Question order and answer choices are shuffled every time."}</p></div>
     <div class="center"><a href="index.html" style="color:var(--pri);font-weight:600">← Back to Charlene Classes</a></div>`;
   $("#m-study").onclick = ()=>{Q = buildAttempt(true); $("#homebtn").style.display="block"; renderStudy(); window.scrollTo(0,0);};
   $("#m-test").onclick = ()=>{$("#homebtn").style.display="block"; renderStart();};

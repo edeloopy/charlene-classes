@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b45309">
+<title>Acupuncture: Channels & Points · Charlene Classes</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--mute:#64748b;--pri:#b45309;--pri2:#f59e0b;--tagbg:#fef3c7;--selbg:#fffbeb;--ok:#16a34a;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--line:#e2e8f0;--warn:#d97706;--warnbg:#fef3c7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--pri);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header h1{margin:0;font-size:17px}
+header .sub{font-size:12px;opacity:.9}
+.hbtn{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;text-decoration:none;cursor:pointer}
+.bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .25s}
+main{max-width:720px;margin:0 auto;padding:14px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--pri);background:var(--tagbg);border-radius:999px;padding:2px 10px;margin:0 6px 8px 0}
+.tag.type{color:#4338ca;background:#e0e7ff}
+.tag.star{color:#92400e;background:#fef3c7}
+.tag.ex{color:#9d174d;background:#fce7f3}
+.q{font-size:18px;font-weight:600;margin:4px 0 12px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;font:inherit;color:inherit;cursor:pointer}
+.opt:active{transform:scale(.99)}
+.opt .m{flex:0 0 22px;height:22px;border:2px solid #94a3b8;border-radius:50%;margin-top:1px}
+.opt.multi .m{border-radius:6px}
+.opt.sel{border-color:var(--pri);background:var(--selbg)}
+.opt.sel .m{background:var(--pri);border-color:var(--pri);box-shadow:inset 0 0 0 3px #fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .m{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px #fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt.bad .m{background:var(--bad);border-color:var(--bad);box-shadow:inset 0 0 0 3px #fff}
+.opt[disabled]{cursor:default}
+.hz{color:var(--mute);font-weight:400}
+textarea,input[type=text]{width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:120px;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--pri)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:13px 18px;background:var(--pri);color:#fff;cursor:pointer}
+.btn.sec{background:#e2e8f0;color:var(--ink)}
+.btn.small{padding:8px 12px;font-size:14px}
+.btn[disabled]{opacity:.45}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:6px}
+.nav .btn{flex:1}
+.exp{background:#f8fafc;border-left:4px solid var(--pri2);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px;white-space:pre-line}
+.ans{background:var(--okbg);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:15px;white-space:pre-line}
+.hint{color:var(--mute);font-size:14px;margin:0 0 8px}
+.score{text-align:center}
+.score .big{font-size:56px;font-weight:800;color:var(--pri);line-height:1.1}
+.score .sm{color:var(--mute)}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right}
+.sec-h{font-size:19px;font-weight:700;margin:22px 4px 10px;color:var(--pri)}
+.pill{display:inline-block;border-radius:999px;font-size:12px;font-weight:700;padding:2px 10px}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.bad{background:var(--badbg);color:var(--bad)}
+.pill.part{background:var(--warnbg);color:var(--warn)}
+.kp{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px}
+.kp input{width:22px;height:22px;margin-top:2px;flex:0 0 22px}
+.center{text-align:center}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+ul.k{margin:6px 0 0 18px;padding:0}
+input.blank{display:inline-block;width:170px;max-width:100%;padding:6px 8px;margin:3px 4px;border-radius:8px;font-size:16px}
+.fb{border-radius:6px;padding:1px 6px;font-weight:700;display:inline-block;margin:1px 2px}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--bad)}
+.tag.gd{color:#334155;background:#e2e8f0}
+select{font:inherit;width:100%;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.exp ul.k{white-space:normal}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h1>Acupuncture: Channels & Points</h1><div style="display:flex;gap:6px"><button id="homebtn" class="hbtn" style="display:none">☰ Menu</button><a id="classes" class="hbtn" href="index.html">🏠</a></div></div>
+  <div class="sub" id="sub"></div>
+  <div class="bar"><i id="barfill"></i></div>
+</header>
+<main id="app"></main>
+
+<script>
+/* Acupuncture: meridians and points. Source: the 9 lecture PDFs (KI, PC, SJ, GB, LR, Du, Ren, eight extraordinary vessels, extra points).
+   Where a PDF gives no point type (mostly the Kidney file), the standard classification is used. */
+const NAMES = {};
+const CH = {
+  1:"Kidney (KI)", 2:"Pericardium (PC)", 3:"Sanjiao (SJ / TE)", 4:"Gall Bladder (GB)", 5:"Liver (LR)",
+  6:"Du Mai (DU / GV)", 7:"Ren Mai (RN / CV)", 8:"Eight Extraordinary Vessels", 9:"Extra Points", 10:"Mixed / Cross-channel"
+};
+const META = {
+  title:"Acupuncture: Channels & Points", subtitle:"Pathways · point types · locations · indications",
+  exact:true, shuffleDefault:true, capQuiz:true, guide:"notes", chapterLabel:"Channel / topic", allLabel:"All channels and topics", chapterWord:"a channel",
+  color:"#b45309", color2:"#f59e0b", tagbg:"#fef3c7", selbg:"#fffbeb",
+  chapters: Object.values(CH),
+  types:[
+    {key:"single", kind:"single", label:"Single choice", pick:30},
+    {key:"multi",  kind:"multi",  label:"Double choice", hint:"pick 2", pick:10},
+    {key:"fill",   kind:"fill",   label:"Fill in the blank", hint:"type it", pick:15},
+    {key:"essay",  kind:"self",   label:"Essay", hint:"write and self-check", pick:4},
+    {key:"case",   kind:"self",   label:"Case study", hint:"prescribe points, then self-check", pick:3}
+  ],
+  intro:[
+    "Pick one channel in the menu to practice it fully (every question of that channel). \"All channels\" gives a random mix.",
+    "Fill-in answers accept the pinyin name or the code (for example Neiguan or PC6). If you were right but worded differently, tap \"My answers were right\" in the review.",
+    "Essays and case studies are self-checked: tick the key points you covered. Case studies have more than one acceptable prescription; the key points show the main ideas.",
+    "Point types (jing-well, ying-spring, shu-stream, jing-river, he-sea, yuan-source, luo, xi-cleft, front-mu, influential, confluent) follow your PDFs. Where a PDF is silent, the standard textbook classification is used."
+  ]
+};
+const ITEMS = [];
+let _seq = 0;
+function _b(type,ch,o){ ITEMS.push(Object.assign({type, seq:_seq++, ch:CH[ch], t:CH[ch]}, o)); }
+/* S = single choice: c correct, w wrong options */
+function S(ch,q,c,w,e){ _b("single",ch,{q,c,w,e}); }
+/* D = double choice: c = 2 correct options, w = wrong options */
+function D(ch,q,c,w,e){ _b("multi",ch,{q,c,w,e}); }
+/* F = fill in blanks: blanks = [[show, [accepted answers], exactOnly?], ...] */
+function F(ch,q,blanks,e){ _b("fill",ch,{q,b:blanks.map(x=>({show:x[0],acc:x[1],exact:!!x[2]})),e}); }
+/* E = essay, C = case study (a = model answer, k = key points to tick) */
+function E(ch,q,a,k){ _b("essay",ch,{q,a,k}); }
+function C(ch,q,a,k){ _b("case",ch,{q,a,k}); }
+
+/* ===================== 1. KIDNEY (foot shaoyin) ===================== */
+S(1,"Which Kidney point is the jing-well point, found on the sole at the deepest depression when the toes are flexed?","KI1 Yongquan",["KI2 Rangu","KI3 Taixi","KI10 Yingu"],"KI1 Yongquan is the jing-well point. It restores consciousness and nourishes yin (convulsive syncope, epilepsy, headache, sore throat, heat of the sole).");
+S(1,"Which Kidney point is BOTH the shu-stream and the yuan-source point, between the medial malleolus and the calcaneal tendon?","KI3 Taixi",["KI4 Dazhong","KI6 Zhaohai","KI7 Fuliu"],"KI3 Taixi nourishes yin and the kidney. Indications: enuresis, impotence, cough/asthma, insomnia, tinnitus, heel pain.");
+S(1,"Which Kidney point is the luo-connecting point, where the luo collateral separates behind the medial malleolus and circles the heel?","KI4 Dazhong",["KI5 Shuiquan","KI6 Zhaohai","KI8 Jiaoxin"],"KI4 Dazhong: luo point. It drains water. Indications: retention of urine, constipation, cough, somnolence, dementia, heel pain. Scarring moxibustion is forbidden.");
+S(1,"KI5 Shuiquan, 1 cun inferior to KI3, belongs to which point type?","Xi-cleft point",["Jing-river point","He-sea point","Luo point"],"KI5 is the xi-cleft point of the kidney channel (heel pain, amenorrhea).");
+S(1,"Which Kidney point is the he-sea point, at the medial end of the popliteal crease lateral to the semitendinosus tendon?","KI10 Yingu",["KI9 Zhubin","KI7 Fuliu","KI8 Jiaoxin"],"KI10 Yingu: he-sea point. Used for pain of the lower abdomen, difficulty urinating and medial knee pain. Needle 0.8-1.2 cun.");
+S(1,"Which Kidney point is the confluent (master) point of the yinqiao mai, 1 cun inferior to the medial malleolus?","KI6 Zhaohai",["KI3 Taixi","KI8 Jiaoxin","KI9 Zhubin"],"KI6 Zhaohai nourishes yin, calms the mind and relieves the throat: sore dry throat, insomnia/epilepsy, irregular menses.");
+S(1,"Which Kidney point is the jing-river point, 2 cun above the medial malleolus anterior to the calcaneal tendon, used for abnormal sweating and edema?","KI7 Fuliu",["KI8 Jiaoxin","KI5 Shuiquan","KI9 Zhubin"],"KI7 Fuliu (jing-river) induces sweat, warms yang and drains water: edema, abnormal sweating.");
+S(1,"KI9 Zhubin, 5 cun above the medial malleolus, is the xi-cleft point of which vessel?","Yinwei mai",["Yinqiao mai","Chong mai","Dai mai"],"KI9 is the xi-cleft of the yin linking vessel (regulates the liver: mania and depression, hernia, vomiting phlegm). KI8 Jiaoxin is the xi-cleft of the yinqiao mai.");
+S(1,"KI8 Jiaoxin is the xi-cleft point of which vessel, and is used for uterine bleeding and strangury?","Yinqiao mai",["Yinwei mai","Du mai","Ren mai"],"KI8 reinforces the kidney and regulates menstruation. It lies 2 cun above the malleolus, posterior to the medial tibial border.");
+S(1,"Which Kidney point is 0.5 cun lateral to the umbilicus and needs care to avoid piercing the parietal peritoneum?","KI16 Huangshu",["KI11 Henggu","KI21 Youmen","KI27 Shufu"],"KI16 Huangshu: 0.5 cun lateral to the umbilicus; regulates bowel movements.");
+S(1,"On which intercostal space is KI22 Bulang located (2 cun lateral to the anterior median line)?","5th intercostal space",["1st intercostal space","3rd intercostal space","7th intercostal space"],"KI22 = 5th ICS, KI23 = 4th, KI24 = 3rd, KI25 = 2nd, KI26 = 1st, KI27 Shufu = just below the clavicle.");
+S(1,"The kidney divergent channel separates in the popliteal fossa, exits at L2 and crosses the dai mai. Which channel does it join as its exterior-interior partner?","Foot taiyang Bladder",["Foot shaoyang Gall Bladder","Foot yangming Stomach","Hand taiyang Small Intestine"],"It is the first exterior-interior confluence: kidney (shaoyin) with bladder (taiyang).");
+S(1,"Which organ is NOT connected by the kidney channel on its course from the foot to the root of the tongue?","Large intestine",["Bladder","Liver","Heart"],"The channel connects the kidney, bladder, liver, lung and heart, and intersects the hand jueyin pericardium channel in the chest.");
+S(1,"In the chest, the kidney channel intersects which hand channel?","Hand jueyin Pericardium",["Hand taiyin Lung","Hand shaoyin Heart","Hand shaoyang Sanjiao"],"The foot shaoyin channel meets the hand jueyin (pericardium) channel in the chest.");
+S(1,"The kidney sinew channel binds at the:","Genitals",["Popliteal fossa","Sole of the foot only","Nipple"],"The sinew channel travels up the medial leg and binds at the genitals (external genitalia).");
+S(1,"Where do KI11 to KI15 lie in relation to the anterior median line?","0.5 cun lateral to it, 5 / 4 / 3 / 2 / 1 cun below the umbilicus",["2 cun lateral to it, at the intercostal spaces","1.5 cun lateral to it, on the back","4 cun lateral to it, along the rib margin"],"KI11-KI15 lie 5/4/3/2/1 cun inferior to the umbilicus, 0.5 cun from the midline. KI17-KI21 are 2/3/4/5/6 cun superior to the umbilicus, also 0.5 cun lateral.");
+D(1,"Which TWO Kidney points are described with a prohibition of scarring moxibustion?",["KI2 Rangu","KI4 Dazhong"],["KI1 Yongquan","KI3 Taixi","KI7 Fuliu"],"Scarring moxibustion is forbidden at KI2 (ying-spring) and KI4 (luo).");
+D(1,"Which TWO points are the xi-cleft points of the two yin extraordinary vessels?",["KI8 Jiaoxin (yinqiao mai)","KI9 Zhubin (yinwei mai)"],["KI5 Shuiquan","KI6 Zhaohai","KI7 Fuliu"],"KI5 is the xi-cleft of the kidney channel itself. KI8 and KI9 are the xi-cleft points of the yinqiao and yinwei vessels.");
+D(1,"Which TWO statements about KI6 Zhaohai are correct?",["It is the confluent point of the yinqiao mai","It nourishes yin and calms the mind (insomnia)"],["It is the he-sea point of the kidney channel","It is the luo point of the kidney channel","It is on the abdomen 0.5 cun lateral to the midline"],"KI6 is 1 cun below the medial malleolus. The he-sea is KI10 and the luo is KI4.");
+D(1,"Which TWO are indications of KI3 Taixi?",["Enuresis and impotence","Insomnia and tinnitus"],["Acute lumbar sprain","Prolapse of the rectum","Night blindness"],"KI3 nourishes yin and the kidney: enuresis, impotence, cough/asthma, insomnia, tinnitus, heel pain.");
+F(1,"The kidney luo collateral separates at (____), behind the medial malleolus, and circles the (____).",[["KI4 Dazhong",["ki4","dazhong","da zhong"]],["Heel",["heel","calcaneus"]]]);
+F(1,"KI1 Yongquan is the (____) point. KI3 Taixi is both the (____) point and the (____) point.",[["Jing-well",["jing-well","jing well","well"]],["Shu-stream",["shu-stream","shu stream","stream","shu"]],["Yuan-source",["yuan-source","yuan source","source","yuan"]]],"The shu-stream and yuan-source can be given in either order.");
+F(1,"KI10 Yingu is the (____) point; it lies at the (____) end of the popliteal crease, lateral to the (____) tendon.",[["He-sea",["he-sea","he sea","sea"]],["Medial",["medial","inner"]],["Semitendinosus",["semitendinosus"]]]);
+F(1,"KI11 lies (____) cun below the umbilicus and 0.5 cun lateral to the anterior median line.",[["5",["5","five","5 cun"],true]]);
+F(1,"KI21 Youmen lies (____) cun above the umbilicus.",[["6",["6","six","6 cun"],true]]);
+F(1,"KI6 Zhaohai is the confluent point of the (____) and lies (____) cun inferior to the medial malleolus.",[["Yinqiao mai",["yinqiao","yin qiao","yin heel"]],["1",["1","one","1 cun"],true]]);
+F(1,"KI7 Fuliu is the (____) point, located (____) cun superior to the medial malleolus.",[["Jing-river",["jing-river","jing river","river"]],["2",["2","two","2 cun"],true]]);
+F(1,"KI9 Zhubin is (____) cun above the medial malleolus and is the xi-cleft point of the (____).",[["5",["5","five","5 cun"],true],["Yinwei mai",["yinwei","yin wei","yin linking"]]]);
+E(1,"Describe the pathway of the Kidney channel of foot shaoyin and name the organs it connects.",
+"The channel starts at the sole (KI1), runs to the medial malleolus (KI3-KI6), up the posteromedial side of the lower limb to the medial popliteal crease (KI10) and the medial thigh. It enters the lower back, belongs to the kidney and connects with the bladder. On the trunk it runs 0.5 cun lateral to the anterior median line on the abdomen (KI11-KI21) and 2 cun lateral on the chest (KI22-KI27, ending below the clavicle). Internal branches connect with the liver, lung (through the diaphragm), heart and the throat, ending at the root of the tongue. In the chest it intersects the hand jueyin pericardium channel.",
+["Starts at the sole, passes the medial malleolus and the posteromedial leg","Belongs to the kidney, connects with the bladder","Abdominal points 0.5 cun and chest points 2 cun lateral to the midline","Connects liver, lung and heart; ends at the root of the tongue","Intersects the hand jueyin pericardium channel in the chest"]);
+E(1,"List the Kidney points that are the jing-well, ying-spring, shu-stream/yuan-source, jing-river, he-sea, luo and xi-cleft points, and give one location for each.",
+"Jing-well KI1 Yongquan (sole, deepest depression when toes are flexed). Ying-spring KI2 Rangu (medial foot, inferior to the navicular tuberosity). Shu-stream and yuan-source KI3 Taixi (between the medial malleolus and the calcaneal tendon). Jing-river KI7 Fuliu (2 cun above the medial malleolus, anterior to the calcaneal tendon). He-sea KI10 Yingu (medial end of the popliteal crease). Luo KI4 Dazhong (posteroinferior to the medial malleolus). Xi-cleft KI5 Shuiquan (1 cun inferior to KI3).",
+["KI1 jing-well, sole","KI2 ying-spring, below navicular tuberosity","KI3 shu-stream + yuan-source, between malleolus and calcaneal tendon","KI7 jing-river, 2 cun above the malleolus","KI10 he-sea, medial popliteal crease","KI4 luo, behind the medial malleolus","KI5 xi-cleft, 1 cun below KI3"]);
+
+/* ===================== 2. PERICARDIUM (hand jueyin) ===================== */
+S(2,"Which Pericardium point is the jing-well point, at the centre of the middle fingertip and often pricked to bleed?","PC9 Zhongchong",["PC8 Laogong","PC7 Daling","PC3 Quze"],"PC9 Zhongchong: jing-well. Used for loss of consciousness and heat stroke.");
+S(2,"Which Pericardium point is BOTH the luo point and the confluent point of the yinwei mai, 2 cun above the wrist crease?","PC6 Neiguan",["PC5 Jianshi","PC4 Ximen","PC7 Daling"],"PC6 Neiguan: luo point and confluent point of the yinwei mai. Indications: cardiac pain, palpitation, stomachache, vomiting, insomnia, nausea, hiccup.");
+S(2,"Which Pericardium point is BOTH the shu-stream and the yuan-source point, in the middle of the wrist crease?","PC7 Daling",["PC6 Neiguan","PC8 Laogong","PC5 Jianshi"],"PC7 Daling lies in the middle of the wrist crease (between the palmaris longus and flexor carpi radialis tendons).");
+S(2,"Which Pericardium point is the he-sea point, in the cubital crease on the ulnar side of the biceps tendon?","PC3 Quze",["PC2 Tianquan","PC4 Ximen","PC5 Jianshi"],"PC3 Quze can be pricked to bleed.");
+S(2,"PC4 Ximen, 5 cun above the wrist crease, belongs to which point type?","Xi-cleft point",["Luo point","Jing-river point","Ying-spring point"],"PC4 Ximen is the xi-cleft point (used for acute heart pain and bleeding).");
+S(2,"Which Pericardium point is the jing-river point, 3 cun above the wrist crease?","PC5 Jianshi",["PC6 Neiguan","PC4 Ximen","PC3 Quze"],"PC4 = 5 cun, PC5 = 3 cun, PC6 = 2 cun above the wrist crease.");
+S(2,"PC8 Laogong is which point type, and where is it?","Ying-spring; palm between the 2nd and 3rd metacarpals, under the middle fingertip when the fist is clenched",["Jing-well; centre of the middle fingertip","He-sea; cubital crease","Shu-stream; middle of the wrist crease"],"PC8 Laogong is the ying-spring point.");
+S(2,"PC1 Tianchi is located:","On the 4th intercostal space, 1 cun lateral to the nipple",["On the 5th intercostal space on the midline","2 cun below the anterior axillary fold","On the sternum at the level of the 4th ICS"],"PC1 Tianchi: oblique needling 0.2-0.4 inch only; deep puncture is not advisable (pleura, lung).");
+S(2,"PC2 Tianquan is located:","2 cun below the anterior axillary fold, between the two heads of the biceps",["4 cun above the wrist crease","In the cubital crease","1 cun lateral to the nipple"],"PC2 Tianquan lies on the medial upper arm between the two heads of the biceps brachii.");
+S(2,"The internal pathway of the pericardium channel descends through the diaphragm and abdomen to link the:","Upper, middle and lower jiao",["Heart, liver and kidney","Lung, spleen and kidney","Stomach, large intestine and bladder"],"The channel starts in the chest, connects the pericardium and links the three jiao.");
+S(2,"A branch of the pericardium channel goes from the palm to the tip of the ring finger and connects with which channel?","Hand shaoyang Sanjiao",["Hand shaoyin Heart","Hand yangming Large Intestine","Foot jueyin Liver"],"The ring-finger branch connects with the Sanjiao channel (exterior-interior pair).");
+S(2,"At the forearm, the pericardium channel runs between which two tendons?","Palmaris longus and flexor carpi radialis",["Biceps and brachialis","Extensor digitorum and extensor carpi ulnaris","Calcaneal tendon and tibialis anterior"],"This is the key landmark for PC5, PC6, PC7.");
+S(2,"A patient presents with loss of consciousness from heat stroke. Which Pericardium point is pricked to bleed?","PC9 Zhongchong",["PC6 Neiguan","PC7 Daling","PC4 Ximen"],"PC9 is the jing-well point, used to open the orifices and revive consciousness.");
+D(2,"Which TWO Pericardium points can be pricked to bleed?",["PC3 Quze","PC9 Zhongchong"],["PC6 Neiguan","PC7 Daling","PC5 Jianshi"],"Quze (he-sea) and Zhongchong (jing-well) can be pricked to bleed.");
+D(2,"Which TWO descriptions fit PC6 Neiguan?",["Luo point","Confluent point of the yinwei mai"],["Xi-cleft point","Yuan-source point","He-sea point"],"PC6 is 2 cun above the wrist crease. PC4 is the xi-cleft, PC7 the yuan-source and PC3 the he-sea.");
+D(2,"Which TWO are indications of PC6 Neiguan?",["Insomnia","Nausea and hiccup"],["Tinnitus and deafness","Heel pain","Prolapse of the uterus"],"PC6 treats cardiac pain, palpitation, stomachache, vomiting, insomnia, nausea and hiccup.");
+D(2,"Which TWO points lie on the palm side of the forearm at 5 cun and 3 cun above the wrist crease?",["PC4 Ximen (5 cun)","PC5 Jianshi (3 cun)"],["PC6 Neiguan","PC7 Daling","PC3 Quze"],"PC4 5 cun, PC5 3 cun, PC6 2 cun, PC7 on the crease.");
+F(2,"PC7 Daling is in the middle of the (____) and is both the (____) point and the (____) point.",[["Wrist crease",["wrist crease","wrist"]],["Shu-stream",["shu-stream","shu stream","stream","shu"]],["Yuan-source",["yuan-source","yuan source","source","yuan"]]],"The two point types can be given in either order.");
+F(2,"PC4 Ximen is the (____) point, located (____) cun above the wrist crease.",[["Xi-cleft",["xi-cleft","xi cleft","cleft"]],["5",["5","five","5 cun"],true]]);
+F(2,"PC6 Neiguan is the (____) point and the confluent point of the (____) mai; it lies (____) cun above the wrist crease.",[["Luo",["luo"]],["Yinwei",["yinwei","yin wei","yin linking"]],["2",["2","two","2 cun"],true]]);
+F(2,"PC8 Laogong is the (____) point and PC9 Zhongchong is the (____) point.",[["Ying-spring",["ying-spring","ying spring","spring"]],["Jing-well",["jing-well","jing well","well"]]]);
+F(2,"PC1 Tianchi lies on the 4th (____), 1 cun lateral to the (____).",[["Intercostal space",["intercostal","ics","rib space"]],["Nipple",["nipple"]]]);
+F(2,"PC5 Jianshi is the (____) point, 3 cun above the wrist crease.",[["Jing-river",["jing-river","jing river","river"]]]);
+E(2,"Describe the pathway of the Pericardium channel of hand jueyin.",
+"It starts in the chest and connects with the pericardium; it descends through the diaphragm and abdomen to link the upper, middle and lower jiao. A branch runs from the chest to a point 3 cun below the anterior axillary fold (PC1 area), passes the axilla and the medial upper arm (PC2) to the cubital fossa (PC3), then between the tendons of palmaris longus and flexor carpi radialis (PC4-PC7) into the palm (PC8) and to the tip of the middle finger (PC9). A branch from the palm reaches the tip of the ring finger and connects with the Sanjiao channel.",
+["Starts in the chest, connects the pericardium, links the three jiao","Axilla, medial upper arm, cubital fossa","Between palmaris longus and flexor carpi radialis tendons","Palm, ends at the middle fingertip (PC9)","Branch from the palm to the ring finger joins the Sanjiao"]);
+E(2,"List all nine Pericardium points with their Chinese names and (where known) their point type.",
+"PC1 Tianchi; PC2 Tianquan; PC3 Quze (he-sea); PC4 Ximen (xi-cleft); PC5 Jianshi (jing-river); PC6 Neiguan (luo, confluent point of the yinwei mai); PC7 Daling (shu-stream and yuan-source); PC8 Laogong (ying-spring); PC9 Zhongchong (jing-well).",
+["PC1 Tianchi, PC2 Tianquan (no special type)","PC3 Quze = he-sea","PC4 Ximen = xi-cleft","PC5 Jianshi = jing-river","PC6 Neiguan = luo + yinwei confluent","PC7 Daling = shu-stream + yuan-source","PC8 Laogong = ying-spring","PC9 Zhongchong = jing-well"]);
+
+/* ===================== 3. SANJIAO (hand shaoyang) ===================== */
+S(3,"Which Sanjiao point is the jing-well point, 0.1 cun proximal to the ulnar corner of the ring fingernail?","SJ1 Guanchong",["SJ2 Yemen","SJ3 Zhongzhu","SJ23 Sizhukong"],"SJ1 Guanchong: jing-well.");
+S(3,"SJ2 Yemen, above the web between the ring and little fingers, is which point type?","Ying-spring",["Shu-stream","Jing-river","Xi-cleft"],"SJ2 = ying-spring, SJ3 = shu-stream, SJ6 = jing-river, SJ10 = he-sea.");
+S(3,"Which Sanjiao point is the shu-stream point, between the 4th and 5th metacarpals proximal to the MCP joint?","SJ3 Zhongzhu",["SJ4 Yangchi","SJ5 Waiguan","SJ2 Yemen"],"SJ3 Zhongzhu is the shu-stream point; the yuan-source is SJ4.");
+S(3,"Which Sanjiao point is the yuan-source point, on the dorsal wrist crease ulnar to the extensor digitorum tendon?","SJ4 Yangchi",["SJ3 Zhongzhu","SJ5 Waiguan","SJ7 Huizong"],"SJ4 Yangchi: yuan-source (the Sanjiao mobilizes primordial / yuan qi).");
+S(3,"Which Sanjiao point is the luo point AND the confluent point of the yangwei mai, 2 cun above the dorsal wrist crease between radius and ulna?","SJ5 Waiguan",["SJ6 Zhigou","SJ7 Huizong","SJ8 Sanyangluo"],"SJ5 Waiguan can be threaded toward PC6 Neiguan.");
+S(3,"Which Sanjiao point is the jing-river point and the main point for constipation (avoid strong stimulation)?","SJ6 Zhigou",["SJ5 Waiguan","SJ7 Huizong","SJ8 Sanyangluo"],"SJ6 Zhigou: 3 cun proximal to the dorsal wrist crease.");
+S(3,"SJ7 Huizong, 3 cun proximal to the wrist and just radial to the ulna, is which point type?","Xi-cleft",["Luo","He-sea","Yuan-source"],"SJ7 is the xi-cleft point of the Sanjiao channel.");
+S(3,"Which Sanjiao point is the he-sea point, 1 cun proximal to the olecranon?","SJ10 Tianjing",["SJ9 Sidu","SJ11 Qinglengyuan","SJ12 Xiaoluo"],"SJ9 is 5 cun distal to the olecranon, SJ10 is 1 cun proximal to it, SJ11 is 2 cun above and SJ12 is 5 cun above.");
+S(3,"Which Sanjiao point treats sudden hoarseness and lies 4 cun proximal to the dorsal wrist crease?","SJ8 Sanyangluo",["SJ6 Zhigou","SJ17 Yifeng","SJ21 Ermen"],"SJ8 Sanyangluo: sudden hoarseness.");
+S(3,"Which Sanjiao point lies behind the earlobe, anterior to the mastoid, and must NOT be needled deeply (vagus nerve)? Scarring moxibustion is also forbidden.","SJ17 Yifeng",["SJ16 Tianyou","SJ21 Ermen","SJ20 Jiaosun"],"SJ17 Yifeng. EX-HN14 Yiming lies 1 cun posterior to it.");
+S(3,"SJ21 Ermen is located in:","The depression at the supratragic notch",["The depression anterior to the intertragic notch","Above the apex of the auricle","Behind the earlobe"],"SJ21 Ermen = supratragic notch. GB2 Tinghui = anterior to the intertragic notch. SJ20 Jiaosun is just above the auricular apex.");
+S(3,"Which Sanjiao point is at the lateral end of the eyebrow and can be needled through toward BL2?","SJ23 Sizhukong",["SJ22 Heliao","SJ21 Ermen","SJ17 Yifeng"],"SJ23 Sizhukong. SJ22 Heliao is near the temple and requires care with the superficial temporal artery.");
+S(3,"Where does the luo collateral of the Sanjiao separate and where does it go?","SJ5, 2 cun above the wrist; it joins the pericardium in the chest",["SJ7, 3 cun above the wrist; it joins the Gall Bladder","SJ4 on the wrist crease; it joins the Heart","SJ10 at the elbow; it joins the Lung"],"Excess of the luo: spasm of the elbow. Deficiency: flaccidity of the elbow.");
+S(3,"The Sanjiao channel starts at the tip of which finger?","Ring finger",["Middle finger","Index finger","Little finger"],"It runs between the 4th and 5th metacarpals, between radius and ulna, up the lateral arm to the shoulder, where it crosses the Gall Bladder channel.");
+S(3,"Which description fits the pathway of the Sanjiao channel near the ear?","A branch enters the ear, emerges in front of it, crosses GB3 and reaches the lateral canthus connecting with the Gall Bladder",["It enters the ear and ends at the tragus only","It circles the ear and joins the Large Intestine channel","It passes behind the ear to the vertex and joins the Liver channel"],"This is why the Sanjiao is the 'ear channel': tinnitus, deafness and otopyorrhea are main indications.");
+S(3,"Which Sanjiao point is the intersection of hand shaoyang, foot shaoyang and the yangwei mai, at the midpoint between GB21 and SI13?","SJ15 Tianliao",["SJ14 Jianliao","SJ16 Tianyou","SJ13 Naohui"],"SJ15 Tianliao: intersection of hand shaoyang, foot shaoyang and the yangwei mai.");
+S(3,"Which of the following is NOT one of the Sanjiao channel disorders?","Prolapse of the uterus",["Deafness and tinnitus","Pain of the shoulder and arm","Paralysis of the 4th and little fingers"],"Sanjiao indications: deafness, tinnitus, otopyorrhea, sweating, shoulder/arm pain, 4th/little finger paralysis, chest and hypochondrial pain, constipation, enuresis.");
+D(3,"Which TWO descriptions fit SJ5 Waiguan?",["Luo point","Confluent point of the yangwei mai"],["Yuan-source point","He-sea point","Jing-well point"],"SJ5 is paired in practice with GB41 (confluent point of the dai mai).");
+D(3,"Which TWO Sanjiao points have a needling precaution near the ear / temple (nerve or artery)?",["SJ17 Yifeng (vagus nerve)","SJ22 Heliao (superficial temporal artery)"],["SJ4 Yangchi","SJ10 Tianjing","SJ1 Guanchong"],"SJ17: no deep needling. SJ22: avoid the superficial temporal artery.");
+D(3,"Which TWO are the jing-well and ying-spring points of the Sanjiao channel?",["SJ1 Guanchong","SJ2 Yemen"],["SJ3 Zhongzhu","SJ6 Zhigou","SJ10 Tianjing"],"Jing-well SJ1, ying-spring SJ2, shu-stream SJ3, jing-river SJ6, he-sea SJ10.");
+D(3,"Which TWO describe the function of the Sanjiao?",["Mobilizes primordial (yuan) qi","Is the pathway for body fluids"],["Stores blood","Stores and excretes bile"],"Upper jiao like mist, middle jiao like fermentation, lower jiao like a ditch. The Sanjiao is one of the six fu.");
+F(3,"SJ4 Yangchi is the (____) point and SJ3 Zhongzhu is the (____) point.",[["Yuan-source",["yuan-source","yuan source","source","yuan"]],["Shu-stream",["shu-stream","shu stream","stream","shu"]]]);
+F(3,"SJ5 Waiguan lies (____) cun above the dorsal wrist crease between the (____) and the (____).",[["2",["2","two","2 cun"],true],["Radius",["radius"]],["Ulna",["ulna"]]],"Radius and ulna can be given in either order.");
+F(3,"SJ10 Tianjing is the (____) point and lies 1 cun proximal to the (____).",[["He-sea",["he-sea","he sea","sea"]],["Olecranon",["olecranon"]]]);
+F(3,"SJ6 Zhigou lies (____) cun proximal to the dorsal wrist crease and is the main point for (____).",[["3",["3","three","3 cun"],true],["Constipation",["constipation"]]]);
+F(3,"SJ21 Ermen is in the depression at the (____) notch.",[["Supratragic",["supratragic","supra-tragic","supra tragic"]]]);
+F(3,"SJ1 Guanchong is 0.1 cun proximal to the (____) corner of the (____) fingernail.",[["Ulnar",["ulnar"]],["Ring",["ring","4th","fourth"]]]);
+F(3,"The Sanjiao luo collateral separates at (____) and joins the (____) in the chest.",[["SJ5 Waiguan",["sj5","te5","waiguan","wai guan"]],["Pericardium",["pericardium"]]]);
+F(3,"The Sanjiao channel is called the '(____) channel' because it enters and surrounds the ear.",[["Ear",["ear"]]]);
+E(3,"Describe the pathway of the Sanjiao channel of hand shaoyang.",
+"It starts at the tip of the ring finger (SJ1), runs between the 4th and 5th metacarpals to the wrist (SJ4), between the radius and ulna to the elbow (SJ10), up the lateral upper arm to the shoulder, where it crosses behind the Gall Bladder channel, and into the supraclavicular fossa. In the chest it connects with the pericardium and descends through the diaphragm to the upper, middle and lower jiao. One branch goes through the neck, behind the ear, over the ear to the infraorbital region. Another branch enters the ear, emerges in front, crosses GB3 and reaches the lateral canthus, connecting with the Gall Bladder channel.",
+["Ring fingertip, between 4th and 5th metacarpals, wrist, between radius and ulna","Lateral upper arm, shoulder (crosses GB), supraclavicular fossa","Chest: connects pericardium, descends to the three jiao","Branch: neck, behind and over the ear, to the infraorbital region","Branch: into the ear, in front of the ear, GB3, lateral canthus, links with GB"]);
+E(3,"List the five-shu points, the yuan-source, luo and xi-cleft points of the Sanjiao channel with their locations.",
+"Jing-well SJ1 Guanchong (ulnar corner of the ring fingernail). Ying-spring SJ2 Yemen (above the ring/little finger web). Shu-stream SJ3 Zhongzhu (between 4th and 5th metacarpals, proximal to the MCP joint). Yuan-source SJ4 Yangchi (dorsal wrist crease, ulnar to the extensor digitorum tendon). Luo SJ5 Waiguan (2 cun above the wrist). Jing-river SJ6 Zhigou (3 cun). Xi-cleft SJ7 Huizong (3 cun, just radial to the ulna). He-sea SJ10 Tianjing (1 cun above the olecranon).",
+["SJ1 jing-well","SJ2 ying-spring","SJ3 shu-stream","SJ4 yuan-source, wrist crease","SJ5 luo, 2 cun, also yangwei confluent","SJ6 jing-river, 3 cun","SJ7 xi-cleft, 3 cun","SJ10 he-sea, 1 cun above olecranon"]);
+
+/* ===================== 4. GALL BLADDER (foot shaoyang) ===================== */
+S(4,"Which Gall Bladder point is the jing-well point, 0.1 cun proximal to the lateral corner of the 4th toenail?","GB44 Zuqiaoyin",["GB43 Xiaxi","GB41 Zulinqi","GB40 Qiuxu"],"GB44 Zuqiaoyin = jing-well.");
+S(4,"Which Gall Bladder point is the ying-spring point, between the 4th and 5th toes at the web margin?","GB43 Xiaxi",["GB44 Zuqiaoyin","GB42 Diwuhui","GB41 Zulinqi"],"GB43 Xiaxi = ying-spring (GB42 Diwuhui is just proximal to the 4th MTP joint).");
+S(4,"Which Gall Bladder point is the shu-stream point AND the confluent point of the dai mai?","GB41 Zulinqi",["GB40 Qiuxu","GB43 Xiaxi","GB38 Yangfu"],"GB41 lies distal to the junction of the bases of the 4th and 5th metatarsals.");
+S(4,"Which Gall Bladder point is the yuan-source point, at the anterolateral ankle lateral to the extensor digitorum longus tendon?","GB40 Qiuxu",["GB41 Zulinqi","GB39 Xuanzhong","GB37 Guangming"],"The GB yuan-source (GB40) and shu-stream (GB41) are different points, unlike the yin channels.");
+S(4,"Which Gall Bladder point is the jing-river point, 4 cun above the lateral malleolus, used for migraine?","GB38 Yangfu",["GB39 Xuanzhong","GB37 Guangming","GB36 Waiqiu"],"GB35 7 cun, GB36 7 cun, GB37 5 cun, GB38 4 cun, GB39 3 cun above the lateral malleolus.");
+S(4,"Which Gall Bladder point is the he-sea point AND the influential point of the sinews?","GB34 Yanglingquan",["GB33 Xiyangguan","GB31 Fengshi","GB30 Huantiao"],"GB34: depression anterior and distal to the fibular head; the lower he-sea of the gallbladder.");
+S(4,"Which Gall Bladder point is the luo point, 5 cun above the lateral malleolus, used for eye disorders, night blindness and breast distension?","GB37 Guangming",["GB36 Waiqiu","GB38 Yangfu","GB39 Xuanzhong"],"GB37 Guangming is where the GB luo collateral separates.");
+S(4,"GB36 Waiqiu, 7 cun proximal to the lateral malleolus anterior to the fibula, belongs to which point type?","Xi-cleft",["Luo","Jing-river","Yuan-source"],"GB36 is the xi-cleft point of the gallbladder channel.");
+S(4,"Which Gall Bladder point is the influential point of marrow, 3 cun above the lateral malleolus (stiff neck, heel pain)?","GB39 Xuanzhong",["GB38 Yangfu","GB34 Yanglingquan","GB40 Qiuxu"],"Influential points: GB34 sinews, GB39 marrow.");
+S(4,"Which Gall Bladder point is the front-mu point of the gallbladder, on the 7th intercostal space 4 cun lateral to the anterior median line?","GB24 Riyue",["GB25 Jingmen","GB26 Daimai","GB23 Zhejin"],"GB24 Riyue = front-mu of the gallbladder.");
+S(4,"Which Gall Bladder point is the front-mu point of the KIDNEY, below the free end of the 12th rib?","GB25 Jingmen",["GB24 Riyue","GB26 Daimai","GB27 Wushu"],"GB25 Jingmen = front-mu of the kidney.");
+S(4,"Which Gall Bladder point is located below the free end of the 11th rib at the level of the umbilicus and is the 'dai mai' point?","GB26 Daimai",["GB25 Jingmen","GB27 Wushu","GB28 Weidao"],"Dai mai disorders: lumbar pain, abdominal distention, multicolored leucorrhea with tenderness at GB26.");
+S(4,"GB27 Wushu is located:","3 cun below the umbilicus, medial to the ASIS",["0.5 cun anteroinferior to the ASIS","At the midpoint between the ASIS and the greater trochanter","At the junction of the lateral 1/3 and medial 2/3 of the trochanter-sacral hiatus line"],"GB27 is an intersection with the dai mai. GB28 Weidao is 0.5 cun anteroinferior to the ASIS; GB29 Juliao is midway between the ASIS and the greater trochanter.");
+S(4,"Which Gall Bladder point is at the junction of the lateral 1/3 and medial 2/3 of the line from the greater trochanter to the sacral hiatus (sciatica, hemiplegia; sciatic nerve risk)?","GB30 Huantiao",["GB29 Juliao","GB31 Fengshi","GB34 Yanglingquan"],"The GB channel enters the hip at GB30.");
+S(4,"Needling GB20 Fengchi too deeply toward the contralateral outer canthus can injure:","The vertebral artery and medulla",["The sciatic nerve","The parietal peritoneum","The superficial temporal artery"],"GB20 lies between the origins of sternocleidomastoid and trapezius below the occiput; needle toward the corner of the mouth and keep to a safe depth. Indications: colds, headache, neck stiffness, eye problems, insomnia.");
+S(4,"GB21 Jianjing is at the midpoint between C7 and the acromion. What is the main needling risk?","Pneumothorax",["Injury to the vertebral artery","Perforation of the peritoneum","Injury to the facial nerve"],"Needle 0.5-0.8 cun. GB21 is also used for difficult labor and retention of the placenta.");
+S(4,"Where is GB14 Yangbai?","1 cun above the eyebrow, directly above the pupil",["0.5 cun lateral to the outer canthus","Above the midpoint of the zygomatic arch","1.5 cun within the hairline"],"GB1 Tongziliao is 0.5 cun lateral to the outer canthus; GB3 Shangguan is above the midpoint of the zygomatic arch; GB15 Toulinqi is 0.5 cun within the hairline above the pupil.");
+S(4,"Which Gall Bladder point is the intersection of hand shaoyang, foot shaoyang and foot yangming, at the junction of the upper 1/4 and lower 3/4 of the arc ST8-GB7?","GB4 Hanyan",["GB5 Xuanlu","GB6 Xuanli","GB7 Qubin"],"GB5 is the midpoint of the arc, GB6 at the upper 3/4 and lower 1/4. GB7 Qubin is the intersection of foot shaoyang and foot taiyang.");
+S(4,"Direct moxibustion is forbidden at which Gall Bladder point, 0.5 cun within the hairline and 3 cun lateral to the anterior median line?","GB13 Benshen",["GB12 Wangu","GB16 Muchuang","GB19 Naokong"],"GB13 Benshen.");
+S(4,"Where does the luo collateral of the Gall Bladder separate, and what is a sign of deficiency?","GB37, 5 cun above the lateral malleolus; atony and weakness of the lower limb (limping and falling)",["GB34, at the knee; coldness of the whole leg","GB40, at the ankle; pain of the hypochondrium","GB30, at the hip; deafness"],"Excess: coldness from the lower to the upper foot.");
+S(4,"GB31 Fengshi is found:","About 7 cun above the popliteal crease, where the middle fingertip rests when the arm hangs",["On the head, 1.5 cun within the hairline","Below the lateral malleolus","3 cun below the umbilicus"],"GB31 is used for pruritus and paralysis. NOTE: your PDF gives GB32 Zhongdu at both 5 cun and 7 cun above the popliteal crease (inconsistent); check with your lecturer.");
+S(4,"Which of these is a typical sign of shaoyang syndrome (Gall Bladder / Sanjiao)?","Alternating chills and fever with bitter taste and dry throat",["Constant high fever with profuse sweating","Cold limbs and diarrhoea with undigested food","Cough with rusty sputum"],"Gall Bladder channel disorders: bitter taste, frequent sighing, hypochondrial pain; shaoyang syndrome = alternating chills and fever, bitter taste, dry throat, blurred vision.");
+S(4,"A branch of the Gall Bladder channel goes from the dorsum of the foot between the 1st and 2nd metatarsals to the big toe and connects with which channel?","Foot jueyin Liver",["Foot shaoyin Kidney","Foot taiyin Spleen","Foot yangming Stomach"],"This is the exterior-interior connection between GB and Liver.");
+D(4,"Which TWO Gall Bladder points are both 'influential points'?",["GB34 Yanglingquan (sinews)","GB39 Xuanzhong (marrow)"],["GB37 Guangming","GB40 Qiuxu","GB41 Zulinqi"],"Influential points on this channel: GB34 and GB39.");
+D(4,"Which TWO are front-mu points found on the Gall Bladder channel?",["GB24 Riyue (gallbladder)","GB25 Jingmen (kidney)"],["GB26 Daimai","GB27 Wushu","GB28 Weidao"],"GB24 and GB25 are the front-mu points; GB26-28 connect with the dai mai.");
+D(4,"Which TWO descriptions fit GB41 Zulinqi?",["Shu-stream point","Confluent point of the dai mai"],["Yuan-source point","Luo point","Xi-cleft point"],"The GB yuan-source is GB40, the luo is GB37 and the xi-cleft is GB36.");
+D(4,"Which TWO Gall Bladder points carry a risk of serious injury (medulla / pleura) if needled too deeply?",["GB20 Fengchi","GB21 Jianjing"],["GB34 Yanglingquan","GB41 Zulinqi","GB44 Zuqiaoyin"],"GB20: vertebral artery and medulla. GB21: pneumothorax.");
+D(4,"Which TWO are indications of GB37 Guangming?",["Night blindness and eye disorders","Breast distension"],["Retention of urine","Difficult labor","Sciatica and hemiplegia"],"GB37 treats eye disorders, night blindness and breast distension. GB21 treats difficult labor; GB30 treats sciatica and hemiplegia.");
+F(4,"The Gall Bladder five-shu points from the toe to the knee: GB44 (____), GB43 (____), GB41 (____), GB38 (____), GB34 (____).",[["Jing-well",["jing-well","jing well","well"]],["Ying-spring",["ying-spring","ying spring","spring"]],["Shu-stream",["shu-stream","shu stream","stream","shu"]],["Jing-river",["jing-river","jing river","river"]],["He-sea",["he-sea","he sea","sea"]]]);
+F(4,"GB40 Qiuxu is the (____) point; GB37 Guangming is the (____) point; GB36 Waiqiu is the (____) point.",[["Yuan-source",["yuan-source","yuan source","source","yuan"]],["Luo",["luo"]],["Xi-cleft",["xi-cleft","xi cleft","cleft"]]]);
+F(4,"GB39 Xuanzhong is the influential point of (____) and lies (____) cun above the lateral malleolus.",[["Marrow",["marrow"]],["3",["3","three","3 cun"],true]]);
+F(4,"GB34 Yanglingquan is the lower he-sea of the (____) and the influential point of the (____).",[["Gallbladder",["gallbladder","gall bladder"]],["Sinews",["sinew","tendon"]]]);
+F(4,"GB24 Riyue is the front-mu point of the (____) and lies on the (____) intercostal space.",[["Gallbladder",["gallbladder","gall bladder"]],["7th",["7th","7","seventh"],true]]);
+F(4,"GB25 Jingmen is the front-mu point of the (____) and lies below the free end of the (____) rib.",[["Kidney",["kidney"]],["12th",["12th","12","twelfth","twelve"],true]]);
+F(4,"The luo collateral of the Gall Bladder separates at GB(____), (____) cun above the lateral malleolus.",[["37",["37","gb37","guangming"],true],["5",["5","five","5 cun"],true]]);
+F(4,"GB20 Fengchi lies between the origins of the (____) and (____) muscles below the occiput.",[["Sternocleidomastoid",["sternocleidomastoid","scm"]],["Trapezius",["trapezius"]]],"Either order is accepted.");
+F(4,"GB21 Jianjing is the midpoint between (____) and the acromion; deep needling risks (____).",[["C7",["c7","seventh cervical","7th cervical","du14","dazhui","da zhui"]],["Pneumothorax",["pneumothorax","pneumo"]]]);
+E(4,"Describe the pathway of the Gall Bladder channel of foot shaoyang.",
+"It starts at the outer canthus (GB1), goes to the corner of the forehead, zigzags behind the ear, passes anterior to the Sanjiao channel on the neck and crosses behind it over the shoulder into the supraclavicular fossa. One branch enters the ear; another goes from the outer canthus to ST5/ST6 and rejoins in the supraclavicular fossa, then descends through the chest and diaphragm to the liver and gallbladder, along the hypochondrium to the inguinal region, around the pubic hair and into the hip at GB30. The direct branch goes from the supraclavicular fossa through the axilla, chest and floating ribs to GB30, then down the lateral thigh and knee (GB34), anterior to the fibula (GB39), in front of the lateral malleolus (GB40), over the dorsum of the foot between the 4th and 5th metatarsals to the tip of the 4th toe (GB44). A branch from the dorsum goes between the 1st and 2nd metatarsals to the big toe and connects with the Liver channel.",
+["Outer canthus, forehead corner, behind the ear, neck, shoulder, supraclavicular fossa","Branch into the ear; branch to ST5/ST6","Chest, diaphragm, liver and gallbladder, hypochondrium, groin, GB30","Direct branch down the lateral thigh, knee, anterior to the fibula, lateral malleolus","Dorsum of the foot between the 4th and 5th metatarsals to the 4th toe","Branch from the dorsum to the big toe, linking with the Liver channel"]);
+E(4,"List the special point types of the Gall Bladder channel (jing-well to he-sea, yuan-source, luo, xi-cleft, front-mu, influential, confluent) with the point numbers.",
+"Jing-well GB44; ying-spring GB43; shu-stream GB41 (also confluent point of the dai mai); yuan-source GB40; jing-river GB38; he-sea GB34 (also influential point of sinews and lower he-sea of the gallbladder); luo GB37; xi-cleft GB36; influential point of marrow GB39; front-mu of the gallbladder GB24; front-mu of the kidney GB25.",
+["GB44 jing-well, GB43 ying-spring","GB41 shu-stream + dai mai confluent","GB40 yuan-source","GB38 jing-river","GB34 he-sea + influential point of sinews","GB37 luo, GB36 xi-cleft","GB39 influential point of marrow","GB24 front-mu gallbladder, GB25 front-mu kidney"]);
+E(4,"What are the main functions of the Gall Bladder and the typical signs of Gall Bladder channel disorder? Name two points and their use.",
+"The gallbladder stores and excretes bile, controls decisiveness and controls the sinews. Channel disorder: bitter taste, frequent sighing, hypochondrial pain; shaoyang syndrome with alternating chills and fever, bitter taste, dry throat and blurred vision. Also cholecystitis and gallstones, mastitis. Example points: GB34 (he-sea, influential point of sinews) for sinew and hypochondrial problems; GB20 for colds, headache and neck stiffness; GB38 for migraine.",
+["Stores and excretes bile","Controls decisiveness and the sinews","Bitter taste, sighing, hypochondrial pain","Shaoyang syndrome signs","Cholecystitis, gallstones, mastitis","Two points with a use"]);
+
+/* ===================== 5. LIVER (foot jueyin) ===================== */
+S(5,"Which Liver point is the jing-well point, at the lateral side of the big toe 0.1 cun from the nail corner (scarring moxibustion prohibited)?","LR1 Dadun",["LR2 Xingjian","LR3 Taichong","LR4 Zhongfeng"],"LR1 Dadun: hernia, enuresis, uterine prolapse.");
+S(5,"Which Liver point is the ying-spring point, between the 1st and 2nd toes proximal to the web (used for liver wind-heat)?","LR2 Xingjian",["LR1 Dadun","LR3 Taichong","LR5 Ligou"],"LR2 Xingjian = ying-spring.");
+S(5,"Which Liver point is BOTH the shu-stream and the yuan-source point, between the 1st and 2nd metatarsals?","LR3 Taichong",["LR2 Xingjian","LR4 Zhongfeng","LR5 Ligou"],"LR3 Taichong lies distal to the junction of the metatarsal bases and can be needled toward KI1.");
+S(5,"Which Liver point is the jing-river point, medial to the tibialis anterior tendon, 1 cun anterior to the medial malleolus?","LR4 Zhongfeng",["LR5 Ligou","LR6 Zhongdu","LR7 Xiguan"],"LR4 Zhongfeng = jing-river.");
+S(5,"Which Liver point is the luo point, 5 cun above the medial malleolus at the centre of the medial tibial surface?","LR5 Ligou",["LR4 Zhongfeng","LR6 Zhongdu","LR7 Xiguan"],"The Liver luo collateral separates at LR5 and branches to the Gall Bladder.");
+S(5,"Which Liver point is the xi-cleft point, 7 cun above the medial malleolus, used for flooding and spotting?","LR6 Zhongdu",["LR5 Ligou","LR7 Xiguan","LR8 Ququan"],"LR6 Zhongdu = xi-cleft.");
+S(5,"Which Liver point is the he-sea point, at the medial end of the popliteal crease?","LR8 Ququan",["LR7 Xiguan","LR9 Yinbao","LR10 Zuwuli"],"LR7 Xiguan lies 1 cun posterior to SP9.");
+S(5,"Which Liver point is the front-mu point of the liver, on the 6th intercostal space 4 cun lateral to the anterior median line (avoid the thoracic cavity)?","LR14 Qimen",["LR13 Zhangmen","LR12 Jimai","LR9 Yinbao"],"LR14 Qimen = front-mu of the liver.");
+S(5,"Which Liver point, below the free end of the 11th rib, is the front-mu of the spleen and the influential point of the zang organs?","LR13 Zhangmen",["LR14 Qimen","GB25 Jingmen","GB26 Daimai"],"Take care with splenomegaly when needling LR13.");
+S(5,"Where does the Liver channel begin?","At the hairy region of the big toe",["At the sole of the foot","At the tip of the little toe","At the medial malleolus"],"It then runs over the dorsum of the foot, 1 cun in front of the medial malleolus, and 8 cun above the malleolus it crosses behind the Spleen channel.");
+S(5,"At the end of its course the Liver channel meets which vessel at the vertex?","Du mai",["Ren mai","Chong mai","Dai mai"],"The liver channel passes the throat, nasopharynx, eye and forehead to meet the du mai at the vertex.");
+S(5,"A branch from the liver through the diaphragm connects with which channel?","Hand taiyin Lung",["Hand shaoyin Heart","Hand jueyin Pericardium","Foot taiyin Spleen"],"This is the Liver-to-Lung link, closing the 12-channel circuit.");
+S(5,"The Liver is said to open into the:","Eyes",["Ears","Nose","Tongue"],"Liver: stores blood, ensures smooth flow of qi, controls sinews, manifests in the nails, opens into the eyes, controls tears and is affected by anger.");
+S(5,"The Liver manifests in the:","Nails",["Hair of the head","Lips","Complexion"],"Liver manifests in the nails.");
+S(5,"What is a sign of EXCESS and DEFICIENCY of the Liver luo collateral?","Excess: prolonged erection; deficiency: acute genital itching",["Excess: elbow spasm; deficiency: elbow flaccidity","Excess: heel pain; deficiency: dementia","Excess: coldness from the lower to the upper foot; deficiency: limping"],"The luo of the liver goes to the genitals.");
+S(5,"LR10 Zuwuli and LR11 Yinlian lie 3 cun and 2 cun distal to which Stomach point?","ST30",["ST36","ST34","ST25"],"ST30 Qichong is at the level of the pubic symphysis. LR12 Jimai lies 2.5 cun lateral to the anterior median line at the same level.");
+S(5,"Which of these is an area of main indication of the Liver channel?","Genital disorders, throat, eye and facial disorders, vertex headache",["Deafness and tinnitus only","Disorders of the thumb only","Enuresis only"],"Liver channel summary: genital disorders, throat, eye, facial and vertex headache.");
+D(5,"Which TWO descriptions fit LR3 Taichong?",["Shu-stream point","Yuan-source point"],["Luo point","Xi-cleft point","He-sea point"],"LR3 is both the shu-stream and the yuan-source (as on all yin channels).");
+D(5,"Which TWO are front-mu points on the Liver channel?",["LR13 Zhangmen (spleen)","LR14 Qimen (liver)"],["LR12 Jimai","LR8 Ququan","LR5 Ligou"],"LR13 is also the influential point of the zang organs.");
+D(5,"Which TWO statements about the first two Liver points are correct?",["LR1 Dadun is the jing-well point","LR2 Xingjian is the ying-spring point"],["LR1 Dadun is the he-sea point","LR2 Xingjian is the luo point","LR1 Dadun is the xi-cleft point"],"Five-shu points: LR1 jing-well, LR2 ying-spring, LR3 shu-stream, LR4 jing-river, LR8 he-sea.");
+D(5,"Which TWO organs/channels does the Liver channel connect with directly?",["Gallbladder","Lung (hand taiyin)"],["Heart","Large intestine","Bladder"],"The liver channel connects with the liver, associates with the gallbladder and a branch goes to the lung.");
+D(5,"Which TWO are Liver functions?",["Stores blood","Ensures the smooth flow of qi"],["Governs transformation and transportation of food","Governs water metabolism of the lower jiao"],"The spleen governs transformation and transportation; the kidney and bladder govern water.");
+F(5,"The Liver five-shu points: LR1 (____), LR2 (____), LR3 (____), LR4 (____), LR8 (____).",[["Jing-well",["jing-well","jing well","well"]],["Ying-spring",["ying-spring","ying spring","spring"]],["Shu-stream",["shu-stream","shu stream","stream","shu"]],["Jing-river",["jing-river","jing river","river"]],["He-sea",["he-sea","he sea","sea"]]]);
+F(5,"LR5 Ligou (luo) is (____) cun above the medial malleolus; LR6 Zhongdu (xi-cleft) is (____) cun above.",[["5",["5","five","5 cun"],true],["7",["7","seven","7 cun"],true]]);
+F(5,"LR14 Qimen is the (____) point of the liver and lies on the (____) intercostal space.",[["Front-mu",["front-mu","front mu","alarm","mu"]],["6th",["6th","6","sixth"],true]]);
+F(5,"LR13 Zhangmen lies below the free end of the (____) rib; it is the front-mu point of the (____) and the influential point of the (____) organs.",[["11th",["11th","11","eleventh"],true],["Spleen",["spleen"]],["Zang",["zang","yin organ","solid"]]]);
+F(5,"The Liver stores (____), ensures smooth flow of (____), and opens into the (____).",[["Blood",["blood"]],["Qi",["qi","chi"]],["Eyes",["eye"]]]);
+F(5,"LR3 Taichong lies between the (____) and (____) metatarsals and can be needled toward (____).",[["1st",["1st","first","1","one"]],["2nd",["2nd","second","2","two"]],["KI1",["ki1","yongquan","yong quan"]]]);
+F(5,"The Liver luo collateral separates at LR(____) and branches to the (____).",[["5",["5","lr5","ligou"],true],["Gall Bladder",["gall bladder","gallbladder","gb"]]]);
+F(5,"8 cun above the medial malleolus the Liver channel crosses behind the (____) channel.",[["Spleen",["spleen","sp"]]]);
+E(5,"Describe the pathway of the Liver channel of foot jueyin.",
+"It starts at the hairy region of the big toe (LR1), runs along the dorsum of the foot (LR3) to 1 cun in front of the medial malleolus (LR4), up the leg; 8 cun above the malleolus it crosses behind the spleen channel, goes to the medial popliteal fossa (LR8) and along the medial thigh to the pubic region and around the genitals. It enters the lower abdomen, curves around the stomach, connects with the liver and associates with the gallbladder, passes the diaphragm and hypochondrium, runs along the posterior throat into the nasopharynx, connects with the eye, goes up the forehead and meets the du mai at the vertex. One branch goes from the eye to the inner cheek and around the lips; another goes from the liver through the diaphragm to the lung, connecting with the hand taiyin channel.",
+["Big toe (hairy region), dorsum, 1 cun in front of the medial malleolus","Crosses behind the spleen channel 8 cun above the malleolus; medial thigh; genitals","Connects liver, associates with gallbladder; hypochondrium","Throat, nasopharynx, eye, forehead, meets du mai at the vertex","Branch around the lips; branch from the liver to the lung"]);
+E(5,"List the special points of the Liver channel (jing-well to he-sea, luo, xi-cleft, front-mu) with their locations.",
+"Jing-well LR1 Dadun (lateral big toe, 0.1 cun from the nail corner). Ying-spring LR2 Xingjian (between toes 1-2, proximal to the web). Shu-stream and yuan-source LR3 Taichong (between the 1st and 2nd metatarsals). Jing-river LR4 Zhongfeng (medial to tibialis anterior tendon). Luo LR5 Ligou (5 cun above the malleolus). Xi-cleft LR6 Zhongdu (7 cun above the malleolus). He-sea LR8 Ququan (medial end of the popliteal crease). Front-mu of the liver LR14 Qimen (6th ICS); front-mu of the spleen LR13 Zhangmen (11th rib).",
+["LR1 jing-well, LR2 ying-spring","LR3 shu-stream + yuan-source","LR4 jing-river","LR5 luo, 5 cun","LR6 xi-cleft, 7 cun","LR8 he-sea","LR14 front-mu liver, LR13 front-mu spleen"]);
+
+/* ===================== 6. DU MAI (governing vessel) ===================== */
+S(6,"Where does the Du mai originate, and with which vessels does it share an origin ('one origin, three divisions')?","In the lesser abdomen (uterus / essence chamber), with the Ren and Chong",["In the kidney, with the Dai and Yinqiao","At the vertex, with the Ren and Yangwei","At the sole, with the Yinwei and Yangqiao"],"Du, Ren and Chong all arise in the lower abdomen and then take three different routes.");
+S(6,"The Du mai is called the 'sea of the':","Yang channels",["Yin channels","Twelve regular channels","Qi and blood"],"Ren = sea of yin; Chong = sea of the twelve regular channels.");
+S(6,"DU14 Dazhui is located:","Below the spinous process of C7",["Below the spinous process of T1","Below the spinous process of T3","0.5 cun above the posterior hairline"],"DU14: fever, malaria, neck rigidity, colds and cough. DU13 Taodao is below T1; DU12 Shenzhu is below T3.");
+S(6,"DU4 Mingmen is located below the spinous process of:","L2",["L1","L3","L4"],"DU5 Xuanshu is below L1, DU4 Mingmen below L2, DU3 Yaoyangguan below L4 (level with the iliac crest). DU4 treats lumbago, impotence and diarrhea.");
+S(6,"Which Du point is below L4, level with the iliac crest?","DU3 Yaoyangguan",["DU4 Mingmen","DU5 Xuanshu","DU2 Yaoshu"],"DU2 Yaoshu lies at the sacral hiatus.");
+S(6,"DU9 Zhiyang is below which vertebra, at the level of the inferior angle of the scapula?","T7",["T5","T9","T11"],"DU6 Jizhong T11, DU7 Zhongshu T10, DU8 Jinsuo T9, DU9 Zhiyang T7, DU10 Lingtai T6, DU11 Shendao T5.");
+S(6,"Which Du point lies below T11?","DU6 Jizhong",["DU7 Zhongshu","DU8 Jinsuo","DU5 Xuanshu"],"Remember T11 DU6, T10 DU7, T9 DU8.");
+S(6,"Which Du point is the luo point, midway between the coccyx tip and the anus?","DU1 Changqiang",["DU2 Yaoshu","DU3 Yaoyangguan","DU4 Mingmen"],"DU1 Changqiang is the luo point of the Du mai.");
+S(6,"DU20 Baihui is located:","7 cun above the posterior hairline, at the midpoint of the line connecting the two auricular apexes",["1 cun above the posterior hairline","0.5 cun above the anterior hairline","At the tip of the nose"],"DU20: headache, vertigo, prolapse of rectum and uterus, coma. DU21 Qianding is 1.5 cun anterior to DU20; DU22 Xinhui is 3 cun anterior.");
+S(6,"Which Du point is contraindicated for needling in infants with an open fontanelle?","DU22 Xinhui",["DU20 Baihui","DU16 Fengfu","DU24 Shenting"],"DU22 Xinhui is 2 cun behind the anterior hairline.");
+S(6,"Which Du point must NOT be needled deeply or obliquely upward because of the medulla?","DU15 Yamen",["DU14 Dazhui","DU17 Naohu","DU19 Houding"],"DU15 Yamen: 0.5 cun above the posterior hairline midpoint, below C1. DU16 Fengfu lies 1 cun above the posterior hairline, below the external occipital protuberance.");
+S(6,"DU26 Shuigou (Renzhong) is located:","Above the midpoint of the philtrum",["At the tip of the nose","At the median tubercle of the upper lip","At the junction of the gum and the upper lip frenulum"],"DU25 Suliao = nose tip; DU27 Duiduan = upper lip; DU28 Yinjiao = gum/frenulum. DU26 is for coma and epilepsy and lower back pain.");
+S(6,"Which Du point is at the tip of the nose?","DU25 Suliao",["DU26 Shuigou","DU27 Duiduan","DU28 Yinjiao"],"DU25 Suliao.");
+S(6,"DU24 Shenting is located:","0.5 cun above the anterior hairline",["1 cun above the anterior hairline","1.5 cun within the posterior hairline","Between the eyebrows"],"DU23 Shangxing is 1 cun above the anterior hairline.");
+S(6,"With which channels does the Du mai intersect (according to the table of the eight vessels)?","Foot taiyang Bladder channel and the Ren mai",["Foot shaoyin Kidney channel","Foot shaoyang Gall Bladder channel","Foot yangming Stomach channel"],"Du: posterior midline; intersects the bladder channel and the ren mai.");
+S(6,"The Du mai is closely related to which organs?","Brain, marrow and uterus",["Lung, skin and hair","Spleen and stomach","Eye and nails only"],"It ascends the spine and the head (DU16, vertex, forehead midline, nose bridge).");
+S(6,"A patient has coma and epilepsy. Which of these Du points is classical?","DU26 Shuigou",["DU4 Mingmen","DU3 Yaoyangguan","DU10 Lingtai"],"DU26 Shuigou: coma and epilepsy (and lower back pain).");
+D(6,"Which TWO Du points have a needling precaution?",["DU15 Yamen (medulla)","DU22 Xinhui (open fontanelle in infants)"],["DU14 Dazhui","DU4 Mingmen","DU20 Baihui"],"DU15: no deep or upward-oblique puncture. DU22: prohibited in infants with an open fontanelle.");
+D(6,"Which TWO Du points are indicated for coma?",["DU20 Baihui","DU26 Shuigou"],["DU4 Mingmen","DU1 Changqiang","DU14 Dazhui"],"DU4 is for lumbago and impotence; DU14 is for fever and neck rigidity.");
+D(6,"Which TWO Du points lie on the lips?",["DU27 Duiduan (median tubercle of the upper lip)","DU28 Yinjiao (gum / upper lip frenulum junction)"],["DU25 Suliao","DU26 Shuigou","DU24 Shenting"],"DU25 is the nose tip and DU26 is the philtrum.");
+D(6,"Which TWO channels does the Du mai intersect?",["Foot taiyang Bladder","Ren mai"],["Foot shaoyin Kidney","Foot yangming Stomach","Foot jueyin Liver"],"Compare: Ren intersects the stomach channel and Du; Chong intersects the kidney channel.");
+F(6,"DU14 Dazhui lies below the spinous process of (____); DU4 Mingmen below (____); DU3 Yaoyangguan below (____).",[["C7",["c7","seventh cervical","7th cervical"]],["L2",["l2","second lumbar","2nd lumbar"]],["L4",["l4","fourth lumbar","4th lumbar"]]]);
+F(6,"DU20 Baihui lies (____) cun above the posterior hairline, at the midpoint of the line connecting the (____) apexes.",[["7",["7","seven","7 cun"],true],["Auricular / ear",["auricular","ear","ears"]]]);
+F(6,"DU9 Zhiyang lies below T(____), level with the inferior angle of the (____).",[["7",["7","seven","t7"],true],["Scapula",["scapula","scapular","shoulder blade"]]]);
+F(6,"DU26 Shuigou lies above the midpoint of the (____); it is used for (____) and lower back pain.",[["Philtrum",["philtrum"]],["Coma",["coma","unconscious","loss of consciousness","epilepsy"]]]);
+F(6,"DU1 Changqiang is the (____) point of the Du mai, midway between the (____) tip and the anus.",[["Luo",["luo"]],["Coccyx",["coccyx","coccyg"]]]);
+F(6,"The Du mai is the sea of the (____) channels; it shares one origin with the (____) and the (____).",[["Yang",["yang"]],["Ren",["ren","cv","conception"]],["Chong",["chong","penetrating"]]],"Ren and Chong can be given in either order.");
+F(6,"DU22 Xinhui is forbidden in infants with an open (____).",[["Fontanelle",["fontanelle","fontanel"]]]);
+F(6,"DU16 Fengfu lies (____) cun above the posterior hairline, below the external (____) protuberance.",[["1",["1","one","1 cun"],true],["Occipital",["occipital"]]]);
+F(6,"DU24 Shenting is (____) cun above the anterior hairline and DU23 Shangxing is (____) cun above it.",[["0.5",["0.5","half","1/2","0.5 cun"],true],["1",["1","one","1 cun"],true]]);
+E(6,"Describe the pathway of the Du mai and its main functions.",
+"The Du mai starts in the lesser abdomen (uterus / essence chamber) together with the Ren and Chong ('one origin, three divisions'). It emerges at the perineum (DU1), runs up along the posterior midline of the spine (DU3, DU4 ... DU14), enters the brain at DU16, goes over the vertex (DU20) and down the midline of the forehead and the nose bridge to the upper lip (DU26-DU28). It is the 'sea of the yang channels'. It is closely related to the brain, marrow and uterus and intersects the bladder channel and the Ren mai.",
+["Starts in the lesser abdomen with Ren and Chong","Runs up the posterior midline of the spine","Enters the brain, passes the vertex and forehead midline, ends at the upper lip","Sea of the yang channels","Related to brain, marrow and uterus"]);
+E(6,"Name the Du points on the spine from DU1 to DU14 with their vertebral landmarks.",
+"DU1 Changqiang (between coccyx tip and anus); DU2 Yaoshu (sacral hiatus); DU3 Yaoyangguan (below L4, iliac crest level); DU4 Mingmen (below L2); DU5 Xuanshu (below L1); DU6 Jizhong (below T11); DU7 Zhongshu (below T10); DU8 Jinsuo (below T9); DU9 Zhiyang (below T7, inferior scapular angle); DU10 Lingtai (below T6); DU11 Shendao (below T5); DU12 Shenzhu (below T3); DU13 Taodao (below T1); DU14 Dazhui (below C7).",
+["DU1 coccyx/anus, DU2 sacral hiatus","DU3 L4 (iliac crest), DU4 L2, DU5 L1","DU6 T11, DU7 T10, DU8 T9","DU9 T7 (scapular angle), DU10 T6, DU11 T5","DU12 T3, DU13 T1, DU14 C7"]);
+E(6,"What disorders does the Du mai treat? Give a point and indication for each group.",
+"Spine disorders (lumbar sprain, ankylosing spondylitis): DU3/DU4 for lumbago. Mental disorders (depression, mania, epilepsy): DU26 for coma and epilepsy. Head disorders: DU20 for headache and vertigo. Febrile diseases and cold patterns: DU14 for fever, neck rigidity, colds and cough. Prolapse of the rectum or uterus: DU20.",
+["Spine / lumbar disorders (DU3, DU4)","Mental disorders (DU26)","Head disorders (DU20)","Febrile and cold patterns (DU14)"]);
+
+/* ===================== 7. REN MAI (conception vessel) ===================== */
+S(7,"The Ren mai is called the 'sea of':","Yin channels",["Yang channels","Twelve regular channels","Marrow"],"Ren belongs to yin and runs on the anterior midline. It meets the three foot yin channels at RN3 and RN4.");
+S(7,"Which Ren point is the front-mu point of the bladder, 4 cun below the umbilicus?","RN3 Zhongji",["RN4 Guanyuan","RN5 Shimen","RN6 Qihai"],"RN3 Zhongji: 4 cun below the umbilicus; take great care with RN2-RN13 in pregnant women.");
+S(7,"Which Ren point is the front-mu point of the small intestine, 3 cun below the umbilicus?","RN4 Guanyuan",["RN3 Zhongji","RN6 Qihai","RN7 Yinjiao"],"RN4 Guanyuan.");
+S(7,"Which Ren point is the front-mu point of the Sanjiao, 2 cun below the umbilicus?","RN5 Shimen",["RN4 Guanyuan","RN6 Qihai","RN9 Shuifen"],"RN5 Shimen.");
+S(7,"Which Ren point is the front-mu point of the stomach AND the influential point of the fu organs, 4 cun above the umbilicus?","RN12 Zhongwan",["RN10 Xiawan","RN13 Shangwan","RN14 Juque"],"RN10 Xiawan is 2 cun above the umbilicus, RN11 Jianli 3 cun, RN12 Zhongwan 4 cun, RN13 Shangwan 5 cun, RN14 Juque 6 cun.");
+S(7,"Which Ren point is the front-mu point of the heart, 6 cun above the umbilicus?","RN14 Juque",["RN15 Jiuwei","RN17 Danzhong","RN12 Zhongwan"],"RN14 Juque.");
+S(7,"Which Ren point is BOTH the front-mu point of the pericardium and the influential point of qi, on the 4th intercostal space between the nipples?","RN17 Danzhong",["RN16 Zhongting","RN18 Yutang","RN14 Juque"],"RN16 Zhongting: sternum at the 5th ICS. RN18 Yutang: 3rd ICS. RN19 Zigong: 2nd ICS. RN20 Huagai: 1st ICS at the sternal angle.");
+S(7,"Which Ren point is the luo point, 7 cun above the umbilicus below the xiphoid process?","RN15 Jiuwei",["RN14 Juque","RN16 Zhongting","RN12 Zhongwan"],"RN15 Jiuwei = luo point of the Ren mai.");
+S(7,"Which Ren point is at the umbilicus, where needling is prohibited and only moxibustion is used?","RN8 Shenque",["RN6 Qihai","RN9 Shuifen","RN4 Guanyuan"],"RN8 Shenque.");
+S(7,"RN22 Tiantu is located in the suprasternal fossa. How should it be needled?","First perpendicularly about 0.2 inch, then downward behind the sternum",["Deep and perpendicular 1.5 cun","Upward toward the chin","Transversely along the clavicle"],"Needle carefully because of the trachea and the great vessels.");
+S(7,"Which Ren point is above the Adam's apple at the upper border of the hyoid bone, used for stiff tongue and aphasia?","RN23 Liangquan",["RN22 Tiantu","RN24 Chengjiang","RN21 Xuanji"],"RN24 Chengjiang is in the mentolabial groove.");
+S(7,"RN1 Huiyin is located:","Between the anus and the root of the scrotum (or posterior labial commissure)",["At the midpoint of the upper border of the symphysis pubis","At the umbilicus","At the sternal angle"],"RN2 Qugu is at the midpoint of the upper border of the symphysis pubis.");
+S(7,"For which patient group must RN2 to RN13 be used with great care?","Pregnant women",["Infants with open fontanelle","Patients with bleeding disorders","Elderly patients with hypertension"],"Take great care with RN2-RN13 in pregnancy.");
+S(7,"Disorders BELOW the umbilicus along the Ren mai belong to which jiao?","Lower jiao (urinary and gynecological)",["Upper jiao (heart and lung)","Middle jiao (spleen and stomach)","They do not belong to any jiao"],"Umbilicus to diaphragm = middle jiao; above the diaphragm = upper jiao.");
+S(7,"RN6 Qihai lies:","1.5 cun below the umbilicus",["2 cun below the umbilicus","3 cun below the umbilicus","1 cun above the umbilicus"],"RN7 Yinjiao is 1 cun below, RN9 Shuifen is 1 cun above.");
+S(7,"RN21 Xuanji is located:","On the manubrium, 1 cun below RN22",["On the 4th intercostal space","In the mentolabial groove","At the xiphoid process"],"RN22 is in the suprasternal fossa.");
+D(7,"Which TWO descriptions fit RN12 Zhongwan?",["Front-mu point of the stomach","Influential point of the fu organs"],["Front-mu point of the heart","Influential point of qi","Luo point"],"RN17 is the influential point of qi.");
+D(7,"Which TWO descriptions fit RN17 Danzhong?",["Front-mu point of the pericardium","Influential point of qi"],["Front-mu point of the stomach","Luo point of the Ren mai","Confluent point of the Ren mai"],"RN15 Jiuwei is the luo point.");
+D(7,"Which TWO Ren points are front-mu points of the bladder and the small intestine?",["RN3 Zhongji","RN4 Guanyuan"],["RN6 Qihai","RN8 Shenque","RN12 Zhongwan"],"RN5 is the front-mu of the Sanjiao.");
+D(7,"Which TWO disorders are treated with points below the umbilicus on the Ren mai?",["Urinary disorders","Gynecological disorders"],["Palpitations","Chronic cough"],"Heart and lung disorders are above the diaphragm; middle-jiao disorders lie between the umbilicus and diaphragm.");
+F(7,"RN3 Zhongji is (____) cun below the umbilicus and is the front-mu point of the (____).",[["4",["4","four","4 cun"],true],["Bladder",["bladder"]]]);
+F(7,"RN4 Guanyuan is (____) cun below the umbilicus and is the front-mu point of the (____).",[["3",["3","three","3 cun"],true],["Small intestine",["small intestine"]]]);
+F(7,"RN12 Zhongwan is (____) cun above the umbilicus; it is the front-mu point of the (____) and the influential point of the (____) organs.",[["4",["4","four","4 cun"],true],["Stomach",["stomach"]],["Fu",["fu","yang organ","hollow"]]]);
+F(7,"RN17 Danzhong is the front-mu point of the (____) and the influential point of (____).",[["Pericardium",["pericardium"]],["Qi",["qi","chi"]]]);
+F(7,"RN15 Jiuwei is the (____) point of the Ren mai, (____) cun above the umbilicus.",[["Luo",["luo"]],["7",["7","seven","7 cun"],true]]);
+F(7,"RN8 (____) is at the umbilicus: needling is prohibited and (____) is used instead.",[["Shenque",["shenque","shen que","cv8","rn8"]],["Moxibustion",["moxibustion","moxa"]]]);
+F(7,"RN14 Juque is the front-mu point of the (____) and RN5 Shimen is the front-mu point of the (____).",[["Heart",["heart"]],["Sanjiao",["sanjiao","san jiao","triple","te"]]]);
+F(7,"RN23 Liangquan lies above the Adam's apple at the upper border of the (____) bone and treats stiff tongue and (____).",[["Hyoid",["hyoid"]],["Aphasia",["aphasia","loss of speech"]]]);
+F(7,"The Ren mai is the sea of (____) channels; take great care with RN(____) to RN(____) in pregnant women.",[["Yin",["yin"]],["2",["2","rn2"],true],["13",["13","rn13"],true]]);
+E(7,"Describe the pathway of the Ren mai and its main functions.",
+"The Ren mai originates in the lower abdomen with the Du and Chong. It emerges at the perineum (RN1), runs up the anterior midline of the abdomen and chest and ends at the mentolabial groove (RN24, RN23 above the hyoid). It is the sea of the yin channels and meets the three foot yin channels at RN3 and RN4. It also intersects the stomach channel and the Du mai. Disorders: genital and reproductive disorders, urinary disorders below the umbilicus, spleen/stomach disorders (middle jiao), heart/lung disorders (upper jiao) and mental disorders caused by phlegm.",
+["Starts in the lower abdomen with Du and Chong","Anterior midline from RN1 to RN24","Sea of yin; meets the three foot yin channels at RN3 and RN4","Lower / middle / upper jiao disorder zones","Genital and reproductive, urinary, digestive, heart/lung disorders"]);
+E(7,"List ALL front-mu points covered in your notes (Ren mai, Gall Bladder and Liver channels) with the organ and the location.",
+"RN3 Zhongji: bladder (4 cun below the umbilicus). RN4 Guanyuan: small intestine (3 cun below). RN5 Shimen: Sanjiao (2 cun below). RN12 Zhongwan: stomach (4 cun above). RN14 Juque: heart (6 cun above). RN17 Danzhong: pericardium (4th ICS between the nipples). GB24 Riyue: gallbladder (7th ICS, 4 cun lateral to the anterior median line). GB25 Jingmen: kidney (below the free end of the 12th rib). LR13 Zhangmen: spleen (below the free end of the 11th rib). LR14 Qimen: liver (6th ICS, 4 cun lateral to the midline).",
+["RN3 bladder, RN4 small intestine, RN5 Sanjiao","RN12 stomach, RN14 heart, RN17 pericardium","GB24 gallbladder, GB25 kidney","LR13 spleen, LR14 liver"]);
+
+/* ===================== 8. EIGHT EXTRAORDINARY VESSELS ===================== */
+S(8,"Which extraordinary vessel is the 'sea of the twelve regular channels' and intersects the foot shaoyin Kidney channel along the first lateral line of the abdomen?","Chong mai",["Dai mai","Yinwei mai","Yangqiao mai"],"Chong: first lateral line on the abdomen; intersects the kidney channel.");
+S(8,"Which extraordinary vessel encircles the waist like a belt and connects with GB26-GB28?","Dai mai",["Chong mai","Yinqiao mai","Yangwei mai"],"Dai mai belongs to yang and intersects the foot shaoyang Gall Bladder channel. It runs at the umbilicus level in front and at L2 at the back.");
+S(8,"Which THREE vessels arise together in the lower abdomen ('one origin and three divisions')?","Du, Ren and Chong",["Dai, Yinqiao and Yangqiao","Yinwei, Yangwei and Dai","Du, Dai and Yangwei"],"One origin and three divisions.");
+S(8,"Which vessel is a branch of the KIDNEY channel and runs on the medial lower limb to the eyes?","Yinqiao mai",["Yangqiao mai","Yinwei mai","Chong mai"],"The yinqiao mai intersects the kidney channel. It converges with the yangqiao at the medial canthus (BL1) and enters the brain.");
+S(8,"Which vessel is a branch of the BLADDER channel and runs along the lateral lower limb, shoulder and head?","Yangqiao mai",["Yinqiao mai","Yangwei mai","Dai mai"],"Yangqiao intersects the bladder, gallbladder, small intestine, large intestine and stomach channels.");
+S(8,"Which vessel runs on the medial lower limb, the third lateral line of the abdomen and the neck, and intersects the kidney, spleen, liver channels and the Ren mai?","Yinwei mai",["Yinqiao mai","Chong mai","Yangwei mai"],"Yinwei: confluent point PC6.");
+S(8,"Which vessel intersects the bladder, gallbladder, small intestine, Sanjiao and Du mai on the lateral lower limb, shoulder, head and nape?","Yangwei mai",["Yangqiao mai","Dai mai","Du mai"],"Yangwei: confluent point SJ5.");
+S(8,"The Ren mai intersects which channel and which vessel?","Foot yangming Stomach and the Du mai",["Foot taiyang Bladder and the Chong mai","Foot shaoyang Gall Bladder and the Dai mai","Foot shaoyin Kidney and the Yinqiao mai"],"Ren: anterior midline.");
+S(8,"At which point do the yinqiao mai and yangqiao mai intersect before entering the brain?","BL1 Jingming",["GB1 Tongziliao","ST1 Chengqi","DU26 Shuigou"],"They converge at the medial canthus.");
+S(8,"Which disorders are typical of the Dai mai?","Lumbar pain, abdominal distention and multicolored leucorrhea with tenderness at GB26",["Insomnia and somnolence","Aversion to cold with fever","Heart pain"],"Dai mai = belt: abdomen, waist and leucorrhea disorders.");
+S(8,"Which disorders are typical of the Qiao (heel) vessels?","Insomnia or somnolence, talipes varus / valgus, depression and epilepsy",["Multicolored leucorrhea","Spinal rigidity and opisthotonos","Exterior pattern with aversion to cold and fever"],"Yang qiao is more active by day, yin qiao by night.");
+S(8,"A patient has aversion to cold with fever (exterior pattern). Which vessel is involved?","Yangwei mai",["Yinwei mai","Chong mai","Dai mai"],"Yinwei disorders are interior patterns, for example heart pain.");
+S(8,"Which of these is a CONFLUENT point shown in your PDFs?","SJ5 Waiguan (yangwei mai)",["LR3 Taichong","ST36 Zusanli","KI10 Yingu"],"Confluent points in the PDFs: PC6 = yinwei, SJ5 = yangwei, GB41 = dai mai, KI6 = yinqiao.");
+S(8,"In the standard eight confluent pairs, which pair is correct?","PC6 (yinwei) with SP4 (chong)",["PC6 (yinwei) with GB41 (dai)","SJ5 (yangwei) with KI6 (yinqiao)","GB41 (dai) with LU7 (ren)"],"Standard pairs (not all in your PDFs): SP4-PC6 (chong-yinwei), SJ5-GB41 (yangwei-dai), SI3-BL62 (du-yangqiao), LU7-KI6 (ren-yinqiao).");
+S(8,"Which is the correct pair of confluent points that couple the Yangwei and Dai vessels?","SJ5 and GB41",["PC6 and SP4","SI3 and BL62","LU7 and KI6"],"This pair is used together for lateral head, ear and hypochondrial problems.");
+D(8,"Which TWO vessels intersect ONLY the kidney channel (among the twelve regular channels)?",["Chong mai","Yinqiao mai"],["Yinwei mai (kidney, spleen, liver)","Dai mai (gall bladder)","Du mai (bladder)"],"Yinwei intersects kidney, spleen and liver as well.");
+D(8,"Which TWO are confluent points of extraordinary vessels shown in your PDFs?",["PC6 Neiguan (yinwei)","SJ5 Waiguan (yangwei)"],["ST36 Zusanli","LI4 Hegu","LR3 Taichong"],"GB41 (dai) and KI6 (yinqiao) are also confluent points.");
+D(8,"Which TWO vessels belong to the 'qiao' (heel) pair?",["Yinqiao mai","Yangqiao mai"],["Yinwei mai","Dai mai","Chong mai"],"The wei vessels link the yin and yang channels.");
+D(8,"Which TWO are xi-cleft points of extraordinary vessels found on the Kidney channel?",["KI8 Jiaoxin (yinqiao)","KI9 Zhubin (yinwei)"],["KI3 Taixi","KI6 Zhaohai","KI10 Yingu"],"KI6 is the confluent point of the yinqiao, not the xi-cleft.");
+F(8,"The (____) mai is the sea of the twelve regular channels, the (____) mai is the sea of the yang channels and the (____) mai is the sea of the yin channels.",[["Chong",["chong","penetrating"]],["Du",["du","governing","gv"]],["Ren",["ren","conception","cv"]]]);
+F(8,"The yangqiao mai is a branch of the (____) channel and the yinqiao mai is a branch of the (____) channel.",[["Bladder",["bladder"]],["Kidney",["kidney"]]]);
+F(8,"The qiao vessels converge at the medial canthus and intersect at (____) to enter the brain.",[["BL1",["bl1","jingming","jing ming","medial canthus"]]]);
+F(8,"Du, Ren and Chong have (____) origin and (____) divisions.",[["One",["one","1"],true],["Three",["three","3"],true]]);
+F(8,"Dai mai disorders include lumbar pain, abdominal distention and multicolored (____) with tenderness at GB(____).",[["Leucorrhea",["leucorrhea","leukorrhea","vaginal discharge","discharge"]],["26",["26","gb26"],true]]);
+F(8,"PC6 is the confluent point of the (____) mai; SJ5 of the (____) mai; GB41 of the (____) mai; KI6 of the (____) mai.",[["Yinwei",["yinwei","yin wei"]],["Yangwei",["yangwei","yang wei"]],["Dai",["dai","belt","girdle"]],["Yinqiao",["yinqiao","yin qiao"]]]);
+F(8,"The dai mai runs at the level of the (____) in front and at (____) at the back.",[["Umbilicus",["umbilicus","navel"]],["L2",["l2","second lumbar","2nd lumbar"]]]);
+E(8,"Make a table of the eight extraordinary vessels with their distribution and the channels they intersect.",
+"Du mai: posterior midline; intersects the foot taiyang bladder channel and the ren mai. Ren mai: anterior midline; foot yangming stomach channel and du mai. Chong mai: first lateral line on the abdomen; foot shaoyin kidney channel. Dai mai: around the waist; foot shaoyang gallbladder channel. Yangqiao mai: lateral lower limbs, shoulders and head; bladder, gallbladder, small intestine, large intestine, stomach. Yinqiao mai: medial lower limbs and eyes; kidney. Yangwei mai: lateral lower limbs, shoulder, head and nape; bladder, gallbladder, small intestine, Sanjiao, du mai. Yinwei mai: medial lower limbs, third lateral line of the abdomen, neck; kidney, spleen, liver, ren mai.",
+["Du: posterior midline; bladder + ren","Ren: anterior midline; stomach + du","Chong: first lateral line abdomen; kidney","Dai: waist; gallbladder","Yangqiao: lateral limbs and head; BL, GB, SI, LI, ST","Yinqiao: medial limbs and eyes; kidney","Yangwei: lateral limb, shoulder, head, nape; BL, GB, SI, SJ, du","Yinwei: medial limb, abdomen, neck; KI, SP, LR, ren"]);
+E(8,"Explain the clinical significance of the Qiao and Wei vessels and give the confluent point of each.",
+"Qiao vessels: the yangqiao is a branch of the bladder channel and the yinqiao a branch of the kidney channel; they meet at the medial canthus (BL1) and enter the brain. Disorders: insomnia or somnolence, talipes varus and valgus, depression and epilepsy (yangqiao by day, yinqiao by night). Confluent points: yinqiao KI6, yangqiao BL62. Wei vessels: yangwei links the yang channels; disorders are exterior patterns (aversion to cold and fever); yangwei confluent point SJ5. Yinwei links the yin channels; disorders are interior patterns (for example heart pain); yinwei confluent point PC6.",
+["Yangqiao from bladder, yinqiao from kidney; meet at BL1 and enter the brain","Qiao disorders: insomnia/somnolence, talipes, depression, epilepsy","Yangwei: exterior patterns, SJ5","Yinwei: interior patterns (heart pain), PC6","Confluent points KI6 (yinqiao), BL62 (yangqiao)"]);
+
+/* ===================== 9. EXTRA POINTS ===================== */
+S(9,"Which statement best defines an extra point?","It does not belong to the twelve channels or the eight extraordinary vessels, has a fixed location and indications, and comes from clinical experience",["It lies on the Du or Ren mai only","It is any point that is tender on palpation (ashi point)","It is a point on the twelve channels used only for moxibustion"],"Definition from the lecture: not on the 12 channels, not on the 8 extra channels, has a certain location and indications, summarized from experience.");
+S(9,"Where are the four points of Sishencong (EX-HN1)?","1 cun anterior, posterior and lateral (both sides) to DU20",["0.5 cun around DU24","2 cun lateral to DU16","At the four corners of the forehead"],"Needle transversely 0.5-0.8 cun toward DU20 or the periphery. Indications: headache, vertigo, insomnia, forgetfulness, epilepsy.");
+S(9,"Which extra point is at the midpoint between the medial ends of the eyebrows?","Yintang (EX-HN3)",["Yuyao (EX-HN4)","Dangyang (EX-HN2)","Taiyang (EX-HN5)"],"Yintang: needle transversely 0.3-0.5 cun or prick to bleed.");
+S(9,"Which extra point is in the centre of the eyebrow, directly above the pupil, and is needled toward BL2 or SJ23 (also used for trigeminal neuralgia)? Moxibustion is forbidden.","Yuyao (EX-HN4)",["Yintang (EX-HN3)","Dangyang (EX-HN2)","Qiuhou (EX-HN7)"],"Yuyao: twitching of eyelids, deviation of mouth and eye, ptosis, red and painful eyes, trigeminal neuralgia.");
+S(9,"Which extra point lies directly above the pupil, 1 cun above the anterior hairline (0.5 cun above GB15 at the level of DU23)?","Dangyang (EX-HN2)",["Yintang (EX-HN3)","Yuyao (EX-HN4)","Sishencong (EX-HN1)"],"Dangyang: headache, vertigo, insomnia, forgetfulness, epilepsy.");
+S(9,"Which extra point is at the temple, one finger-breadth posterior to the midpoint between the lateral end of the eyebrow and the outer canthus, and is needled through to GB8 for migraine or to ST7 for facial paralysis?","Taiyang (EX-HN5)",["Erjian (EX-HN6)","Yiming (EX-HN14)","Yuyao (EX-HN4)"],"Taiyang can also be pricked to bleed.");
+S(9,"Which extra point is at the apex of the ear (with the ear folded forward) and is pricked to bleed for acute conjunctivitis, hordeolum and high fever?","Erjian (EX-HN6)",["Yiming (EX-HN14)","Taiyang (EX-HN5)","Neiyingxiang (EX-HN9)"],"Erjian: eye disorders, headache, sore throat, hyperpyrexia.");
+S(9,"Qiuhou (EX-HN7) is located:","At the junction of the lateral 1/4 and medial 3/4 of the infraorbital margin",["At the midpoint of the infraorbital margin","1 cun above the eyebrow","At the lateral end of the eyebrow"],"Push the eyeball up, insert slowly along the infraorbital margin; do not lift, thrust or twirl; moxibustion forbidden.");
+S(9,"Which extra point is inside the nostril and must not be pricked to bleed in patients with bleeding disorders or hypertension?","Neiyingxiang (EX-HN9)",["Shangyingxiang (EX-HN8)","Juquan (EX-HN10)","Haiquan (EX-HN11)"],"Neiyingxiang: prick 1-2 ml to bleed. Shangyingxiang (EX-HN8) is at the upper end of the nasolabial groove: allergic rhinitis, sinusitis.");
+S(9,"Which extra point is at the midpoint of the lingual frenulum and treats aphtha, vomiting, diarrhea, diabetes and aphasia after stroke?","Haiquan (EX-HN11)",["Juquan (EX-HN10)","Jinjin (EX-HN12)","Yuye (EX-HN13)"],"Juquan (EX-HN10) is at the midpoint of the centre line of the tongue: cough, asthma, aphasia after stroke. Jinjin and Yuye are on the veins at the left and right of the frenulum.");
+S(9,"Which extra point is 1 cun posterior to SJ17 Yifeng and treats eye disorders and tinnitus?","Yiming (EX-HN14)",["Jingbailao (EX-HN15)","Erjian (EX-HN6)","Taiyang (EX-HN5)"],"Yiming: myopia, hyperopia, nyctalopia, cataract, glaucoma, optic atrophy, tinnitus, headache, vertigo, insomnia.");
+S(9,"Where is Jingbailao (EX-HN15)?","2 cun above and 1 cun lateral to DU14",["0.5 cun lateral to DU14","3 cun lateral to DU3","At the olecranon tip"],"Indications: bronchitis, bronchial asthma, phthisis, cervical spondylosis. Deep insertion may damage the spinal cord.");
+S(9,"Where is Zigong (EX-CA1)?","4 cun below the umbilicus and 3 cun lateral to the anterior midline (3 cun lateral to RN3)",["3 cun below the umbilicus on the midline","1 cun lateral to the nipple","At RN4 Guanyuan"],"Zigong: irregular menstruation, dysmenorrhea, prolapsed uterus, dysfunctional uterine bleeding, infertility, pelvic inflammation. Avoid piercing the peritoneum.");
+S(9,"Where is Dingchuan (EX-B1) and what does it treat?","0.5 cun lateral to DU14; asthma, bronchitis, whooping cough, stiff neck",["1.5 cun lateral to the T8 spinous process; gastritis","3.5 cun lateral to L1; gastrospasm","On the midline below L3; enuresis"],"Do not insert deep forward and medially: the yellow ligament and the spinal canal.");
+S(9,"Jiaji (EX-B2) consists of how many points on each side, and where?","17 points, flanking T1 to L5, 0.5 cun lateral to the posterior midline",["12 points, flanking C1 to C7","24 points, flanking T1 to S4","5 points, flanking L1 to L5"],"Upper thoracic jiaji: heart, lung, upper limb disorders; lower thoracic: stomach and intestines; lumbar: low back, abdomen, lower limb.");
+S(9,"Weiwanxiashu (EX-B3) lies level with the inferior border of the spinous process of which vertebra, and how far from the midline?","T8; 1.5 cun lateral",["T3; 0.5 cun lateral","L1; 3.5 cun lateral","L4; 3 cun lateral"],"Indications: gastritis, pancreatitis, diabetes. Needle obliquely toward the spine 0.3-0.5 cun; never perpendicular (pleura and lung).");
+S(9,"Pigen (EX-B4) is level with the inferior border of the spinous process of L1 and lies:","3.5 cun lateral to the posterior midline (0.5 cun lateral to BL51)",["1.5 cun lateral to the midline","Directly on the midline","5 cun lateral to the midline"],"Pigen treats abdominal masses, gastrospasm, hepatosplenomegaly, hernia and lumbar strain. Do not exceed the quadratus lumborum.");
+S(9,"Which extra point is on the midline below the spinous process of L3?","Xiajishu (EX-B5)",["Shiqizhui (EX-B8)","Yaoqi (EX-B9)","Yaoyi (EX-B6)"],"Xiajishu: nephritis, enuresis, enteritis, lumbar muscle strain.");
+S(9,"Which extra point is on the midline in the depression below the spinous process of L5 and treats irregular menstruation, dysmenorrhea, hemorrhoids and sciatica?","Shiqizhui (EX-B8)",["Xiajishu (EX-B5)","Yaoqi (EX-B9)","Yaoyan (EX-B7)"],"Shiqizhui = the '17th vertebra', below L5, one vertebra below DU3.");
+S(9,"Yaoyi (EX-B6) and Yaoyan (EX-B7) are both at the level of L4. How do they differ?","Yaoyi is 3 cun lateral to the midline; Yaoyan is 3.5 cun lateral, in the depression",["Yaoyi is 0.5 cun lateral; Yaoyan is on the midline","Both are 1.5 cun lateral","Yaoyi is at L1; Yaoyan is at L5"],"Yaoyan: orchitis, enuresis, nephritis, lumbar strain. Yaoyi: lumbar soft tissue injury, low back pain, profuse uterine bleeding.");
+S(9,"Yaoqi (EX-B9) is located:","In the depression of the sacral horn, 2 cun above the apex of the coccyx",["Below L2 on the midline","3.5 cun lateral to L1","At the coccyx tip"],"Needle transversely upward 1-2 cun. Indications: epilepsy, insomnia, headache, constipation.");
+S(9,"Which extra point is at the tip of the olecranon process and treats scrofula, carbuncles and sores?","Zhoujian (EX-UE1)",["Erbai (EX-UE2)","Zhongquan (EX-UE3)","Zhongkui (EX-UE4)"],"Needle shallowly 0.1-0.3 cun.");
+S(9,"Erbai (EX-UE2) is located 4 cun above the wrist crease on both sides of the flexor carpi radialis tendon. What does it treat?","Prolapsed anus and hemorrhoids",["Acute lumbar sprain","Whooping cough","Toothache"],"A group of two points on each arm.");
+S(9,"Which extra point is at the midpoint between LI5 and SJ4 on the dorsal wrist crease?","Zhongquan (EX-UE3)",["Zhongkui (EX-UE4)","Wailaogong (EX-UE8)","Yaotongdian (EX-UE7)"],"Zhongquan: bronchitis, bronchial asthma, gastritis, enteritis.");
+S(9,"Which extra point is at the midpoint of the interphalangeal joint of the dorsum of the THUMB?","Dagukong (EX-UE5)",["Xiaogukong (EX-UE6)","Zhongkui (EX-UE4)","Sifeng (EX-UE10)"],"Dagukong: eye disorders, nosebleed, acute gastroenteritis. Zhongkui is at the PIP joint of the middle finger; Xiaogukong at the PIP joint of the little finger.");
+S(9,"Which extra point must NOT be needled (moxibustion only)?","Xiaogukong (EX-UE6)",["Dagukong (EX-UE5)","Baxie (EX-UE9)","Shixuan (EX-UE11)"],"Xiaogukong: eye disorders, pharyngitis, pain of the MCP joints.");
+S(9,"Which extra point is on the dorsum of the hand between the 2nd and 3rd metacarpals, 0.5 cun proximal to the MCP joint and opposite PC8?","Wailaogong (EX-UE8)",["Yaotongdian (EX-UE7)","Baxie (EX-UE9)","Zhongquan (EX-UE3)"],"Wailaogong: stiff neck, swelling and pain of the arms, neonatal tetanus. Yaotongdian (two points per hand) is for acute lumbar sprain.");
+S(9,"Baxie (EX-UE9) is a group of how many points and where?","8 points (4 per hand) proximal to the finger webs at the junction of red and white skin on the dorsum",["10 points at the fingertips","4 points on the palm at the PIP creases","8 points on the foot"],"Indications: finger joint disorders, numbness of the fingers, headache, painful throat, venomous snake bite.");
+S(9,"Which extra point is on the palmar surface at the midpoint of the PIP crease of the four fingers and is pricked to extrude yellowish-white mucus (no moxibustion)?","Sifeng (EX-UE10)",["Baxie (EX-UE9)","Shixuan (EX-UE11)","Bafeng (EX-LE10)"],"Sifeng treats pediatric diseases: whooping cough, infantile malnutrition, intestinal ascariasis.");
+S(9,"Which extra point group is on the tips of all ten fingers, 0.1 cun distal to the nail, and is used for unconsciousness and shock?","Shixuan (EX-UE11)",["Qiduan (EX-LE12)","Baxie (EX-UE9)","Sifeng (EX-UE10)"],"Shixuan can be bled with a three-edged needle.");
+S(9,"Where is Heding (EX-LE2)?","In the depression at the midpoint of the superior border of the patella",["1.5 cun lateral to ST34","2 cun below GB34","3 cun above the patella on the medial side"],"Heding: knee pain, weakness of leg and foot, paralysis.");
+S(9,"Kuangu (EX-LE1) lies:","1.5 cun lateral to ST34 (two points on each side)",["2 cun below the head of the fibula","At the prominence of the lateral malleolus","1 cun above SP10"],"Kuangu treats arthritis.");
+S(9,"Which extra point is 1 cun above SP10 Xuehai (3 cun above the patella) and treats urticaria, eczema and ascariasis?","Baichongwo (EX-LE3)",["Heding (EX-LE2)","Dannang (EX-LE6)","Lanwei (EX-LE7)"],"Baichongwo means 'hundred insects nest'.");
+S(9,"Which extra point is 2 cun directly below GB34, found by locating maximum tenderness, and treats cholelithiasis and biliary angina?","Dannang (EX-LE6)",["Lanwei (EX-LE7)","Neixiyan (EX-LE4)","Waihuaijian (EX-LE9)"],"Dannang: biliary disorders; atrophy or paralysis of the lower limbs.");
+S(9,"Which extra point is 1 cun above ST37 on the lateral lower leg and treats acute and chronic appendicitis?","Lanwei (EX-LE7)",["Dannang (EX-LE6)","Heding (EX-LE2)","Baichongwo (EX-LE3)"],"Lanwei: tender spot about 5 cun below the depression lateral to the patellar ligament, one finger-breadth lateral to the tibial crest.");
+S(9,"Neixiyan (EX-LE4) is located in the depression medial to the patellar ligament. What is an important safety note during retention?","The patient should not extend the knee, to avoid breaking the needle",["The patient must be sitting upright","Needle only 0.1 cun","Never use moxibustion"],"It can be needled through toward ST35 Dubi.");
+S(9,"Which extra point group is on the prominence of the medial and lateral malleoli, pricked to bleed for toothache and gastrocnemius spasm?","Neihuaijian (EX-LE8) and Waihuaijian (EX-LE9)",["Bafeng (EX-LE10) and Qiduan (EX-LE12)","Dannang (EX-LE6) and Lanwei (EX-LE7)","Heding (EX-LE2) and Kuangu (EX-LE1)"],"Needle: prick to bleed with a three-edged needle.");
+S(9,"Which extra point group is on the dorsum of the foot between the toes at the junction of red and white skin (4 per foot, 8 in total)?","Bafeng (EX-LE10)",["Baxie (EX-UE9)","Qiduan (EX-LE12)","Duyin (EX-LE11)"],"Bafeng: swelling and pain of the dorsum of the foot, toe pain, snake bite, beriberi.");
+S(9,"Duyin (EX-LE11) is on the sole of the foot at the midpoint of the plantar surface of which joint?","Distal interphalangeal joint of the 2nd toe",["Proximal interphalangeal joint of the great toe","MTP joint of the 5th toe","Heel"],"Duyin: angina pectoris, irregular menstruation.");
+S(9,"Qiduan (EX-LE12) is used for which condition?","Cerebrovascular accident and numbness of the toes",["Appendicitis","Toothache","Whooping cough"],"Qiduan: tips of ten toes, 0.1 cun from the nail.");
+D(9,"Which TWO extra points are located on the tongue / under the tongue?",["Juquan (EX-HN10)","Haiquan (EX-HN11)"],["Neiyingxiang (EX-HN9)","Yintang (EX-HN3)","Erjian (EX-HN6)"],"Neiyingxiang is inside the nostril; Jinjin and Yuye are also under the tongue.");
+D(9,"Which TWO extra points are indicated for prolapse of the anus and hemorrhoids / ascariasis (your PDF)?",["Erbai (EX-UE2)","Baichongwo (EX-LE3)"],["Heding (EX-LE2)","Yintang (EX-HN3)","Taiyang (EX-HN5)"],"Erbai: prolapsed anus and hemorrhoids. Baichongwo: skin disease, ascariasis.");
+D(9,"Which TWO extra points on the hand/foot are pricked to extrude blood or mucus, or bled, for children / emergencies?",["Sifeng (EX-UE10)","Shixuan (EX-UE11)"],["Zhongquan (EX-UE3)","Heding (EX-LE2)","Zhongkui (EX-UE4)"],"Sifeng: yellowish-white mucus; Shixuan: bleed for unconsciousness and shock.");
+D(9,"Which TWO extra points carry a risk of damaging the spinal cord if needled deeply forward and medially?",["Dingchuan (EX-B1)","Jingbailao (EX-HN15)"],["Weiwanxiashu (EX-B3)","Pigen (EX-B4)","Yaoyi (EX-B6)"],"Weiwanxiashu: pleura and lung. Pigen: organs (kidney).");
+D(9,"Which TWO extra points of the eye region are contraindicated for moxibustion?",["Yuyao (EX-HN4)","Qiuhou (EX-HN7)"],["Taiyang (EX-HN5)","Dangyang (EX-HN2)","Sishencong (EX-HN1)"],"Moxibustion is forbidden at Yuyao and Qiuhou.");
+F(9,"Sishencong (EX-HN1) consists of (____) points placed 1 cun anterior, posterior and lateral to (____).",[["4",["4","four"],true],["DU20",["du20","baihui","bai hui"]]]);
+F(9,"Yintang (EX-HN3) lies at the midpoint between the medial ends of the (____).",[["Eyebrows",["eyebrow"]]]);
+F(9,"Taiyang (EX-HN5) can be needled through to GB(____) for migraine and to ST(____) for facial paralysis.",[["8",["8","gb8","shuaigu"],true],["7",["7","st7","xiaguan"],true]]);
+F(9,"Jiaji (EX-B2) runs from the 1st (____) vertebra to the 5th (____) vertebra, (____) cun lateral to the posterior midline.",[["Thoracic",["thoracic","t1"]],["Lumbar",["lumbar","l5"]],["0.5",["0.5","half","1/2"],true]]);
+F(9,"Dingchuan (EX-B1) is (____) cun lateral to (____) and treats asthma.",[["0.5",["0.5","half","1/2"],true],["DU14",["du14","dazhui","da zhui","c7"]]]);
+F(9,"Pigen (EX-B4) lies level with (____) and 3.5 cun lateral to the midline; it is 0.5 cun lateral to BL(____).",[["L1",["l1","first lumbar","1st lumbar"]],["51",["51","bl51","huangmen"],true]]);
+F(9,"Zhongquan (EX-UE3) lies at the midpoint between LI(____) and SJ(____) on the dorsal wrist crease.",[["5",["5","li5","yangxi"],true],["4",["4","sj4","yangchi"],true]]);
+F(9,"Baxie (EX-UE9) has (____) points on the hands; Bafeng (EX-LE10) has (____) points on the feet.",[["8",["8","eight"],true],["8",["8","eight"],true]]);
+F(9,"Sifeng (EX-UE10) is on the palmar surface of the (____) interphalangeal joints; no (____) is performed.",[["Proximal",["proximal","pip"]],["Moxibustion",["moxibustion","moxa"]]]);
+F(9,"Dannang (EX-LE6) is (____) cun below GB34; Lanwei (EX-LE7) is 1 cun above ST(____).",[["2",["2","two","2 cun"],true],["37",["37","st37","shangjuxu","shang juxu"],true]]);
+F(9,"Baichongwo (EX-LE3) is 1 cun above SP(____), 3 cun proximal to the superior border of the patella.",[["10",["10","sp10","xuehai","xue hai"],true]]);
+F(9,"Duyin (EX-LE11) is on the plantar surface of the distal interphalangeal joint of the (____) toe.",[["2nd",["2nd","second","2","two"]]]);
+E(9,"Define 'extra points' and list the extra points of the head and neck with their locations.",
+"Extra points do not belong to the twelve channels or to the eight extraordinary vessels; they have a fixed location and indications and are summarized from clinical experience. Head and neck: Sishencong EX-HN1 (4 points around DU20), Dangyang EX-HN2 (above the pupil, 1 cun above the anterior hairline), Yintang EX-HN3 (between the eyebrows), Yuyao EX-HN4 (centre of the eyebrow), Taiyang EX-HN5 (temple), Erjian EX-HN6 (ear apex), Qiuhou EX-HN7 (infraorbital margin), Shangyingxiang EX-HN8 (upper end of nasolabial groove), Neiyingxiang EX-HN9 (inside the nostril), Juquan EX-HN10 (tongue centre), Haiquan EX-HN11 (frenulum), Jinjin EX-HN12 and Yuye EX-HN13 (veins beside the frenulum), Yiming EX-HN14 (1 cun behind SJ17), Jingbailao EX-HN15 (2 cun above and 1 cun lateral to DU14).",
+["Definition: not on 12 channels or 8 vessels, fixed location, from experience","Sishencong, Dangyang, Yintang, Yuyao, Taiyang","Erjian, Qiuhou, Shangyingxiang, Neiyingxiang","Juquan, Haiquan, Jinjin, Yuye (tongue)","Yiming and Jingbailao (neck)"]);
+E(9,"List the extra points of the back with their location (vertebral level and distance from the midline) and one indication each.",
+"Dingchuan EX-B1: 0.5 cun lateral to DU14, asthma. Jiaji EX-B2: T1-L5, 0.5 cun lateral, 17 points per side, wide indications. Weiwanxiashu EX-B3: level with T8, 1.5 cun lateral, gastritis, pancreatitis, diabetes. Pigen EX-B4: level with L1, 3.5 cun lateral, abdominal masses. Xiajishu EX-B5: below L3 spinous process on the midline, enuresis. Yaoyi EX-B6: L4 level, 3 cun lateral, low back pain. Yaoyan EX-B7: L4 level, 3.5 cun lateral, lumbar strain. Shiqizhui EX-B8: below L5, dysmenorrhea. Yaoqi EX-B9: sacral horn, 2 cun above the coccyx apex, epilepsy.",
+["EX-B1 0.5 cun lateral to DU14","EX-B2 T1-L5, 0.5 cun lateral","EX-B3 T8, 1.5 cun lateral","EX-B4 L1, 3.5 cun lateral","EX-B5 below L3 midline","EX-B6 / EX-B7 L4, 3 and 3.5 cun lateral","EX-B8 below L5","EX-B9 sacral horn, 2 cun above the coccyx"]);
+E(9,"Describe the extra points of the upper and lower limbs that are used for emergencies, pediatric disease and the knee.",
+"Emergencies: Shixuan EX-UE11 (tips of the ten fingers, bleed, for unconsciousness and shock); Qiduan EX-LE12 (tips of the ten toes, cerebrovascular accident). Pediatric: Sifeng EX-UE10 (palmar PIP creases, prick and extrude mucus, whooping cough, malnutrition, ascariasis; no moxibustion). Knee: Heding EX-LE2 (above the patella), Neixiyan EX-LE4 and the lateral knee eye (arthritis, chondromalacia), Kuangu EX-LE1 (arthritis).",
+["Shixuan: ten fingertips, bleed, unconsciousness/shock","Qiduan: ten toe tips, cerebrovascular accident","Sifeng: pediatric malnutrition, ascariasis, no moxa","Heding and Neixiyan: knee problems"]);
+
+/* ===================== 10. MIXED / CROSS-CHANNEL ===================== */
+S(10,"On which channel is the yuan-source point a DIFFERENT point from the shu-stream point?","Gall Bladder (GB40 vs GB41)",["Kidney (KI3 is both)","Liver (LR3 is both)","Pericardium (PC7 is both)"],"On the yin channels the shu-stream point is also the yuan-source point. On the yang channels they are separate: GB40 yuan / GB41 shu; SJ4 yuan / SJ3 shu.");
+S(10,"Which of these points is BOTH a luo point AND a confluent point of an extraordinary vessel?","PC6 Neiguan",["LR5 Ligou","KI4 Dazhong","GB37 Guangming"],"PC6 (yinwei) and SJ5 (yangwei) are luo + confluent points.");
+S(10,"Which of the following pairs of jing-well points is correct?","KI1 Yongquan and LR1 Dadun",["KI1 Yongquan and GB41 Zulinqi","LR1 Dadun and PC8 Laogong","PC9 Zhongchong and GB43 Xiaxi"],"Jing-well: KI1, PC9, SJ1, GB44, LR1.");
+S(10,"The luo points of the channels are: KI4, PC6, SJ5, GB37, LR5. Which is the wrong match?","KI4 is on the lateral side of the ankle",["PC6 is 2 cun above the wrist crease","SJ5 is 2 cun above the dorsal wrist crease","GB37 is 5 cun above the lateral malleolus"],"KI4 is posteroinferior to the MEDIAL malleolus.");
+S(10,"Which point type is located at the elbow or knee area on the channels (the 'sea' points)?","He-sea",["Jing-well","Ying-spring","Yuan-source"],"He-sea: KI10, PC3, SJ10, GB34, LR8.");
+S(10,"Which sequence correctly lists the five-shu points from the fingertip/toe tip toward the elbow/knee?","Jing-well, ying-spring, shu-stream, jing-river, he-sea",["He-sea, jing-river, shu-stream, ying-spring, jing-well","Jing-well, shu-stream, ying-spring, he-sea, jing-river","Ying-spring, jing-well, jing-river, shu-stream, he-sea"],"Remember: well, spring, stream, river, sea.");
+S(10,"Which point is a xi-cleft point and is typically chosen for ACUTE conditions of its channel?","PC4 Ximen",["PC7 Daling","PC8 Laogong","PC9 Zhongchong"],"Xi-cleft points: KI5, PC4, SJ7, GB36, LR6.");
+S(10,"Which point carries a risk of pneumothorax and should be needled carefully?","GB21 Jianjing",["GB34 Yanglingquan","SJ5 Waiguan","LR3 Taichong"],"Pleura and lung: take care at GB21, GB22, EX-B3 (Weiwanxiashu) and LR14 (avoid penetrating the thoracic cavity).");
+S(10,"Which of these should NOT be needled at all (moxibustion is used instead)?","RN8 Shenque",["RN12 Zhongwan","RN17 Danzhong","RN4 Guanyuan"],"RN8 Shenque (umbilicus) is not needled.");
+S(10,"In the pregnant patient, take great care with which group of points?","RN2 to RN13",["PC6 to PC9","GB34 to GB44","DU1 to DU5"],"This is a precaution stated in the Ren mai lecture.");
+S(10,"Which pair is the correct 'front-mu' point and organ?","LR14 Qimen: liver",["GB25 Jingmen: gallbladder","RN12 Zhongwan: heart","RN17 Danzhong: stomach"],"GB24 = gallbladder; GB25 = kidney; RN12 = stomach; RN17 = pericardium.");
+S(10,"Which statement about KI4 Dazhong, KI2 Rangu and KI1 Yongquan is correct?","Scarring moxibustion is forbidden at KI2 and KI4",["Scarring moxibustion is forbidden at KI1 only","Deep needling is forbidden at KI2 and KI4","KI1 and KI4 are xi-cleft points"],"KI1 jing-well, KI2 ying-spring, KI4 luo.");
+D(10,"Which TWO are jing-well points?",["KI1 Yongquan","LR1 Dadun"],["LR3 Taichong","KI3 Taixi","GB41 Zulinqi"],"LR3 and KI3 are shu-stream + yuan-source points; GB41 is a shu-stream.");
+D(10,"Which TWO are yuan-source points?",["PC7 Daling","SJ4 Yangchi"],["LR2 Xingjian","KI1 Yongquan","GB43 Xiaxi"],"Yuan-source: KI3, PC7, SJ4, GB40, LR3.");
+D(10,"Which TWO are he-sea points?",["KI10 Yingu","GB34 Yanglingquan"],["PC6 Neiguan","LR3 Taichong","SJ5 Waiguan"],"He-sea: KI10, PC3, SJ10, GB34, LR8.");
+D(10,"Which TWO points can be threaded to each other on the forearm (both 2 cun above the wrist crease)?",["PC6 Neiguan","SJ5 Waiguan"],["PC4 Ximen","SJ6 Zhigou","PC7 Daling"],"Waiguan can be threaded toward Neiguan.");
+D(10,"Which TWO points carry a precaution because of the peritoneum / abdominal cavity?",["KI16 Huangshu","EX-CA1 Zigong"],["GB41 Zulinqi","PC7 Daling","DU20 Baihui"],"Avoid puncturing the parietal peritoneum.");
+F(10,"On the yin channels, the shu-stream point is also the (____) point.",[["Yuan-source",["yuan-source","yuan source","source","yuan"]]]);
+F(10,"The five-shu order from the distal end: (____), ying-spring, shu-stream, (____), he-sea.",[["Jing-well",["jing-well","jing well","well"]],["Jing-river",["jing-river","jing river","river"]]]);
+F(10,"The luo points of the five channels are KI(____), PC(____), SJ(____), GB(____) and LR(____).",[["4",["4","ki4"],true],["6",["6","pc6","p6"],true],["5",["5","sj5","te5"],true],["37",["37","gb37"],true],["5",["5","lr5"],true]]);
+F(10,"The xi-cleft points are KI(____), PC(____), SJ(____), GB(____), LR(____).",[["5",["5","ki5"],true],["4",["4","pc4","p4"],true],["7",["7","sj7","te7"],true],["36",["36","gb36"],true],["6",["6","lr6"],true]]);
+F(10,"The Ren, Gall Bladder and Liver front-mu points: RN3 = (____), RN4 = (____), RN12 = (____), GB24 = (____), LR14 = (____).",[["Bladder",["bladder"]],["Small intestine",["small intestine"]],["Stomach",["stomach"]],["Gallbladder",["gallbladder","gall bladder"]],["Liver",["liver"]]]);
+F(10,"The foot shaoyin Kidney channel intersects the hand (____) channel in the chest.",[["Jueyin (Pericardium)",["jueyin","pericardium"]]]);
+E(10,"Compare the Pericardium and Sanjiao channels (exterior-interior pair): course, special points and main indications.",
+"Pericardium (hand jueyin): chest, pericardium, three jiao, medial arm to the middle finger (PC9). Sanjiao (hand shaoyang): ring finger (SJ1), dorsal arm, shoulder, neck, ear, to the outer canthus. They are exterior-interior partners: both channels connect with each other in the chest and at the ring finger. Special points: PC9 jing-well, PC8 ying-spring, PC7 shu-stream/yuan, PC5 jing-river, PC3 he-sea, PC4 xi-cleft, PC6 luo + yinwei confluent; SJ1 jing-well, SJ2 ying-spring, SJ3 shu-stream, SJ4 yuan, SJ6 jing-river, SJ10 he-sea, SJ7 xi-cleft, SJ5 luo + yangwei confluent. Indications: PC = heart, chest, stomach, mind; SJ = ear, shoulder and arm, hypochondrium, constipation, fluids.",
+["PC: medial arm, middle finger; SJ: dorsal arm, ring finger, ear","Connected in the chest and at the ring finger","PC special points (PC9, PC8, PC7, PC5, PC3, PC4, PC6)","SJ special points (SJ1, SJ2, SJ3, SJ4, SJ6, SJ10, SJ7, SJ5)","PC indications heart/stomach/mind; SJ indications ear/shoulder/constipation"]);
+E(10,"List the points on the four channels (Kidney, Pericardium, Gall Bladder, Liver) with precautions and contraindications mentioned in your notes.",
+"Kidney: scarring moxibustion forbidden at KI2 and KI4; KI16 avoid piercing the parietal peritoneum. Gall Bladder: GB20 deep needling toward the contralateral outer canthus injures the vertebral artery and medulla; GB21 pneumothorax; GB30 sciatic nerve; GB13 direct moxibustion forbidden. Liver: LR1 scarring moxibustion prohibited; LR13 splenomegaly; LR14 avoid the thoracic cavity. Sanjiao: SJ17 deep needling forbidden (vagus nerve), SJ22 avoid superficial temporal artery. Du: DU15 not deep or upward (medulla); DU22 forbidden in infants with open fontanelle. Ren: RN8 no needling; RN2-RN13 care in pregnancy.",
+["KI2 and KI4: no scarring moxibustion; KI16: peritoneum","GB20: vertebral artery/medulla; GB21: pneumothorax; GB13: no direct moxa","LR1 no scarring moxa; LR13 splenomegaly; LR14 thorax","SJ17 vagus; SJ22 temporal artery","DU15 medulla; DU22 fontanelle; RN8; RN2-RN13 pregnancy"]);
+
+/* ===================== 11. CASE STUDIES ===================== */
+C(10,"CASE 1. A 45-year-old woman has had insomnia for three months. She falls asleep late, wakes at 3 a.m., and has palpitations, forgetfulness, night sweats, dry mouth, a red tongue tip, and a thin rapid pulse. She also feels restless in the chest. Prescribe points (at least 6) and explain your choice.",
+"Diagnosis idea: heart and kidney not communicating (yin deficiency with heart fire). Suggested points: KI3 Taixi (shu-stream and yuan-source of the Kidney, nourishes kidney yin), KI6 Zhaohai (confluent point of the yinqiao mai, insomnia), PC7 Daling (yuan-source/shu-stream of the Pericardium, calms the heart and spirit), PC6 Neiguan (luo and confluent point of the yinwei mai, chest and heart), EX-HN1 Sishencong (insomnia, forgetfulness; needle transversely toward DU20), EX-HN3 Yintang (calms the spirit). Needle KI3 and KI6 with reinforcing method, PC7 and PC6 with even method.",
+["KI3 and KI6 nourish kidney yin","PC7 and PC6 calm the heart and chest","EX-HN1 and EX-HN3 for insomnia and forgetfulness","Mention method (reinforcing for kidney)","Needle EX-HN1 transversely toward DU20"]);
+C(10,"CASE 2. A 38-year-old man suddenly feels severe low back pain after lifting a heavy box. He cannot bend forward and has local tenderness with no leg numbness. Prescribe points (at least 5) and explain.",
+"Diagnosis idea: acute lumbar sprain with local qi and blood stagnation. Suggested points: EX-UE7 Yaotongdian (the special distal point for acute lumbar sprain; needle while the patient moves the low back), DU26 Renzhong (the classic distal point for acute low back pain), DU3 Yaoyangguan and DU4 Mingmen (local, regulate the governing vessel), EX-B6 Yaoyi or EX-B7 Yaoyan (local lumbar points at L4), BL40 Weizhong (distal point for the back). Consider adding moxibustion for cold and avoid deep needling of the extra back points.",
+["EX-UE7 Yaotongdian: acute lumbar sprain","DU26 Renzhong: distal, acute low back pain","DU3 and DU4: local points on the governing vessel","EX-B6 or EX-B7: local points at L4 level","Combine distal and local points"]);
+C(10,"CASE 3. A 32-year-old woman has recurrent migraine on the right temple, with a bitter taste, irritability, blurred vision and a wiry pulse. It worsens with stress. Prescribe points (at least 6) and explain. Mention one safety note.",
+"Diagnosis idea: liver-gallbladder fire / liver yang rising along the shaoyang channel. Suggested points: GB20 Fengchi (head and neck; needle toward the tip of the nose or the corner of the mouth and control depth, because of the vertebral artery and medulla), EX-HN5 Taiyang (temple, can be threaded to GB8 for migraine), GB8 Shuaigu, GB41 Zulinqi (shu-stream of the Gall Bladder) with SJ5 Waiguan (luo and yangwei confluent, shaoyang pair), LR3 Taichong (yuan-source of the Liver, soothes liver qi). Safety: do not insert GB20 deeply toward the contralateral outer canthus.",
+["Shaoyang channel: GB and SJ points","GB20 and EX-HN5/GB8 for temple pain","LR3 soothes liver qi","GB41 + SJ5 as a pair for the shaoyang line","Safety: depth and direction of GB20"]);
+C(10,"CASE 4. A 62-year-old man had a stroke two weeks ago. He has right-sided hemiplegia, difficulty speaking (aphasia), and slow thick tongue movement. He does not take blood thinners. Prescribe points (at least 6) and explain precautions.",
+"Diagnosis idea: wind-stroke sequelae with phlegm blocking the tongue and collaterals. Suggested points: RN23 Lianquan (aphasia, tongue), EX-HN10 Juquan (tongue; aphasia after stroke), EX-HN12 Jinjin and EX-HN13 Yuye (prick to bleed lightly; avoid if bleeding disorder or anticoagulants), DU20 Baihui (calm the brain), GB30 Huantiao and GB34 Yanglingquan (lower limb paralysis), LI4 and LI11 for the arm, EX-LE12 Qiduan (numbness of the toes). Precautions: avoid bleeding the frenulum veins in patients with bleeding disorders.",
+["RN23, EX-HN10 for aphasia","EX-HN12/13: bleed carefully","DU20 for the brain","GB30 + GB34 for the leg","EX-LE12 for numbness","Precaution with bleeding disorders"]);
+C(10,"CASE 5. A 28-year-old woman has painful periods starting 1-2 days before bleeding, with dark clots, lower abdominal pain relieved by warmth, irregular cycles, and some white vaginal discharge. She is not pregnant (confirmed). Prescribe points (at least 6) and explain.",
+"Diagnosis idea: cold-damp stagnation in the lower jiao with disharmony of the chong and ren vessels. Suggested points: RN4 Guanyuan (front-mu of the small intestine, warms the lower jiao), EX-CA1 Zigong (dysmenorrhea, irregular menstruation), EX-B8 Shiqizhui (dysmenorrhea, below L5), GB26 Daimai (leucorrhea, regulates the dai mai), KI8 Jiaoxin (xi-cleft of the yinqiao; regulates menstruation), SP6 Sanyinjiao (three yin of the leg, standard for gynecological disorders). Moxibustion on the lower abdomen is useful. Precaution: avoid needling the abdominal points deeply (peritoneum) and take great care with RN2-RN13 if pregnancy is possible.",
+["RN4 and EX-CA1 for the lower jiao","EX-B8 Shiqizhui for dysmenorrhea","GB26 Daimai for leucorrhea","KI8 for menstruation","Confirm no pregnancy before RN2-RN13"]);
+C(10,"CASE 6. A 5-year-old boy is thin, has a poor appetite, a distended belly, and the mother saw a worm in his stool. He also has a recurrent cough at night. Prescribe points (at least 4) and give one special instruction for the main pediatric point.",
+"Diagnosis idea: infantile malnutrition (gan) with intestinal ascariasis and spleen deficiency. Suggested points: EX-UE10 Sifeng (prick and extrude yellowish-white mucus; the main pediatric point; no moxibustion), EX-LE3 Baichongwo (ascariasis), RN12 Zhongwan (front-mu of the stomach, strengthens the middle jiao), ST36 Zusanli (standard tonic point for the spleen and stomach). Use shallow, quick technique in children. Special instruction: at Sifeng, prick and squeeze out the yellowish-white mucus; do not use moxibustion.",
+["EX-UE10 Sifeng is the key pediatric point","EX-LE3 for ascariasis","RN12 strengthens the middle jiao","Sifeng: prick and extrude mucus; no moxibustion"]);
+C(10,"CASE 7. A 55-year-old man has paroxysmal chest oppression and pain radiating to the left arm, palpitations and nausea, which last a few minutes and ease with rest. Prescribe points (at least 5), and say what else you must advise the patient.",
+"Diagnosis idea: heart blood stasis and phlegm obstruction in the chest (angina-type pain). Suggested points: PC6 Neiguan (chest, heart, nausea), PC4 Ximen (xi-cleft: acute pain), PC7 Daling (calms the heart), RN17 Danzhong (front-mu of the pericardium; chest oppression), RN14 Juque (front-mu of the heart), EX-LE11 Duyin (angina pectoris). Advice: chest pain can be a heart attack, so the patient must see a doctor urgently and acupuncture must not delay emergency care.",
+["PC6, PC4, PC7 on the pericardium channel","RN17 and RN14 front-mu points","EX-LE11 Duyin for angina","Refer urgently for medical evaluation"]);
+C(10,"CASE 8. A 50-year-old woman suddenly developed ringing in the right ear and hearing loss after an episode of anger. She has a bitter mouth, headache at the temples, and a wiry pulse. Prescribe points (at least 5) and explain.",
+"Diagnosis idea: sudden tinnitus and deafness from liver-gallbladder fire rising along the shaoyang channels. Suggested points: SJ21 Ermen, GB2 Tinghui and SI19 Tinggong (local points around the ear), SJ17 Yifeng (shallow only: deep needling can injure the vagus nerve), SJ3 Zhongzhu (shu-stream) and SJ5 Waiguan (luo, yangwei confluent) as distal points, EX-HN14 Yiming (tinnitus), LR3 Taichong (soothe the liver). Safety: SJ17 must not be needled deeply.",
+["SJ21, GB2 around the ear","SJ17 only shallow (vagus nerve)","SJ3 + SJ5 distal points","EX-HN14 Yiming for tinnitus","LR3 for liver fire"]);
+C(10,"CASE 9. A farm worker collapses in hot weather: loss of consciousness, high fever, no sweating, and a flushed face. Emergency personnel are on the way. Prescribe emergency points and explain the technique.",
+"Diagnosis idea: heat stroke with heat blocking the pericardium (loss of consciousness). Suggested points: DU26 Renzhong (revive consciousness), PC9 Zhongchong (jing-well of the Pericardium; bleed), EX-UE11 Shixuan (ten fingertips; bleed to clear heat and revive), KI1 Yongquan (jing-well of the Kidney; lowers the energy from the head), DU20 Baihui (clear the brain), EX-HN6 Erjian (bleed for high fever). Technique: prick the jing-well and Shixuan points with a three-edged needle to bleed a few drops. Emergency medical care takes priority.",
+["DU26 revives consciousness","PC9 and EX-UE11 bleeding","KI1 and DU20 for the head","Erjian for high fever","Emergency care first"]);
+
+/* ===================== DATA FOOTER ===================== */
+const DATA = {single:[], multi:[], fill:[], essay:[], case:[]};
+ITEMS.forEach(x => DATA[x.type].push(x));
+
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const norm = s => String(s).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[⁺]/g,"+").replace(/[⁻]/g,"-").replace(/[^a-z0-9+\-\/.,\s]/g,"").replace(/\s+/g," ").trim();
+const TYPES = META.types;
+const hasStar = Object.values(DATA).some(a=>a.some(x=>x.p));
+let onlyStar = false;
+let cfg = {shuffle: META.exact ? !!META.shuffleDefault : true, chapters: ""};
+const GUIDE = META.guide || "study guide";
+const isOrdered = ()=> META.exact && !cfg.shuffle;
+const capped = ()=> !META.exact || (META.capQuiz && !cfg.chapters && cfg.shuffle);
+const inCh = s => !cfg.chapters || s.ch===cfg.chapters;
+
+/* ---------- build one attempt (shuffles questions and answer options every time) ---------- */
+function buildAttempt(all){
+  const list = [];
+  const ordered = isOrdered();
+  TYPES.forEach(T => {
+    const type = T.key, kind = T.kind;
+    let pool = DATA[type].filter(inCh);
+    if(!ordered) pool = shuffle(pool);
+    if(!all && capped()) pool = pool.slice(0, T.pick);
+    pool.forEach(src => {
+      const o = Object.assign({type, kind}, src);
+      if(kind==="single"){
+        if(src.o){ o.opts = src.o.map((t,i)=>({t,ok:i===src.a})); if(!ordered) o.opts = shuffle(o.opts); }
+        else o.opts = shuffle([{t:src.c,ok:true}].concat(src.w.map(t=>({t,ok:false}))));
+      } else if(kind==="multi"){
+        o.opts = shuffle(src.c.map(t=>({t,ok:true})).concat(src.w.map(t=>({t,ok:false}))));
+      } else if(kind==="self"){
+        o.ticks = src.k.map(()=>false);
+      }
+      o.user = kind==="multi" ? [] : (kind==="single" ? null : (kind==="fill" ? src.b.map(()=>"") : ""));
+      o.override = false;
+      list.push(o);
+    });
+  });
+  if(ordered) list.sort((a,b)=>a.seq-b.seq);
+  return list;
+}
+let Q = [];
+let idx = 0;
+const typeOf = k => TYPES.find(t=>t.key===k);
+
+/* ---------- scoring ---------- */
+function points(q){
+  if(q.kind==="single") return q.user!==null && q.opts[q.user].ok ? 1 : 0;
+  if(q.kind==="multi"){
+    const need = q.opts.filter(o=>o.ok).length;
+    return q.user.length===need && q.user.every(i=>q.opts[i].ok) ? 1 : 0;
+  }
+  if(q.kind==="self") return q.ticks.filter(Boolean).length / q.ticks.length;
+  if(q.kind==="fill"){ if(q.override) return 1; return q.b.filter((b,i)=>blankOK(q,i)).length / q.b.length; }
+  if(q.kind==="typed"){
+    if(q.override) return 1;
+    const u = norm(q.user); if(!u) return 0;
+    return q.acc.some(a => q.exact ? u===norm(a) : u.includes(norm(a))) ? 1 : 0;
+  }
+  return 0;
+}
+function blankHit(b,u,exactAll){ u=norm(u); if(!u) return false; return b.acc.some(a=> (b.exact||exactAll) ? u===norm(a) : u.includes(norm(a))); }
+function blankOK(q,i){
+  if(q.override) return true;
+  const u=q.user[i];
+  if(blankHit(q.b[i],u,q.exact)) return true;
+  return q.any ? q.b.some(b2=>blankHit(b2,u,q.exact)) : false;
+}
+function answered(q){
+  if(q.kind==="fill") return q.user.some(x=>x.trim()!=="");
+  if(q.kind==="single") return q.user!==null;
+  if(q.kind==="multi") return q.user.length>0;
+  return q.user.trim()!=="";
+}
+
+/* ---------- shared renderers ---------- */
+function hz(t){ return (typeof NAMES!=="undefined" && NAMES[t]) ? `${esc(t)} <span class="hz">${NAMES[t]}</span>` : esc(t); }
+function optionsHTML(q, reveal){
+  const letters = "ABCDEFGH";
+  return q.opts.map((o,i)=>{
+    let cls = "opt" + (q.kind==="multi"?" multi":"");
+    const picked = q.kind==="multi" ? q.user.includes(i) : q.user===i;
+    if(reveal){ if(o.ok) cls += " ok"; else if(picked) cls += " bad"; }
+    else if(picked) cls += " sel";
+    return `<button class="${cls}" data-i="${i}" ${reveal?"disabled":""}><span class="m"></span><span><b>${letters[i]}.</b> ${hz(o.t)}</span></button>`;
+  }).join("");
+}
+function heading(q){
+  return `<span class="tag type">${esc(typeOf(q.type).label)}</span><span class="tag">${esc(q.t||"Exam sample")}</span>`
+    + (q.n ? `<span class="tag gd">📘 ${META.guide?"":"Guide "}${esc(q.n)}</span>` : "")
+    + (q.p ? `<span class="tag star">⭐ Exam-certain herb</span>` : "")
+    + (q.src ? `<span class="tag ex">📌 ${esc(q.src)} (slide 9-10)</span>` : "");
+}
+function fillHTML(q, mode, answer){
+  const parts = q.q.split("(____)"); let h = "";
+  parts.forEach((p,i)=>{
+    h += esc(p);
+    if(i<q.b.length){
+      if(answer || mode==="study") h += `<span class="fb ok">${esc(q.b[i].show)}</span>`;
+      else if(mode==="input") h += `<input type="text" class="blank" data-b="${i}" value="${esc(q.user[i])}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…">`;
+      else { const ok=blankOK(q,i); h += `<span class="fb ${ok?"ok":"bad"}">${q.user[i].trim()?esc(q.user[i]):"(blank)"}</span>`; }
+    }
+  });
+  return h;
+}
+function qText(q, mode){
+  if(q.kind==="fill") return fillHTML(q, mode||"study");
+  if(q.term) return "Explain this term in your own words: <u>"+esc(q.term)+"</u>";
+  return esc(q.q);
+}
+
+function controlsHTML(){
+  if(!META.exact) return "";
+  const chs = META.chapters||[];
+  return `<div style="margin:12px 0"><label class="hint" for="chsel" style="display:block">${esc(META.chapterLabel||"Chapter")}</label><select id="chsel"><option value="">${esc(META.allLabel||"All chapters")}</option>${chs.map(c=>`<option value="${esc(c)}" ${cfg.chapters===c?"selected":""}>${esc(c)}</option>`).join("")}</select>
+  <label class="kp"><input type="checkbox" id="shuf" ${cfg.shuffle?"checked":""}><span>Shuffle questions and answer choices (off = same order and letters as your ${GUIDE})</span></label></div>`;
+}
+function wireControls(after){
+  if(!$("#chsel")) return;
+  $("#chsel").onchange = e=>{cfg.chapters=e.target.value; after();};
+  $("#shuf").onchange = e=>{cfg.shuffle=e.target.checked; after();};
+}
+const cntFor = T => capped() ? Math.min(T.pick, DATA[T.key].filter(inCh).length) : DATA[T.key].filter(inCh).length;
+const totalNow = ()=> META.exact ? TYPES.reduce((s,T)=>s+cntFor(T),0) : TOTAL;
+const allNow = ()=> TYPES.reduce((s,T)=>s+DATA[T.key].filter(inCh).length,0);
+
+/* ======================================================= */
+/*                      STUDY MODE                          */
+/* ======================================================= */
+function renderStudy(){
+  const list = Q.map((q,i)=>[q,i]).filter(([q])=>!onlyStar || q.p);
+  $("#sub").textContent = `Study mode · answers and explanations shown · ${list.length} questions`;
+  $("#barfill").style.width = "100%";
+  let html = `<div class="card"><p class="hint" style="margin:0">Green = correct answer. ${META.exact&&!cfg.shuffle?`Order and letters match your ${GUIDE} unless you turn on Shuffle.`:'Every time you open or reshuffle this page, the order and answer choices are randomized.'} Want to test yourself? Tap Menu and choose Quiz mode.</p>
+  <div class="toolbar" style="margin:12px 0 0"><button class="btn small" id="reshuf">🔀 Reshuffle</button>${hasStar?`<button class="btn small ${onlyStar?"":"sec"}" id="star">⭐ ${onlyStar?"Showing exam-certain only":"Show only exam-certain herbs"}</button>`:""}<button class="btn small sec" id="top">Jump to top</button></div>${controlsHTML()}</div>`;
+  let n = 0, lastType = null;
+  const ord = isOrdered();
+  list.forEach(([q])=>{
+    const gk = ord ? q.ch : q.type;
+    if(gk!==lastType){
+      const cnt = list.filter(([x])=>(ord?x.ch:x.type)===gk).length;
+      html += `<div class="sec-h">${esc(ord ? gk : typeOf(q.type).label)} (${cnt})</div>`; lastType = gk;
+    }
+    n++;
+    html += `<div class="card"><div>${heading(q)}<span class="tag" style="background:#f1f5f9;color:#475569">#${n}</span></div><div class="q">${qText(q,"study")}</div>`;
+    if(q.kind==="fill"){
+      if(q.e) html += `<div class="exp"><b>Note:</b> ${esc(q.e)}</div>`;
+    } else if(q.kind==="single"||q.kind==="multi"){
+      if(q.kind==="multi") html += `<p class="hint">Choose TWO correct answers.</p>`;
+      html += optionsHTML(q,true);
+      html += `<div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+    } else if(q.kind==="self"){
+      html += `<div class="ans"><b>Model answer:</b> ${esc(q.a)}</div><div class="exp"><b>Key points</b><ul class="k">${q.k.map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>`;
+    } else {
+      html += `<div class="ans"><b>Answer:</b> ${esc(q.show)}</div><div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+    }
+    html += `</div>`;
+  });
+  html += `<div class="center" style="margin:10px 0 24px"><button class="btn" id="reshuf2">🔀 Reshuffle &amp; study again</button></div>`;
+  app.innerHTML = html;
+  $("#reshuf").onclick = $("#reshuf2").onclick = ()=>{Q = buildAttempt(true); renderStudy(); window.scrollTo(0,0);};
+  if($("#star")) $("#star").onclick = ()=>{onlyStar=!onlyStar; renderStudy(); window.scrollTo(0,0);};
+  $("#top").onclick = ()=>window.scrollTo({top:0,behavior:"smooth"});
+  wireControls(()=>{Q = buildAttempt(true); renderStudy(); window.scrollTo(0,0);});
+}
+
+/* ======================================================= */
+/*                       TEST MODE                          */
+/* ======================================================= */
+const TOTAL = TYPES.reduce((s,t)=>s+t.pick,0);
+function renderStart(){
+  $("#sub").textContent = "Quiz mode · answer first, see your score at the end";
+  $("#barfill").style.width = "0";
+  app.innerHTML = `<div class="card">
+    <h2 style="margin-top:0">Ready?</h2>
+    <p>This quiz has <b>${totalNow()} questions</b>:</p>
+    <table>${TYPES.map(t=>`<tr><td>${esc(t.label)}${t.hint?` <span class="hint" style="margin:0">(${esc(t.hint)})</span>`:""}</td><td>${META.exact?cntFor(t):t.pick}</td></tr>`).join("")}</table>${controlsHTML()}
+    <ul class="k">${META.exact&&!cfg.shuffle?'':'<li>Answer options are shuffled every attempt.</li>'}${META.capQuiz&&capped()?'<li>Pick one channel in the menu above to get every question of that channel. Study mode always shows everything.</li>':''}<li>You can go back and change answers before you submit.</li><li>Your score and explanations appear at the end.</li>${(META.intro||[]).map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="nav" style="margin-top:16px"><button class="btn" id="go">Start quiz</button></div></div>`;
+  $("#go").onclick = ()=>{Q = buildAttempt(false); idx = 0; if(!Q.length) return; renderQ();};
+  wireControls(renderStart);
+}
+
+function renderQ(){
+  const q = Q[idx];
+  const done = Q.filter(answered).length;
+  $("#sub").textContent = `Question ${idx+1} of ${Q.length} · answered ${done}`;
+  $("#barfill").style.width = ((idx+1)/Q.length*100)+"%";
+  let body = `<div class="card">${heading(q)}<div class="q">${qText(q,"input")}</div>`;
+  if(q.kind==="fill"){
+    body += `<p class="hint">Type the missing word(s) in each blank.</p>`;
+  } else if(q.kind==="single"||q.kind==="multi"){
+    if(q.kind==="multi") body += `<p class="hint">Choose TWO answers.</p>`;
+    body += optionsHTML(q,false);
+  } else if(q.kind==="typed"){
+    body += `<input type="text" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer" value="${esc(q.user)}">`;
+  } else {
+    body += `${q.note?`<p class="hint">${esc(q.note)}</p>`:""}<p class="hint">Write your answer. After submitting, you will compare it with the model answer and tick the key points you covered.</p><textarea id="inp" placeholder="Your answer...">${esc(q.user)}</textarea>`;
+  }
+  body += `</div><div class="nav"><button class="btn sec" id="prev" ${idx===0?"disabled":""}>← Back</button>`;
+  body += idx===Q.length-1 ? `<button class="btn" id="submit">Submit ✓</button>` : `<button class="btn" id="next">Next →</button>`;
+  body += `</div>`;
+  app.innerHTML = body;
+  window.scrollTo(0,0);
+
+  if(q.kind==="single"){
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{q.user=+b.dataset.i; app.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");});
+  } else if(q.kind==="multi"){
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i, p=q.user.indexOf(i);
+      if(p>=0){q.user.splice(p,1);b.classList.remove("sel");}
+      else{ if(q.user.length>=2){const first=q.user.shift(); app.querySelector(`.opt[data-i="${first}"]`).classList.remove("sel");} q.user.push(i); b.classList.add("sel"); }
+    });
+  } else if(q.kind==="fill"){
+    app.querySelectorAll("input.blank").forEach(i=>i.oninput=e=>{q.user[+i.dataset.b]=e.target.value;});
+  } else {
+    $("#inp").oninput = e=>{q.user = e.target.value;};
+  }
+  $("#prev").onclick = ()=>{idx--; renderQ();};
+  if($("#next")) $("#next").onclick = ()=>{idx++; renderQ();};
+  if($("#submit")) $("#submit").onclick = ()=>{
+    const left = Q.length - Q.filter(answered).length;
+    if(left>0 && !confirm(`${left} question(s) are still unanswered. Submit anyway?`)) return;
+    if(Q.some(q=>q.kind==="self")) renderSelfCheck(); else renderResults();
+  };
+}
+
+/* Step between: self-check for written (key-point) questions */
+function renderSelfCheck(){
+  const items = Q.filter(q=>q.kind==="self");
+  $("#sub").textContent = "Self-check · written answers";
+  $("#barfill").style.width = "100%";
+  let html = `<div class="card"><h3 style="margin-top:0">Self-check: written answers</h3><p class="hint">Compare your answer with the model answer. Tick each key point you covered. Each question is worth 1 point, split across its key points.</p></div>`;
+  items.forEach((q,ti)=>{
+    html += `<div class="card">${heading(q)}<div class="q">${qText(q)}</div>
+      <p class="hint" style="margin-bottom:4px">Your answer:</p><div class="exp" style="margin:0 0 10px">${q.user.trim()?esc(q.user):"<i>(blank)</i>"}</div>
+      <div class="ans"><b>Model answer:</b> ${esc(q.a)}</div>
+      <p style="margin:10px 0 0"><b>Key points I covered:</b></p>
+      ${q.k.map((k,ki)=>`<label class="kp"><input type="checkbox" data-t="${ti}" data-k="${ki}" ${q.ticks[ki]?"checked":""}><span>${esc(k)}</span></label>`).join("")}</div>`;
+  });
+  html += `<div class="nav" style="margin-bottom:24px"><button class="btn sec" id="back">← Back to quiz</button><button class="btn" id="fin">See my score</button></div>`;
+  app.innerHTML = html; window.scrollTo(0,0);
+  app.querySelectorAll("input[type=checkbox]").forEach(c=>c.onchange=()=>{items[+c.dataset.t].ticks[+c.dataset.k]=c.checked;});
+  $("#back").onclick = ()=>{idx=Q.length-1; renderQ();};
+  $("#fin").onclick = ()=>{renderResults();};
+}
+
+function renderResults(){
+  const total = Q.reduce((s,q)=>s+points(q),0);
+  const pct = total/Q.length*100;
+  const msg = pct>=85?"Excellent work! 🎉":pct>=70?"Good job, keep polishing! 👍":pct>=50?"Getting there. Review the explanations below.":"Keep studying. The explanations below will help.";
+  $("#sub").textContent = "Results";
+  $("#barfill").style.width = "100%";
+  const secs = TYPES.map(T=>{
+    const qs = Q.filter(q=>q.type===T.key);
+    return {t:T.label, got: qs.reduce((s,q)=>s+points(q),0), n: qs.length};
+  });
+  const r1 = x=>Math.round(x*10)/10;
+  let html = `<div class="card score"><div class="sm">Your score</div><div class="big">${pct.toFixed(1).replace(/\.0$/,"")}<span style="font-size:24px">/100</span></div>
+    <div class="sm">${r1(total)} of ${Q.length} points</div><p><b>${msg}</b></p>
+    <table><tr><th>Section</th><th>Points</th></tr>${secs.map(s=>`<tr><td>${esc(s.t)}</td><td>${r1(s.got)} / ${s.n}</td></tr>`).join("")}</table>
+    <div class="nav" style="margin-top:14px"><button class="btn" id="again">🔀 Try again${META.exact&&!cfg.shuffle?'':' (reshuffled)'}</button></div></div>`;
+  html += `<div class="sec-h">Review &amp; explanations</div>`;
+  Q.forEach((q,qi)=>{
+    const p = points(q);
+    const pill = p>=1 ? `<span class="pill ok">Correct</span>` : p>0 ? `<span class="pill part">Partial ${Math.round(p*100)}%</span>` : `<span class="pill bad">${answered(q)?"Wrong":"Unanswered"}</span>`;
+    html += `<div class="card"><div>${heading(q)}<span class="tag" style="background:#f1f5f9;color:#475569">#${qi+1}</span> ${pill}</div><div class="q">${qText(q,"review")}</div>`;
+    if(q.kind==="fill"){
+      html += `<div class="ans"><b>Correct answer:</b> ${fillHTML(q,"study",true)}</div>`+(q.e?`<div class="exp"><b>Note:</b> ${esc(q.e)}</div>`:"");
+      if(p<1) html += `<div style="margin-top:10px"><button class="btn small sec ovr" data-i="${qi}">My answers were right (synonym / typo)</button></div>`;
+      else if(q.override) html += `<div style="margin-top:10px"><button class="btn small sec ovr" data-i="${qi}">Undo manual mark</button></div>`;
+    } else if(q.kind==="single"||q.kind==="multi"){
+      html += optionsHTML(q,true);
+      html += `<div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+    } else if(q.kind==="typed"){
+      html += `<p style="margin:0 0 6px"><b>Your answer:</b> ${q.user.trim()?esc(q.user):"<i>(blank)</i>"}</p><div class="ans"><b>Correct answer:</b> ${esc(q.show)}</div><div class="exp"><b>Explanation:</b> ${esc(q.e)}</div>`;
+      if(p<1) html += `<div style="margin-top:10px"><button class="btn small sec ovr" data-i="${qi}">My answer was right (synonym / typo)</button></div>`;
+      else if(q.override) html += `<div style="margin-top:10px"><button class="btn small sec ovr" data-i="${qi}">Undo manual mark</button></div>`;
+    } else {
+      html += `<p style="margin:0 0 6px"><b>Your answer:</b> ${q.user.trim()?esc(q.user):"<i>(blank)</i>"}</p><div class="ans"><b>Model answer:</b> ${esc(q.a)}</div><div class="exp"><b>Key points</b><ul class="k">${q.k.map((k,ki)=>`<li>${q.ticks[ki]?"✅":"⬜"} ${esc(k)}</li>`).join("")}</ul></div>`;
+    }
+    html += `</div>`;
+  });
+  html += `<div class="center" style="margin:10px 0 24px"><button class="btn" id="again2">🔀 Try again${META.exact&&!cfg.shuffle?'':' (reshuffled)'}</button></div>`;
+  app.innerHTML = html; window.scrollTo(0,0);
+  $("#again").onclick = $("#again2").onclick = ()=>{renderStart();};
+  app.querySelectorAll(".ovr").forEach(b=>b.onclick=()=>{const q=Q[+b.dataset.i]; q.override=!q.override; const y=window.scrollY; renderResults(); window.scrollTo(0,y);});
+}
+
+/* ---------- home / boot ---------- */
+function inQuiz(){ return $("#sub").textContent.startsWith("Question "); }
+function renderHome(){
+  $("#homebtn").style.display = "none";
+  $("#sub").textContent = META.subtitle;
+  $("#barfill").style.width = "0";
+  app.innerHTML = `<div class="card"><h2 style="margin-top:0">${esc(META.title)}</h2>
+    <p style="margin-top:0">${META.exact?`${allNow()} questions${META.shuffleDefault?'':', same order as your '+GUIDE}. You can pick ${META.chapterWord||'a chapter'} inside each mode.`:`${TOTAL} questions in Quiz mode.`} Pick how you want to practice:</p>
+    <button class="opt" id="m-study" style="border-color:var(--pri)"><span style="font-size:26px">📖</span><span><b>Study mode</b><br><span class="hint" style="margin:0">All answers and explanations are already shown. Good for reading and memorizing.</span></span></button>
+    <button class="opt" id="m-test" style="border-color:var(--pri)"><span style="font-size:26px">📝</span><span><b>Quiz mode</b><br><span class="hint" style="margin:0">Answer first, get your score (0-100) at the end, then review with explanations.</span></span></button>
+    <p class="hint" style="margin-top:12px">${META.exact?(META.shuffleDefault?"Questions are shuffled by default. Turn Shuffle off inside a mode to keep a fixed order.":"Default order matches your "+GUIDE+". Turn on Shuffle if you want a random order."):"Question order and answer choices are shuffled every time."}</p></div>
+    <div class="center"><a href="index.html" style="color:var(--pri);font-weight:600">← Back to Charlene Classes</a></div>`;
+  $("#m-study").onclick = ()=>{Q = buildAttempt(true); $("#homebtn").style.display="block"; renderStudy(); window.scrollTo(0,0);};
+  $("#m-test").onclick = ()=>{$("#homebtn").style.display="block"; renderStart();};
+}
+$("#homebtn").onclick = ()=>{
+  if(inQuiz() && !confirm("Leave the quiz and go back to the menu? Your answers will be lost.")) return;
+  renderHome();
+};
+$("#classes").onclick = e=>{ if(inQuiz() && !confirm("Leave the quiz and go back to Charlene Classes? Your answers will be lost.")) e.preventDefault(); };
+renderHome();
+</script>
+</body>
+</html>
